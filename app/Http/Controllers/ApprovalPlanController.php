@@ -348,7 +348,12 @@ class ApprovalPlanController extends Controller
                 && $document->fresh()?->status === OvertimeRequest::STATUS_CANCELLED;
 
             if (! $cancelledOvertime) {
+                $previousStatus = $document->status;
                 $document->update($updateData);
+
+                if ($document_type === 'leave_request' && $document instanceof LeaveRequest) {
+                    $document->chargeEntitlement($previousStatus);
+                }
 
                 Log::info('Document approved successfully', [
                     'document_type' => $document_type,
@@ -525,12 +530,12 @@ class ApprovalPlanController extends Controller
                     'status' => 'approved',
                 ];
 
+                $previousStatus = $document->status;
                 $document->update($updateData);
 
-                // Update leave entitlements ONLY for leave_request documents
-                // if ($document_type === 'leave_request') {
-                //     $this->updateLeaveEntitlements($document);
-                // }
+                if ($document_type === 'leave_request' && $document instanceof LeaveRequest) {
+                    $document->chargeEntitlement($previousStatus);
+                }
             }
 
             $successCount++;

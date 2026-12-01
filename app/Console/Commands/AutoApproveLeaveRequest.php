@@ -79,10 +79,12 @@ class AutoApproveLeaveRequest extends Command
 
                 // Update leave request status to approved if all approvals are completed
                 if ($allCompleted && $allApprovals->isNotEmpty()) {
+                    $previousStatus = $request->status;
                     $request->update([
                         'status' => 'approved', // Use 'approved' instead of 'auto_approved' for consistency
                         'approved_at' => now()
                     ]);
+                    $request->chargeEntitlement($previousStatus);
 
                     $approvedCount++;
                     $this->info("Successfully auto approved leave request ID: {$request->id}");

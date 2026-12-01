@@ -129,8 +129,9 @@ class LeaveEntitlement extends Model
     public function updateTakenDays()
     {
         $this->taken_days = $this->leaveRequests()
-            ->where('status', 'approved')
-            ->sum('total_days');
+            ->whereIn('status', LeaveRequest::CHARGED_STATUSES)
+            ->get()
+            ->sum(fn (LeaveRequest $request) => max(0, (int) $request->getEffectiveDays()));
 
         // remaining_days is now calculated via accessor, no need to save
         $this->save();
@@ -144,7 +145,7 @@ class LeaveEntitlement extends Model
     public function getLeaveCalculationDetails()
     {
         $approvedRequests = $this->leaveRequests()
-            ->whereIn('status', ['approved', 'cancelled'])
+            ->whereIn('status', [...LeaveRequest::CHARGED_STATUSES, 'cancelled'])
             ->orderBy('start_date')
             ->get();
 

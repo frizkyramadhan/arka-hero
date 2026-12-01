@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\LeaveRequest;
 use App\Models\LeaveType;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class AutoConvertLeaveRequest extends Command
@@ -83,11 +84,31 @@ class AutoConvertLeaveRequest extends Command
             throw new \Exception("No corresponding unpaid leave type found for: {$leaveRequest->leaveType->name}");
         }
 
-        // Update leave request
-        $leaveRequest->update([
-            'leave_type_id' => $unpaidLeaveType->id,
-            'auto_conversion_at' => null, // Clear the conversion date
-        ]);
+        DB::transaction(function () use ($leaveRequest, $unpaidLeaveType) {
+            $wasCharged = $leaveRequest->isChargedStatus();
+            $days = $wasCharged ? max(0, (int) $leaveRequest->getEffectiveDays()) : 0;
+            $oldEntitlement = ($wasCharged && $days > 0) ? $leaveRequest->matchingEntitlement() : null;
+
+            // Update leave request
+            $leaveRequest->update([
+                'leave_type_id' => $unpaidLeaveType->id,
+                'auto_conversion_at' => null, // Clear the conversion date
+            ]);
+
+            if ($wasCharged && $days > 0) {
+                if ($oldEntitlement) {
+                    $oldEntitlement->taken_days = max(0, (int) $oldEntitlement->taken_days - $days);
+                    $oldEntitlement->save();
+                }
+
+                $leaveRequest->unsetRelation('leaveType');
+                $newEntitlement = $leaveRequest->matchingEntitlement();
+                if ($newEntitlement) {
+                    $newEntitlement->taken_days = (int) $newEntitlement->taken_days + $days;
+                    $newEntitlement->save();
+                }
+            }
+        });
     }
 
     /**

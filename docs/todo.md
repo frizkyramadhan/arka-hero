@@ -55,6 +55,7 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Fix drift taken_days di leave_entitlements (charge di semua jalur approval + auto-approve + auto-convert; hapus silent overwrite di My Dashboard / My Entitlements; sertakan status closed) [LeaveRequest::chargeEntitlement, ApprovalPlanController, AutoApproveLeaveRequest, AutoConvertLeaveRequest, DashboardController, LeaveRequestController] (completed: 2026-12-01)`
 -   `[done] P1: HR bisa edit overtime Draft dan Approved; cancel dan delete hanya di HR [OvertimeRequest::isHrEditable, canBeEditedBy] (completed: 2026-11-27)`
 -   `[done] P1: Overtime request cancel (pending/approved → cancelled, tutup approval) dan delete draft di halaman HR [OvertimeRequest::canCancel, OvertimeRequestController::performCancel] (completed: 2026-11-27)`
 -   `[done] P1: Offer Acceptance Rate Excel: Offering Date dari Letter Date OL, Response Date dari reviewed_at, Response Time teks `N Day(s)` [OfferAcceptanceRateExport, RecruitmentOffering::acceptanceTiming] (completed: 2026-11-26)`

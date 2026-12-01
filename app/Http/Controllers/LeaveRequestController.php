@@ -2284,32 +2284,11 @@ class LeaveRequestController extends Controller
             'mutations.project',
         ]);
 
-        // Recalculate taken_days from approved leave requests (considering cancellations)
+        // Read-only: taken_days is maintained on approval/edit/cancellation
         $entitlements = LeaveEntitlement::with(['leaveType'])
             ->where('employee_id', $employee->id)
             ->orderBy('period_end', 'desc')
-            ->get()
-            ->map(function ($entitlement) {
-                // Recalculate taken_days from approved leave requests (effective days after cancellation)
-                $approvedRequests = LeaveRequest::where('employee_id', $entitlement->employee_id)
-                    ->where('leave_type_id', $entitlement->leave_type_id)
-                    ->whereIn('status', ['approved', 'auto_approved'])
-                    ->whereBetween('start_date', [$entitlement->period_start, $entitlement->period_end])
-                    ->get();
-
-                // Calculate effective taken days (total_days - cancelled_days)
-                $effectiveTakenDays = $approvedRequests->sum(function ($request) {
-                    return $request->getEffectiveDays();
-                });
-
-                // Update taken_days if different (to keep it in sync)
-                if ($entitlement->taken_days != $effectiveTakenDays) {
-                    $entitlement->taken_days = $effectiveTakenDays;
-                    $entitlement->save();
-                }
-
-                return $entitlement;
-            });
+            ->get();
 
         return view('leave-requests.my-entitlements', compact('entitlements', 'employee'))
             ->with('title', 'My Leave Entitlements');

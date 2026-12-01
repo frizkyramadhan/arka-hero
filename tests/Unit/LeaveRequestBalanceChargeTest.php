@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Models\Administration;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\LeaveType;
 use Tests\TestCase;
 
 class LeaveRequestBalanceChargeTest extends TestCase
@@ -116,6 +117,39 @@ class LeaveRequestBalanceChargeTest extends TestCase
         $request->setRelation('administration', null);
 
         $this->assertSame(1, $request->administrationForForm()->project_id);
+    }
+
+    public function test_charged_statuses_include_closed_and_exclude_pending_or_cancelled(): void
+    {
+        $request = new LeaveRequest;
+
+        foreach (['approved', 'auto_approved', 'closed'] as $status) {
+            $request->status = $status;
+            $this->assertTrue($request->isChargedStatus());
+        }
+
+        foreach (['pending', 'rejected', 'cancelled'] as $status) {
+            $request->status = $status;
+            $this->assertFalse($request->isChargedStatus());
+        }
+    }
+
+    public function test_charge_entitlement_skips_double_charge_and_non_balance_leave_types(): void
+    {
+        $request = $this->savedRequest();
+        $request->status = 'approved';
+
+        $this->assertFalse($request->chargeEntitlement('approved'));
+        $this->assertFalse($request->chargeEntitlement('closed'));
+
+        $request->status = 'pending';
+        $this->assertFalse($request->chargeEntitlement('pending'));
+
+        $periodic = new LeaveType;
+        $periodic->category = 'periodic';
+        $request->status = 'approved';
+        $request->setRelation('leaveType', $periodic);
+        $this->assertFalse($request->chargeEntitlement('pending'));
     }
 
     private function savedRequest(): LeaveRequest
