@@ -111,7 +111,7 @@ class LeaveRequestCancellation extends Model
 
         if ($entitlement) {
             // Reduce taken days by the cancelled amount
-            $entitlement->taken_days -= $this->days_to_cancel;
+            $entitlement->taken_days = max(0, (int) $entitlement->taken_days - (int) $this->days_to_cancel);
 
             // remaining_days is now calculated via accessor, no need to update manually
             $entitlement->save();

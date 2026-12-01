@@ -1,5 +1,21 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-11-27
+**Last Updated**: 2026-12-01
+
+### [092] Leave entitlement `taken_days` drift root cause & fix (2026-12-01)
+
+**Issue**: `leave_entitlements.taken_days` frequently drifted below approved leave totals (Ridho, Dwi Santoso, Ari Krisna Ariesta). Root causes:
+1. Approval UI submits to `ApprovalPlanController@update` and `@bulkApprove`, where `updateLeaveEntitlements` was missing / commented out — so UI approvals never incremented `taken_days`.
+2. `leave:auto-approve` updated status to `approved` without charging entitlements; `leave:auto-convert` changed `leave_type_id` paid→unpaid without moving `taken_days`.
+3. `DashboardController@personal` and `LeaveRequestController@myEntitlements` silently recalculated and overwrote `taken_days` on GET using a buggy query (`whereIn('status', ['approved', 'auto_approved'])` excluding `closed`, and `whereBetween('start_date', ...)` ignoring `leave_period` and dropping cashout-only LSL or manual launch balances).
+
+**Fix**:
+- Added `LeaveRequest::CHARGED_STATUSES = ['approved', 'auto_approved', 'closed']`, `isChargedStatus()`, and idempotent `chargeEntitlement(?string $previousStatus = null)` (skips if already charged or `!tracksEntitlementBalance()`).
+- Wired `chargeEntitlement($previousStatus)` into `ApprovalPlanController@update`, `ApprovalPlanController@bulkApprove`, `ApprovalRequestController@processDocumentStatus` (removed duplicate private helper), and `AutoApproveLeaveRequest`.
+- Updated `AutoConvertLeaveRequest` to move charged `taken_days` from paid to unpaid entitlement inside `DB::transaction`.
+- Removed silent GET-time `taken_days` overwrite in `DashboardController@personal` and `LeaveRequestController@myEntitlements`.
+- Fixed `LeaveEntitlement::updateTakenDays()` and `getLeaveCalculationDetails()` to include `CHARGED_STATUSES`, and guarded `LeaveRequestCancellation` with `max(0, ...)`.
+
+**Files**: `LeaveRequest`, `LeaveEntitlement`, `LeaveRequestCancellation`, `ApprovalPlanController`, `ApprovalRequestController`, `AutoApproveLeaveRequest`, `AutoConvertLeaveRequest`, `DashboardController`, `LeaveRequestController`, `tests/Unit/LeaveRequestBalanceChargeTest.php`.
 
 ### [091] Overtime request: cancel dan delete (2026-11-27)
 

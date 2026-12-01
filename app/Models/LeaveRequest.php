@@ -11,6 +11,8 @@ class LeaveRequest extends Model implements NotifiableDocument
 {
     use HasFactory, Uuids;
 
+    public const CHARGED_STATUSES = ['approved', 'auto_approved', 'closed'];
+
     protected static function booted(): void
     {
         static::creating(function (self $model) {
@@ -495,6 +497,58 @@ class LeaveRequest extends Model implements NotifiableDocument
     public static function takenDaysAfterChargeEdit(int $takenDays, int $oldCharge, int $newCharge): int
     {
         return max(0, $takenDays + ($newCharge - $oldCharge));
+    }
+
+    public function isChargedStatus(?string $status = null): bool
+    {
+        return in_array($status ?? $this->status, self::CHARGED_STATUSES, true);
+    }
+
+    /**
+     * Charge matching entitlement's taken_days once when a leave request transitions into a charged status.
+     */
+    public function chargeEntitlement(?string $previousStatus = null): bool
+    {
+        if (! $this->isChargedStatus() || ($previousStatus !== null && $this->isChargedStatus($previousStatus))) {
+            return false;
+        }
+
+        if ($this->leaveType && ! $this->leaveType->tracksEntitlementBalance()) {
+            return false;
+        }
+
+        $days = max(0, (int) $this->getEffectiveDays());
+        if ($days <= 0) {
+            return false;
+        }
+
+        $entitlement = $this->matchingEntitlement();
+        if (! $entitlement) {
+            \Illuminate\Support\Facades\Log::warning('No entitlement found when charging approved leave request', [
+                'leave_request_id' => $this->id,
+                'employee_id' => $this->employee_id,
+                'leave_type_id' => $this->leave_type_id,
+                'leave_period' => $this->leave_period,
+                'start_date' => $this->start_date,
+                'end_date' => $this->end_date,
+            ]);
+
+            return false;
+        }
+
+        $oldTakenDays = (int) $entitlement->taken_days;
+        $entitlement->taken_days = $oldTakenDays + $days;
+        $entitlement->save();
+
+        \Illuminate\Support\Facades\Log::info('Charged leave entitlement on approval', [
+            'leave_request_id' => $this->id,
+            'entitlement_id' => $entitlement->id,
+            'days_charged' => $days,
+            'old_taken_days' => $oldTakenDays,
+            'new_taken_days' => $entitlement->taken_days,
+        ]);
+
+        return true;
     }
 
     /**

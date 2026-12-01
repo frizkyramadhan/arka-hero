@@ -978,12 +978,13 @@ class ApprovalRequestController extends Controller
             } else {
                 $updateData = ['approved_at' => now(), 'status' => 'approved'];
             }
+            $previousStatus = $document->status;
             $document->update($updateData);
             $this->closeAllApprovalPlans($document->id, $documentType);
 
             // Update leave entitlements ONLY for leave_request documents
-            if ($documentType === 'leave_request') {
-                $this->updateLeaveEntitlements($document);
+            if ($documentType === 'leave_request' && $document instanceof LeaveRequest) {
+                $document->chargeEntitlement($previousStatus);
             }
 
             Log::info("Document {$documentType} ID: {$document->id} approved. All sequential approvals completed.");
@@ -1237,68 +1238,6 @@ class ApprovalRequestController extends Controller
                 'message' => 'Failed to process bulk approval. Please try again.',
                 'error' => $e->getMessage(),
             ], 500);
-        }
-    }
-
-    /**
-     * Update leave entitlements when leave request is approved
-     *
-     * This method reduces the remaining leave days when a leave request is approved.
-     * It only affects leave_request documents and updates the taken_days and remaining_days
-     * in the leave_entitlements table.
-     *
-     * @param  LeaveRequest  $leaveRequest  The approved leave request
-     * @return void
-     */
-    private function updateLeaveEntitlements($leaveRequest)
-    {
-        try {
-            Log::info('Updating leave entitlements for approved leave request', [
-                'leave_request_id' => $leaveRequest->id,
-                'employee_id' => $leaveRequest->employee_id,
-                'leave_type_id' => $leaveRequest->leave_type_id,
-                'total_days' => $leaveRequest->total_days,
-            ]);
-
-            $entitlement = $leaveRequest->matchingEntitlement();
-
-            if ($entitlement) {
-                // Update taken days
-                $oldTakenDays = $entitlement->taken_days;
-                $entitlement->taken_days += $leaveRequest->total_days;
-
-                // Recalculate remaining days
-                // remaining_days is now calculated via accessor, no need to update manually
-
-                $entitlement->save();
-
-                Log::info('Successfully updated leave entitlements', [
-                    'leave_request_id' => $leaveRequest->id,
-                    'employee_id' => $leaveRequest->employee_id,
-                    'leave_type_id' => $leaveRequest->leave_type_id,
-                    'total_days_requested' => $leaveRequest->total_days,
-                    'old_taken_days' => $oldTakenDays,
-                    'new_taken_days' => $entitlement->taken_days,
-                    'remaining_days' => $entitlement->remaining_days,
-                    'entitled_days' => $entitlement->entitled_days,
-                ]);
-            } else {
-                Log::warning('No entitlement found for approved leave request', [
-                    'leave_request_id' => $leaveRequest->id,
-                    'employee_id' => $leaveRequest->employee_id,
-                    'leave_type_id' => $leaveRequest->leave_type_id,
-                    'start_date' => $leaveRequest->start_date,
-                    'end_date' => $leaveRequest->end_date,
-                ]);
-            }
-        } catch (\Exception $e) {
-            Log::error('Error updating leave entitlements: '.$e->getMessage(), [
-                'leave_request_id' => $leaveRequest->id,
-                'employee_id' => $leaveRequest->employee_id,
-                'leave_type_id' => $leaveRequest->leave_type_id,
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-            ]);
         }
     }
 }
