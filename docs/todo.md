@@ -1,5 +1,5 @@
 **Purpose**: Track current work and immediate priorities for ARKA HERO HRMS
-**Last Updated**: 2026-11-27
+**Last Updated**: 2026-12-08
 
 ## Task Management Guidelines
 
@@ -55,6 +55,9 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Info HCL Leave Acknowledge di card Approver Selection saat pilih employee (HR create/edit dan My Leave Create) [HclLeaveAcknowledge::preview, leave.requests.hcl-acknowledge-info] (completed: 2026-12-08)`
+-   `[done] P1: HCL Leave Acknowledge hanya untuk user department Management; role hcl-acknowledge-exempt dihapus [HclLeaveAcknowledge::DEPARTMENT, user_department] (completed: 2026-12-08)`
+-   `[done] P1: HCL Leave Acknowledge di akhir approval reguler untuk cuti Manager dan Director [HclLeaveAcknowledge, requires_hcl_acknowledge, hcl-director] (completed: 2026-12-08)`
 -   `[done] P1: Fix drift taken_days di leave_entitlements (charge di semua jalur approval + auto-approve + auto-convert; hapus silent overwrite di My Dashboard / My Entitlements; sertakan status closed) [LeaveRequest::chargeEntitlement, ApprovalPlanController, AutoApproveLeaveRequest, AutoConvertLeaveRequest, DashboardController, LeaveRequestController] (completed: 2026-12-01)`
 -   `[done] P1: HR bisa edit overtime Draft dan Approved; cancel dan delete hanya di HR [OvertimeRequest::isHrEditable, canBeEditedBy] (completed: 2026-11-27)`
 -   `[done] P1: Overtime request cancel (pending/approved → cancelled, tutup approval) dan delete draft di halaman HR [OvertimeRequest::canCancel, OvertimeRequestController::performCancel] (completed: 2026-11-27)`

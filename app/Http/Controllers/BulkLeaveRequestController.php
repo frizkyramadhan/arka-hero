@@ -12,6 +12,7 @@ use App\Models\Project;
 use App\Models\Roster;
 use App\Models\RosterDetail;
 use App\Services\RosterLeaveService;
+use App\Support\HclLeaveAcknowledge;
 use App\Support\UserProject;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -713,6 +714,13 @@ class BulkLeaveRequestController extends Controller
                         continue;
                     }
 
+                    if ($error = HclLeaveAcknowledge::submissionError($employee->id)) {
+                        $errors[] = "{$employee->fullname}: {$error}";
+                        $failedCount++;
+
+                        continue;
+                    }
+
                     // Note: Periodic leave is roster-based, not entitlement-based
                     // The leave schedule is determined by the employee's Roster Cycle
                     // No need to check entitlement balance for periodic leave
@@ -739,7 +747,8 @@ class BulkLeaveRequestController extends Controller
                         'is_batch_request' => true,
                         'batch_id' => $batchId,
                         'bulk_notes' => $request->bulk_notes,
-                        'manual_approvers' => $approverIds, // Set manual approvers
+                        'manual_approvers' => $approverIds,
+                        'requires_hcl_acknowledge' => HclLeaveAcknowledge::requiredFor($employee->id),
                     ]);
 
                     // Create manual approval plan for this request

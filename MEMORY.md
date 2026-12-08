@@ -1,5 +1,13 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-01
+**Last Updated**: 2026-12-08
+
+### [093] HCL Leave Acknowledge (2026-12-08)
+
+**Decision**: Role `hcl-director` (satu pemegang) menambah langkah terakhir pada cuti baru user di department **Management** (`user_department`), setelah approval reguler. Bukan lagi level Manager/Director, dan bukan role `hcl-acknowledge-exempt`. Pemohon yang sedang memegang role HCL Director tidak acknowledge cuti sendiri. Cuti lama tidak diubah. `leave:auto-approve` tidak menyelesaikan langkah ini. Pembatalan cuti tetap konfirmasi HR.
+
+**Preview**: Card Approver Selection (create/edit HR dan My Leave Create) menampilkan catatan hanya jika pemohon ada di department Management dan bukan HCL Director. Letaknya di antara daftar approval dan Approval Rules. `GET leave/requests/hcl-acknowledge-info` (`HclLeaveAcknowledge::preview`). Detail cuti menampilkan langkah itu di card Approval Status (`showHclStatus`): Pending, Acknowledged, atau Rejected, rata kanan sejajar nama seperti approval reguler.
+
+**Files**: `HclLeaveAcknowledge`, `LeaveRequestController`, `BulkLeaveRequestController`, `ApprovalPlanController`, `ApprovalRequestController`, `UserController`, `AutoApproveLeaveRequest`, `manual-approver-selector`, migration `2026_12_08_090000_add_hcl_leave_acknowledge`. ADR `docs/adr/0014-hcl-leave-acknowledge.md`.
 
 ### [092] Leave entitlement `taken_days` drift root cause & fix (2026-12-01)
 

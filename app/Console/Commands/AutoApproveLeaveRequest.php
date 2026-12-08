@@ -60,6 +60,11 @@ class AutoApproveLeaveRequest extends Command
                         continue;
                     }
 
+                    if ($approval->is_hcl_acknowledge) {
+                        $this->warn("Skipping HCL Leave Acknowledge ID: {$approval->id}");
+                        continue;
+                    }
+
                     $approval->update([
                         'status' => 1, // Approved
                         'remarks' => 'Auto approved after 3 days'

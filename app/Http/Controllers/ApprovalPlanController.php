@@ -16,6 +16,7 @@ use App\Models\SupplyOrder;
 use App\Models\User;
 use App\Services\DocumentNotificationService;
 use App\Services\ItWoZoomClient;
+use App\Support\HclLeaveAcknowledge;
 use App\Support\LeaveDirectorApproval;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -217,6 +218,14 @@ class ApprovalPlanController extends Controller
     {
         // Find the approval plan
         $approval_plan = ApprovalPlan::findOrFail($id);
+
+        if ($error = HclLeaveAcknowledge::actorError($approval_plan, Auth::id())) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => $error], 422);
+            }
+
+            return redirect()->back()->with('toast_error', $error);
+        }
 
         // Check if approval can be processed (sequential validation)
         if (! $approval_plan->canBeProcessed()) {
@@ -465,6 +474,12 @@ class ApprovalPlanController extends Controller
         // Process each approval plan
         foreach ($request->ids as $id) {
             $approval_plan = ApprovalPlan::findOrFail($id);
+
+            if (HclLeaveAcknowledge::actorError($approval_plan, Auth::id())) {
+                $failCount++;
+
+                continue;
+            }
 
             // Skip if not the correct document type or already processed
             if ($approval_plan->document_type !== $document_type || $approval_plan->status !== 0 || $approval_plan->is_open !== 1) {
@@ -1343,6 +1358,10 @@ class ApprovalPlanController extends Controller
             } else {
                 Log::error("Failed to create manual approval plan for approver {$approverId} on document {$document_type}:{$document_id}");
             }
+        }
+
+        if ($document_type === 'leave_request' && $document instanceof LeaveRequest) {
+            $createdCount += HclLeaveAcknowledge::ensureLast($document);
         }
 
         Log::info("Created {$createdCount} manual approval plans for document_type: {$document_type}, document_id: {$document_id}");

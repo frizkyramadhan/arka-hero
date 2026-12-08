@@ -10,3 +10,29 @@ Terms locked while designing employee mutation and annual leave.
 | **Tanggal Acuan Cuti Tahunan** | Anniversary for Group 1 annual leave period: latest mutasi date, else Service Start DOH. |
 | **Project mutasi** | Destination project on the latest mutasi. Leave entitlement settings (roster vs non-roster, eligible types) follow this project. Active administration project is synced to it. |
 | **PAR mutasi** | Letter Number PAR type. Not this employment history. |
+
+## Leave approval
+
+**Manager**:
+Employee level whose leave is approved by a **Director**.
+_Avoid_: Project Manager, Division Manager, Management department
+
+**Director**:
+Employee level. Their leave is approved by another **Director**. A **Director** also approves **Manager** leave.
+_Avoid_: HCL Director, Management department
+
+**Management department**:
+The department named Management on a user's department assignment. Membership here is what puts a new leave into **HCL Leave Acknowledge**.
+_Avoid_: employee level Manager, employee level Director
+
+**HCL Director**:
+The single user who holds the HCL Director role. A leave from a user in the **Management department** cannot be submitted while the role is vacant. The role does not require employee level **Director**.
+_Avoid_: Director
+
+**HCL Leave Acknowledge**:
+The last step of the regular leave approval for an applicant user in the **Management department**. Only the current **HCL Director** can complete or reject it. It is skipped when they are the applicant. Users outside that department, older requests, stale-leave auto-approval, and **leave cancellation** do not complete it.
+_Avoid_: approval, FPTK acknowledge, hcl-acknowledge-exempt
+
+**Leave cancellation**:
+A request to cancel days of an approved leave. Confirmed by HR. Not an **HCL Leave Acknowledge**.
+_Avoid_: HCL Leave Acknowledge

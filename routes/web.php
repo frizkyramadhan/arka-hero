@@ -1013,6 +1013,7 @@ Route::group(['middleware' => ['auth']], function () {
             Route::match(['get', 'post'], '/data', [LeaveRequestController::class, 'data'])->name('data');
             Route::get('/index-filter-options', [LeaveRequestController::class, 'indexFilterOptions'])->name('index.filter-options');
             Route::get('/create', [LeaveRequestController::class, 'create'])->name('create');
+            Route::get('/hcl-acknowledge-info', [LeaveRequestController::class, 'hclAcknowledgeInfo'])->name('hcl-acknowledge-info');
             Route::post('/', [LeaveRequestController::class, 'store'])->name('store');
             Route::get('/{leaveRequest}', [LeaveRequestController::class, 'show'])->name('show');
             Route::get('/{leaveRequest}/edit', [LeaveRequestController::class, 'edit'])->name('edit');

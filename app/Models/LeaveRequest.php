@@ -67,6 +67,7 @@ class LeaveRequest extends Model implements NotifiableDocument
         'is_batch_request',
         'bulk_notes',
         'manual_approvers',
+        'requires_hcl_acknowledge',
     ];
 
     protected $casts = [

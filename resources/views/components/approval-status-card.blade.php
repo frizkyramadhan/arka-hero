@@ -273,7 +273,8 @@
                 $approvalPlans = \App\Models\ApprovalPlan::with(['approver'])
                     ->where('document_type', $documentType)
                     ->where('document_id', $documentId)
-                    ->orderBy('id', 'asc')
+                    ->orderBy('approval_order')
+                    ->orderBy('id')
                     ->get();
             @endphp
 
@@ -282,11 +283,13 @@
                     @foreach ($approvalPlans as $index => $plan)
                         <div class="approval-step mb-3">
                             <div class="d-flex align-items-center mb-2">
-                                <span class="badge badge-primary mr-2">{{ $index + 1 }}</span>
+                                <span class="badge badge-primary mr-2">{{ $plan->approval_order ?? $index + 1 }}</span>
                                 <div class="flex-grow-1">
                                     <strong>{{ $plan->approver->name ?? 'Unknown' }}</strong>
                                     <small class="text-muted d-block">
-                                        @if ($plan->approver && $plan->approver->departments->first())
+                                        @if ($plan->is_hcl_acknowledge)
+                                            HCL Director
+                                        @elseif ($plan->approver && $plan->approver->departments->first())
                                             {{ $plan->approver->departments->first()->department_name }}
                                         @else
                                             No Department
@@ -295,7 +298,11 @@
                                 </div>
                                 <span
                                     class="badge badge-{{ $plan->status == 1 ? 'success' : ($plan->status == 2 ? 'danger' : 'warning') }}">
-                                    {{ $plan->status == 1 ? 'Approved' : ($plan->status == 2 ? 'Rejected' : 'Pending') }}
+                                    @if ($plan->is_hcl_acknowledge)
+                                        {{ $plan->status == 1 ? 'Acknowledged' : ($plan->status == 2 ? 'Rejected' : 'Pending') }}
+                                    @else
+                                        {{ $plan->status == 1 ? 'Approved' : ($plan->status == 2 ? 'Rejected' : 'Pending') }}
+                                    @endif
                                 </span>
                             </div>
 

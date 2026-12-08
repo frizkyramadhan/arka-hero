@@ -23,11 +23,13 @@ class ApprovalPlan extends Model
         'approver_position_name',
         'approver_project_label',
         'acted_at',
+        'is_hcl_acknowledge',
     ];
 
     protected $casts = [
         'is_open' => 'boolean',
         'is_read' => 'boolean',
+        'is_hcl_acknowledge' => 'boolean',
         'approval_order' => 'integer',
         'acted_at' => 'datetime',
     ];

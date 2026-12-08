@@ -1,14 +1,14 @@
 {
   "app/Console/Commands/AutoApproveLeaveRequest.php": {
-    "mtime": 1776322820.9736397,
-    "seen": 1789110626.974151,
-    "ast_hash": "bdd8e71a6ec7cb5591fde6ee8ceeaabf",
+    "mtime": 1796700946.6805968,
+    "seen": 1796701184.1211882,
+    "ast_hash": "5c37aeb22dcff177363fdacb56b08f31",
     "semantic_hash": ""
   },
   "app/Console/Commands/AutoConvertLeaveRequest.php": {
-    "mtime": 1776322820.9756234,
-    "seen": 1789110626.974151,
-    "ast_hash": "e5ebdbc74938e379927e47517a3b7810",
+    "mtime": 1796109293.7186644,
+    "seen": 1796701184.1211882,
+    "ast_hash": "acbee4d446e6563a188cb131a3705c3e",
     "semantic_hash": ""
   },
   "app/Console/Commands/AutoMarkLetterNumbersUsed.php": {
@@ -366,15 +366,15 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/ApprovalPlanController.php": {
-    "mtime": 1795748569.8908455,
-    "seen": 1795748758.286177,
-    "ast_hash": "fe202646d54e23c7e78beb0362db734c",
+    "mtime": 1796700933.2448711,
+    "seen": 1796701184.1211882,
+    "ast_hash": "566be88c6b5406b4227866f0c8ab9e6f",
     "semantic_hash": ""
   },
   "app/Http/Controllers/ApprovalRequestController.php": {
-    "mtime": 1789462842.3463614,
-    "seen": 1789520393.7857497,
-    "ast_hash": "8820fbd0031966cd30856e0ac1aa0f10",
+    "mtime": 1796700941.0336103,
+    "seen": 1796701184.1211882,
+    "ast_hash": "a6f7369bf033e5e15591bb580d51f9ec",
     "semantic_hash": ""
   },
   "app/Http/Controllers/ApprovalStageController.php": {
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/BulkLeaveRequestController.php": {
-    "mtime": 1792994887.7495687,
-    "seen": 1793775972.5977192,
-    "ast_hash": "1bc7c85abc557ce53b29b292babe6cbe",
+    "mtime": 1796700947.9668024,
+    "seen": 1796701184.1211882,
+    "ast_hash": "a0308c32a0cbe297d8077508e38b1ca9",
     "semantic_hash": ""
   },
   "app/Http/Controllers/BusinessPartnerController.php": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/DashboardController.php": {
-    "mtime": 1795748583.9552946,
-    "seen": 1795748758.286177,
-    "ast_hash": "82d1eac07d73fdbdff36bfc0f5691d11",
+    "mtime": 1796109293.7221813,
+    "seen": 1796701184.1211882,
+    "ast_hash": "7ccfce8f5897960145aea8bc790fe4ea",
     "semantic_hash": ""
   },
   "app/Http/Controllers/DebugController.php": {
@@ -486,8 +486,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/EmployeeController.php": {
-    "mtime": 1794905214.150173,
-    "seen": 1795057934.0207486,
+    "mtime": 1796706792.8436484,
+    "seen": 1796706948.076455,
     "ast_hash": "fcda5fe2f23a7a6f45307182497e852f",
     "semantic_hash": ""
   },
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/LeaveRequestController.php": {
-    "mtime": 1792994887.751567,
-    "seen": 1793775972.5977192,
-    "ast_hash": "4f1ff6ffe62c5b9e4ec31f24e53356f3",
+    "mtime": 1796710863.6283855,
+    "seen": 1796711268.2176366,
+    "ast_hash": "6934936f2e70211ed40ea1475bab3790",
     "semantic_hash": ""
   },
   "app/Http/Controllers/LeaveTypeController.php": {
@@ -684,14 +684,14 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/OvertimeReportController.php": {
-    "mtime": 1795748554.8332777,
-    "seen": 1795748758.286177,
+    "mtime": 1795749416.6726115,
+    "seen": 1796108300.0296347,
     "ast_hash": "f7397bc5997129aebda02e2581cad2a4",
     "semantic_hash": ""
   },
   "app/Http/Controllers/OvertimeRequestController.php": {
-    "mtime": 1795749137.3410664,
-    "seen": 1795749288.2899928,
+    "mtime": 1795749416.6736274,
+    "seen": 1796108300.0296347,
     "ast_hash": "1919096e33257fab37a5fe287d57268c",
     "semantic_hash": ""
   },
@@ -840,9 +840,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/UserController.php": {
-    "mtime": 1788318458.8733094,
-    "seen": 1789110626.974151,
-    "ast_hash": "c8058264e04323f5747d5d5341669584",
+    "mtime": 1796700949.1168365,
+    "seen": 1796701184.1211882,
+    "ast_hash": "50b9b7441548861f908d259f766b436b",
     "semantic_hash": ""
   },
   "app/Http/Controllers/VehicleAssignmentController.php": {
@@ -1230,9 +1230,9 @@
     "semantic_hash": ""
   },
   "app/Models/ApprovalPlan.php": {
-    "mtime": 1794294811.277846,
-    "seen": 1794791765.1796355,
-    "ast_hash": "617a5806b1f2901f21e86e8a78467266",
+    "mtime": 1796700924.5462296,
+    "seen": 1796701184.1217065,
+    "ast_hash": "eba0e5c425bbcf66d7b90a737a22f28d",
     "semantic_hash": ""
   },
   "app/Models/ApprovalStage.php": {
@@ -1308,8 +1308,8 @@
     "semantic_hash": ""
   },
   "app/Models/Employee.php": {
-    "mtime": 1788845161.281603,
-    "seen": 1789110626.974151,
+    "mtime": 1796706792.2532778,
+    "seen": 1796706948.0774546,
     "ast_hash": "febe08057b159b031ec0e03235aa4555",
     "semantic_hash": ""
   },
@@ -1440,21 +1440,21 @@
     "semantic_hash": ""
   },
   "app/Models/LeaveEntitlement.php": {
-    "mtime": 1790317923.122805,
-    "seen": 1790834860.5224597,
-    "ast_hash": "0a2abe558c261921a4b78794e7bd8f24",
+    "mtime": 1796109293.7246907,
+    "seen": 1796701184.1217065,
+    "ast_hash": "f5d9f472f606753ec84e0525da2ebdaa",
     "semantic_hash": ""
   },
   "app/Models/LeaveRequest.php": {
-    "mtime": 1790909644.0708458,
-    "seen": 1790909645.383213,
-    "ast_hash": "d0ae7dde950d7e09551b80f7fceff6b6",
+    "mtime": 1796700925.1417627,
+    "seen": 1796701184.1217065,
+    "ast_hash": "27c1447c0786221560c84106e8780fcb",
     "semantic_hash": ""
   },
   "app/Models/LeaveRequestCancellation.php": {
-    "mtime": 1788318458.8963227,
-    "seen": 1789110626.974151,
-    "ast_hash": "728d30ba343ed0fdf5914b8b968a9d38",
+    "mtime": 1796109293.7256918,
+    "seen": 1796701184.1217065,
+    "ast_hash": "46019a051a25cdb57c11255ec727cd5d",
     "semantic_hash": ""
   },
   "app/Models/LeaveType.php": {
@@ -1548,8 +1548,8 @@
     "semantic_hash": ""
   },
   "app/Models/OvertimeRequest.php": {
-    "mtime": 1795749104.5070648,
-    "seen": 1795749288.2899928,
+    "mtime": 1795749416.6756256,
+    "seen": 1796108300.0296347,
     "ast_hash": "c564d5785384b83decbb322767d49a5c",
     "semantic_hash": ""
   },
@@ -3576,9 +3576,9 @@
     "semantic_hash": ""
   },
   "database/seeders/RoleAndPermissionSeeder.php": {
-    "mtime": 1778227461.2593825,
-    "seen": 1789110626.9751534,
-    "ast_hash": "0d174265d230b5523184331108bd0e54",
+    "mtime": 1796708111.3580518,
+    "seen": 1796708241.273206,
+    "ast_hash": "605e79c20e796b4c0bac9c88b0477992",
     "semantic_hash": ""
   },
   "database/seeders/RoomConsumptionPermissionSeeder.php": {
@@ -9846,9 +9846,9 @@
     "semantic_hash": ""
   },
   "resources/views/approval-requests/show.blade.php": {
-    "mtime": 1789462843.3200607,
-    "seen": 1789520393.788751,
-    "ast_hash": "1fe8fdc489ee044b0f501d09a44c3eba",
+    "mtime": 1796700954.974704,
+    "seen": 1796701184.1237311,
+    "ast_hash": "cf30ac7a051d6a4a3bffec1b63311af0",
     "semantic_hash": ""
   },
   "resources/views/approval-stages/action.blade.php": {
@@ -9960,9 +9960,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/approval-status-card.blade.php": {
-    "mtime": 1788318459.5946019,
-    "seen": 1789110626.9761524,
-    "ast_hash": "c909fdda29591679687add48d66e399f",
+    "mtime": 1796700958.4201035,
+    "seen": 1796701184.1237311,
+    "ast_hash": "e6303676ccaac73a13753cee3eb89a24",
     "semantic_hash": ""
   },
   "resources/views/components/bulk-approver-selector.blade.php": {
@@ -9990,9 +9990,9 @@
     "semantic_hash": ""
   },
   "resources/views/components/manual-approver-selector.blade.php": {
-    "mtime": 1792994887.7555647,
-    "seen": 1793775972.5997176,
-    "ast_hash": "4859b2dacdd433c80a847bc0e00c2bf4",
+    "mtime": 1796717347.3094132,
+    "seen": 1796717483.7711458,
+    "ast_hash": "55bfee94df5a64194bdc37df33080a0a",
     "semantic_hash": ""
   },
   "resources/views/components/smart-letter-number-selector.blade.php": {
@@ -10062,8 +10062,8 @@
     "semantic_hash": ""
   },
   "resources/views/dashboard/overtime-management.blade.php": {
-    "mtime": 1795748584.6310496,
-    "seen": 1795748758.2891822,
+    "mtime": 1795749416.829531,
+    "seen": 1796108300.032576,
     "ast_hash": "07d2d61c12423a5665e3d6f419639df2",
     "semantic_hash": ""
   },
@@ -10452,8 +10452,8 @@
     "semantic_hash": ""
   },
   "resources/views/employee/edit.blade.php": {
-    "mtime": 1788318459.6321132,
-    "seen": 1789110626.9761524,
+    "mtime": 1796706794.6425922,
+    "seen": 1796706948.0794563,
     "ast_hash": "8a9569ee55ee22ea775e8a9eabe11900",
     "semantic_hash": ""
   },
@@ -11256,9 +11256,9 @@
     "semantic_hash": ""
   },
   "resources/views/leave-requests/show.blade.php": {
-    "mtime": 1790909644.0758493,
-    "seen": 1790909645.3863013,
-    "ast_hash": "7b70f0a089fbc7f7e396843fc3bdc986",
+    "mtime": 1796714277.2288961,
+    "seen": 1796714406.984413,
+    "ast_hash": "dc6459ad37ec357e9331885b4016a783",
     "semantic_hash": ""
   },
   "resources/views/leave-types/create.blade.php": {
@@ -11562,8 +11562,8 @@
     "semantic_hash": ""
   },
   "resources/views/overtime-reports/request-monitoring.blade.php": {
-    "mtime": 1795748581.0865753,
-    "seen": 1795748758.2891822,
+    "mtime": 1795749416.8305447,
+    "seen": 1796108300.032576,
     "ast_hash": "4575bc3621d8c6d560a2f497e9837cd5",
     "semantic_hash": ""
   },
@@ -11574,14 +11574,14 @@
     "semantic_hash": ""
   },
   "resources/views/overtime-requests/edit.blade.php": {
-    "mtime": 1795749152.1874027,
-    "seen": 1795749288.2920837,
+    "mtime": 1795749416.8315358,
+    "seen": 1796108300.032576,
     "ast_hash": "4b4f3eb1b42acaa0ca1537ed2ad1f6ba",
     "semantic_hash": ""
   },
   "resources/views/overtime-requests/index.blade.php": {
-    "mtime": 1795748580.264184,
-    "seen": 1795748758.2891822,
+    "mtime": 1795749416.8325386,
+    "seen": 1796108300.032576,
     "ast_hash": "26cc2f09a4e69e5f6d90aadc31f19d2c",
     "semantic_hash": ""
   },
@@ -11598,32 +11598,32 @@
     "semantic_hash": ""
   },
   "resources/views/overtime-requests/my-requests.blade.php": {
-    "mtime": 1795748580.5962923,
-    "seen": 1795748758.2891822,
+    "mtime": 1795749416.8325386,
+    "seen": 1796108300.032576,
     "ast_hash": "ff5c30895328584611ac90181758a0aa",
     "semantic_hash": ""
   },
   "resources/views/overtime-requests/my-show.blade.php": {
-    "mtime": 1795749150.398707,
-    "seen": 1795749288.2920837,
+    "mtime": 1795749416.833541,
+    "seen": 1796108300.032576,
     "ast_hash": "536502966cd0b2efd683da8535b77d6b",
     "semantic_hash": ""
   },
   "resources/views/overtime-requests/print.blade.php": {
-    "mtime": 1795748583.0499356,
-    "seen": 1795748758.2891822,
+    "mtime": 1795749416.834533,
+    "seen": 1796108300.032576,
     "ast_hash": "9c185b00ee3edf47ac15d1036a753ca9",
     "semantic_hash": ""
   },
   "resources/views/overtime-requests/show.blade.php": {
-    "mtime": 1795749184.7690558,
-    "seen": 1795749288.2920837,
+    "mtime": 1795749416.8350525,
+    "seen": 1796108300.032576,
     "ast_hash": "12723f0c00ae085a442e00d613bac090",
     "semantic_hash": ""
   },
   "resources/views/partials/official-travel-detail-styles.blade.php": {
-    "mtime": 1795748570.06196,
-    "seen": 1795748758.2891822,
+    "mtime": 1795749416.8360746,
+    "seen": 1796108300.032576,
     "ast_hash": "bcdc229c550e60a8bba8567e7a4de9f5",
     "semantic_hash": ""
   },
@@ -12540,9 +12540,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1795749129.9124804,
-    "seen": 1795749288.2920837,
-    "ast_hash": "1d2a9d99fad3a41cdb6261a1596eec4a",
+    "mtime": 1796710804.0639482,
+    "seen": 1796711268.2212615,
+    "ast_hash": "05dae002f09fd89318c90dca0f52d858",
     "semantic_hash": ""
   },
   "scripts/check-supply-stock-io-excel.php": {
@@ -12666,9 +12666,9 @@
     "semantic_hash": ""
   },
   "MEMORY.md": {
-    "mtime": 1795749163.6105518,
-    "seen": 1795749288.2930858,
-    "ast_hash": "69227ff0bd7aca18b4acfda3843bc422",
+    "mtime": 1796717347.9931715,
+    "seen": 1796717483.7721472,
+    "ast_hash": "0e7942b50de7bc9a2415144599a7e231",
     "semantic_hash": ""
   },
   "README.md": {
@@ -12846,9 +12846,9 @@
     "semantic_hash": ""
   },
   "docs/glossary.md": {
-    "mtime": 1788845161.285603,
-    "seen": 1789110626.977151,
-    "ast_hash": "bd2d12bbe0294849eec5374fd7935087",
+    "mtime": 1796708107.0327368,
+    "seen": 1796708241.2752059,
+    "ast_hash": "e86f464a3e79b3cffe5c80d201aea018",
     "semantic_hash": ""
   },
   "docs/official-travel-destination-stamp-dan-rute.md": {
@@ -12858,9 +12858,9 @@
     "semantic_hash": ""
   },
   "docs/todo.md": {
-    "mtime": 1795749164.448265,
-    "seen": 1795749288.2930858,
-    "ast_hash": "6e8647fad40fc277779771a950837f57",
+    "mtime": 1796711157.5769646,
+    "seen": 1796711268.2222624,
+    "ast_hash": "2cf841419ac3e6dee95cd16ce55b92f7",
     "semantic_hash": ""
   },
   "docs/user-manual/01-cover.md": {
@@ -12882,8 +12882,8 @@
     "semantic_hash": ""
   },
   "docs/user-manual/04-user-manual-modules.md": {
-    "mtime": 1795749162.060078,
-    "seen": 1795749288.2930858,
+    "mtime": 1795749416.683628,
+    "seen": 1796108300.032576,
     "ast_hash": "aa7d67b32c2a2f6ffd220fe2747be33a",
     "semantic_hash": ""
   },
@@ -18384,9 +18384,9 @@
     "semantic_hash": ""
   },
   "tests/Unit/LeaveRequestBalanceChargeTest.php": {
-    "mtime": 1790909644.0768466,
-    "seen": 1790909645.3863013,
-    "ast_hash": "292ea57e6aafa8c6071197fdb0b0f807",
+    "mtime": 1796109293.727196,
+    "seen": 1796701184.124726,
+    "ast_hash": "c104d8030ecfaaaba0fef44b7514cb23",
     "semantic_hash": ""
   },
   "app/Models/RecruitmentRequestClosure.php": {
@@ -18588,14 +18588,14 @@
     "semantic_hash": ""
   },
   "database/migrations/2026_11_27_110000_add_cancelled_columns_to_overtime_requests.php": {
-    "mtime": 1795748545.529541,
-    "seen": 1795748758.2871838,
+    "mtime": 1795749416.6766303,
+    "seen": 1796108300.0306263,
     "ast_hash": "aa38ec3cae4ae7e54d82ae28706ef341",
     "semantic_hash": ""
   },
   "tests/Unit/OvertimeRequestCancelTest.php": {
-    "mtime": 1795749159.858439,
-    "seen": 1795749288.2930858,
+    "mtime": 1795749416.8380759,
+    "seen": 1796108300.032576,
     "ast_hash": "5e7d9a08cc289a8ec749afcf8e31ad60",
     "semantic_hash": ""
   },
@@ -18615,6 +18615,42 @@
     "mtime": 1795748626.721134,
     "seen": 1795748758.2891822,
     "ast_hash": "40b917b7bffdfd375ee405302873d95b",
+    "semantic_hash": ""
+  },
+  "app/Support/HclLeaveAcknowledge.php": {
+    "mtime": 1796713216.6373394,
+    "seen": 1796713334.880046,
+    "ast_hash": "c201e4b7b6f8f2b1444d531e671ed585",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_08_090000_add_hcl_leave_acknowledge.php": {
+    "mtime": 1796708113.1042352,
+    "seen": 1796708241.273206,
+    "ast_hash": "0acabf7c310e2fe09e12a0972b52f4b4",
+    "semantic_hash": ""
+  },
+  "tests/Unit/HclLeaveAcknowledgeTest.php": {
+    "mtime": 1796708101.6799688,
+    "seen": 1796708241.2752059,
+    "ast_hash": "e719d05b8fa15a4fc27098937dcd5c94",
+    "semantic_hash": ""
+  },
+  "docs/adr/0014-hcl-leave-acknowledge.md": {
+    "mtime": 1796708108.880381,
+    "seen": 1796708241.2752059,
+    "ast_hash": "b5a50e3458c5a57acbda127c35d4ed81",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_08_130000_hcl_acknowledge_exemption_via_role.php": {
+    "mtime": 1796708113.786572,
+    "seen": 1796708241.273206,
+    "ast_hash": "ba13da50185af1670bcd80ad52fb64ac",
+    "semantic_hash": ""
+  },
+  "database/migrations/2026_12_08_133500_drop_hcl_acknowledge_exempt_role.php": {
+    "mtime": 1796708131.5442262,
+    "seen": 1796708241.273206,
+    "ast_hash": "367698ee94f1a89c455aa0cfb93080b7",
     "semantic_hash": ""
   }
 }

@@ -14,6 +14,7 @@ use App\Models\RoomConsumptionRequest;
 use App\Models\SupplyOrder;
 use App\Models\User;
 use App\Services\DocumentNotificationService;
+use App\Support\HclLeaveAcknowledge;
 use App\Services\ItWoZoomClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -468,6 +469,10 @@ class ApprovalRequestController extends Controller
             // Check if current user is the approver
             if ($approvalPlan->approver_id !== Auth::id()) {
                 return redirect()->back()->with('toast_error', 'You are not authorized to approve this request.');
+            }
+
+            if ($error = HclLeaveAcknowledge::actorError($approvalPlan, Auth::id())) {
+                return redirect()->back()->with('toast_error', $error);
             }
 
             // Check if already processed or closed (e.g. earlier approver rejected)
@@ -1110,6 +1115,13 @@ class ApprovalRequestController extends Controller
                         // Check if current user is the approver and status is pending
                         if ($approvalPlan->approver_id !== Auth::id()) {
                             $errors[] = "Request ID {$id}: You are not authorized to approve this request.";
+                            $failCount++;
+
+                            continue;
+                        }
+
+                        if ($error = HclLeaveAcknowledge::actorError($approvalPlan, Auth::id())) {
+                            $errors[] = "Request ID {$id}: {$error}";
                             $failCount++;
 
                             continue;
