@@ -412,6 +412,7 @@
                                             'documentType' => 'leave_request',
                                             'documentId' => $leaveRequest->id,
                                             'lockedApproverIds' => $leaveRequest->getLockedApproverIds(),
+                                            'showHclStatus' => true,
                                         ])
                                         <div class="mt-3">
                                             <small class="text-muted d-block mb-2">
@@ -431,6 +432,7 @@
                                         'mode' => 'view',
                                         'documentType' => 'leave_request',
                                         'documentId' => $leaveRequest->id,
+                                        'showHclStatus' => true,
                                     ])
                                 @endif
                             </div>

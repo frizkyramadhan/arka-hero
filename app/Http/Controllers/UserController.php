@@ -6,6 +6,7 @@ use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Project;
 use App\Models\User;
+use App\Support\HclLeaveAcknowledge;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -338,6 +339,7 @@ class UserController extends Controller
             }
 
             $user->syncRoles($roles);
+            HclLeaveAcknowledge::claim($user);
 
             // Sync projects and departments
             if ($request->has('projects')) {
@@ -476,6 +478,7 @@ class UserController extends Controller
                 ...(array_key_exists('password', $input) ? ['password' => $input['password']] : []),
             ]);
             $user->syncRoles($request->roles);
+            HclLeaveAcknowledge::claim($user);
 
             // Sync projects and departments
             if ($request->has('projects')) {

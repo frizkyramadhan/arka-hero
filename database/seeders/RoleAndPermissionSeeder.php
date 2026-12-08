@@ -159,5 +159,8 @@ class RoleAndPermissionSeeder extends Seeder
             'official-travels.show',
             'official-travels.recommend',
         ]);
+
+        $hclDirectorRole = Role::findOrCreate('hcl-director');
+        $hclDirectorRole->givePermissionTo(Permission::findOrCreate('personal.approval.view-pending'));
     }
 }

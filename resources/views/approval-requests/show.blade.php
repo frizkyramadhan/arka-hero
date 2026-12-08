@@ -1284,7 +1284,7 @@
                         <!-- Approval Decision -->
                         <div class="document-card approval-card">
                             <div class="card-head">
-                                <h2><i class="fas fa-user-shield"></i> Approval Decision</h2>
+                                <h2><i class="fas fa-user-shield"></i> {{ $approvalPlan->is_hcl_acknowledge ? 'HCL Leave Acknowledge' : 'Approval Decision' }}</h2>
                             </div>
                             <div class="card-body">
                                 <!-- Decision Buttons -->
@@ -1299,7 +1299,7 @@
                                                 <i class="fas fa-check-circle"></i>
                                             </div>
                                             <div class="btn-content">
-                                                <div class="btn-title">Approve</div>
+                                                <div class="btn-title">{{ $approvalPlan->is_hcl_acknowledge ? 'Acknowledge' : 'Approve' }}</div>
                                             </div>
                                         </button>
                                         <button type="button" class="decision-btn reject-btn" data-status="2">
@@ -1569,7 +1569,7 @@ if ($plan->status === 1) {
                                                     <div class="approver-info">
                                                         <div class="approver-name">{{ $plan->approver->name ?? 'N/A' }}
                                                         </div>
-                                                        <div class="approver-role">Approver</div>
+                                                        <div class="approver-role">{{ $plan->is_hcl_acknowledge ? 'HCL Leave Acknowledge' : 'Approver' }}</div>
                                                     </div>
                                                     <div class="step-status">
                                                         @if ($plan->status === 0)
@@ -1578,7 +1578,7 @@ if ($plan->status === 1) {
                                                             </span>
                                                         @elseif($plan->status === 1)
                                                             <span class="status-badge approved">
-                                                                <i class="fas fa-check"></i> Approved
+                                                                <i class="fas fa-check"></i> {{ $plan->is_hcl_acknowledge ? 'Acknowledged' : 'Approved' }}
                                                             </span>
                                                         @elseif($plan->status === 2)
                                                             <span class="status-badge rejected">

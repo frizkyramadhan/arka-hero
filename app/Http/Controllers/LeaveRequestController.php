@@ -14,6 +14,7 @@ use App\Models\LeaveType;
 use App\Models\NationalHoliday;
 use App\Models\Project;
 use App\Models\User;
+use App\Support\HclLeaveAcknowledge;
 use App\Support\LeaveDirectorApproval;
 use App\Support\UserProject;
 use Illuminate\Http\RedirectResponse;
@@ -561,6 +562,12 @@ class LeaveRequestController extends Controller
                 return $this->rejectForm(['manual_approvers' => $error]);
             }
 
+            if ($error = HclLeaveAcknowledge::submissionError($request->employee_id)) {
+                DB::rollback();
+
+                return $this->rejectForm(['form' => $error]);
+            }
+
             // Set reason to null if leave type is not unpaid
             $reason = $request->reason;
             if ($leaveType && $leaveType->category !== 'unpaid') {
@@ -585,6 +592,7 @@ class LeaveRequestController extends Controller
                 'batch_id' => $batchId,
                 'supporting_document' => $supportingDocumentPath,
                 'manual_approvers' => $manualApprovers,
+                'requires_hcl_acknowledge' => HclLeaveAcknowledge::requiredFor($request->employee_id),
             ];
 
             // Add LSL flexible fields if this is LSL
@@ -1638,6 +1646,24 @@ class LeaveRequestController extends Controller
                 'Leave request: ' . $leaveRequest->leaveType->name
             );
         }
+    }
+
+    /**
+     * Whether the selected employee's next leave gets HCL Leave Acknowledge.
+     */
+    public function hclAcknowledgeInfo(Request $request)
+    {
+        $employeeId = (string) $request->query('employee_id', '');
+        $user = $this->authUser();
+        $canHr = $user->can('leave-requests.create') || $user->can('leave-requests.edit');
+        $canOwn = $user->can('personal.leave.create-own')
+            && (string) $user->employee_id === $employeeId;
+
+        if (! $canHr && ! $canOwn) {
+            abort(403);
+        }
+
+        return response()->json(HclLeaveAcknowledge::preview($employeeId));
     }
 
     /**
@@ -2811,8 +2837,15 @@ class LeaveRequestController extends Controller
         ApprovalPlan::where('document_id', $leaveRequest->id)
             ->where('document_type', 'leave_request')
             ->where('status', 0)
+            ->where('is_hcl_acknowledge', false)
             ->whereNotIn('approval_order', $ordersPresent)
             ->delete();
+
+        try {
+            HclLeaveAcknowledge::ensureLast($leaveRequest);
+        } catch (\RuntimeException $e) {
+            return ['ok' => false, 'created' => 0, 'error' => $e->getMessage()];
+        }
 
         return ['ok' => true, 'created' => $createdPending, 'error' => null];
     }

@@ -7,6 +7,7 @@
     'mode' => 'edit', // 'edit' or 'view' - view mode is read-only, only displays selected approvers
     'documentId' => null, // Document ID to fetch approval plans in view mode
     'lockedApproverIds' => [], // Approver user IDs that cannot be removed/changed (e.g. already decided)
+    'showHclStatus' => false, // Leave detail: show the HCL acknowledge step under Approval Status
 ])
 
 @php
@@ -18,15 +19,22 @@
         ->get();
 
     // Get approval plans when documentId is provided (view mode or partial edit with locked approvers)
-    $approvalPlans = collect();
+    $approvalPlanRows = collect();
     if ($documentId && $documentType) {
-        $approvalPlans = \App\Models\ApprovalPlan::where('document_id', $documentId)
+        $approvalPlanRows = \App\Models\ApprovalPlan::where('document_id', $documentId)
             ->where('document_type', $documentType)
             ->with('approver')
             ->orderBy('approval_order', 'asc')
-            ->get()
-            ->keyBy('approver_id');
+            ->get();
     }
+
+    // A person can approve and also acknowledge. The selectable row keeps the regular plan.
+    $approvalPlans = $approvalPlanRows
+        ->reject(fn ($plan) => (bool) $plan->is_hcl_acknowledge)
+        ->keyBy('approver_id');
+    $hclAcknowledgePlans = $showHclStatus
+        ? $approvalPlanRows->filter(fn ($plan) => (bool) $plan->is_hcl_acknowledge)->values()
+        : collect();
 
     $lockedApproverIds = collect($lockedApproverIds ?? [])
         ->map(fn ($id) => (int) $id)
@@ -171,9 +179,52 @@
             @endif
         </div>
 
-        {{-- @if ($helpText)
-            <small class="form-text text-muted mt-2">{{ $helpText }}</small>
-        @endif --}}
+        @if ($hclAcknowledgePlans->isNotEmpty())
+            <div class="hcl-ack-status">
+                @foreach ($hclAcknowledgePlans as $plan)
+                    @php
+                        $hclStatus = (int) $plan->status;
+                        $hclBadge = $hclStatus === 1
+                            ? ['label' => 'Acknowledged', 'class' => 'badge-success', 'icon' => 'fa-check-circle']
+                            : ($hclStatus === 2
+                                ? ['label' => 'Rejected', 'class' => 'badge-danger', 'icon' => 'fa-times-circle']
+                                : ['label' => 'Pending', 'class' => 'badge-warning', 'icon' => 'fa-clock']);
+                    @endphp
+                    <div class="hcl-ack-status-row">
+                        <span class="approver-order">{{ $plan->approval_order }}</span>
+                        <div class="approver-info">
+                            <div class="approver-header">
+                                <span class="approver-name">{{ $plan->approver->name ?? 'HCL Director' }}</span>
+                                <span class="approval-status-badge badge {{ $hclBadge['class'] }}">
+                                    <i class="fas {{ $hclBadge['icon'] }}"></i> {{ $hclBadge['label'] }}
+                                </span>
+                            </div>
+                            <span class="approver-email">Acknowledge by HCL Director</span>
+                            @if ($hclStatus !== 0 && $plan->decisionAt())
+                                <div class="approver-status-at">
+                                    <i class="far fa-clock"></i> {{ $plan->decisionAt()->format('d/m/Y H:i') }}
+                                </div>
+                            @endif
+                            @if ($hclStatus !== 0 && $plan->remarks)
+                                <div class="approver-remarks">
+                                    <i class="fas fa-comment-alt"></i> {{ $plan->remarks }}
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
+        @if ($documentType === 'leave_request' && ! $isViewMode)
+            <div id="hcl-ack-{{ $componentId }}" class="hcl-ack-note" hidden>
+                <span class="hcl-ack-note__mark" aria-hidden="true">
+                    <i class="fas fa-file-alt"></i>
+                    <i class="fas fa-check"></i>
+                </span>
+                <p class="hcl-ack-note__text"></p>
+            </div>
+        @endif
 
         <!-- Approval Rules Information (Hidden in view mode) -->
         @if ($documentType && !$isViewMode)
@@ -257,6 +308,8 @@
                                 <li><strong>Level Manager:</strong> Approval dilakukan oleh <strong>Director</strong>
                                 </li>
                                 <li><strong>Level Director:</strong> Minimal satu approver level <strong>Director</strong> (bukan diri sendiri). Lebih dari satu tetap boleh, asal semuanya level Director
+                                </li>
+                                <li><strong>HCL Leave Acknowledge:</strong> Hanya pemohon yang usernya terdaftar di department <strong>Management</strong>. Langkah terakhir untuk role <strong>HCL Director</strong> ditambah setelah approval reguler di atas, dan tidak dipilih di sini. User di luar department itu tidak mendapat langkah ini.
                                 </li>
                                 <li>Approval dilakukan secara <strong>sequential</strong> sesuai urutan yang dipilih
                                 </li>
@@ -580,6 +633,71 @@
         font-size: 0.875rem;
     }
 
+    .hcl-ack-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+        padding: 0.85rem 1rem;
+        border: 1px solid #d5e3ef;
+        border-left: 3px solid #2f6f97;
+        border-radius: 0.375rem;
+        background: #f4f8fb;
+        color: #1c3d52;
+    }
+
+    .hcl-ack-note[hidden] {
+        display: none !important;
+    }
+
+    .hcl-ack-note.is-warning {
+        border-color: #f0d9c0;
+        border-left-color: #c47b3a;
+        background: #fff8f1;
+        color: #5c3b1e;
+    }
+
+    .hcl-ack-note.is-warning .hcl-ack-note__mark {
+        background: #c47b3a;
+    }
+
+    .hcl-ack-note__mark {
+        position: relative;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #2f6f97;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.05rem;
+    }
+
+    .hcl-ack-note__mark .fa-file-alt {
+        font-size: 0.95rem;
+    }
+
+    .hcl-ack-note__mark .fa-check {
+        position: absolute;
+        right: 7px;
+        bottom: 8px;
+        font-size: 0.45rem;
+        line-height: 1;
+        background: #2f6f97;
+    }
+
+    .hcl-ack-note.is-warning .hcl-ack-note__mark .fa-check {
+        background: #c47b3a;
+    }
+
+    .hcl-ack-note__text {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.45;
+    }
+
     .approval-rules-info {
         width: 100%;
     }
@@ -696,6 +814,53 @@
     .locked-approver-badge {
         opacity: 0.95;
         border-style: dashed;
+    }
+
+    .hcl-ack-status {
+        margin-top: 0.75rem;
+    }
+
+    .hcl-ack-status-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        background: #f4f8fb;
+        color: #1c3d52;
+        border: 1px solid #d5e3ef;
+        border-left: 3px solid #2f6f97;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+    }
+
+    .hcl-ack-status-row .approver-info {
+        flex: 1;
+        min-width: 0;
+        margin-left: 0.5rem;
+    }
+
+    .hcl-ack-status-row .approver-header {
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .hcl-ack-status-row .approval-status-badge {
+        margin-left: auto;
+    }
+
+    .hcl-ack-status-row .approver-order {
+        background: #2f6f97;
+        color: #fff;
+    }
+
+    .hcl-ack-status-row .approver-name {
+        font-weight: 600;
+        color: #1c3d52;
+    }
+
+    .hcl-ack-status-row .approver-email {
+        color: #5d7382;
     }
 </style>
 
@@ -981,3 +1146,51 @@
         initWhenReady();
     })();
 </script>
+@if ($documentType === 'leave_request' && ! $isViewMode)
+<script>
+    (function() {
+        const boxId = @json('hcl-ack-'.$componentId);
+        const infoUrl = @json(route('leave.requests.hcl-acknowledge-info'));
+
+        function paint(payload) {
+            const box = document.getElementById(boxId);
+            if (!box) {
+                return;
+            }
+            const text = box.querySelector('.hcl-ack-note__text');
+            const show = !!(payload && payload.applies && payload.message);
+            box.hidden = !show;
+            box.classList.toggle('is-warning', show && payload.tone === 'warning');
+            if (text) {
+                text.textContent = show ? payload.message : '';
+            }
+        }
+
+        function refresh() {
+            const employeeId = window.jQuery ? window.jQuery('#employee_id').val() : '';
+            if (!employeeId) {
+                paint({ applies: false });
+                return;
+            }
+            window.jQuery.get(infoUrl, { employee_id: employeeId })
+                .done(paint)
+                .fail(function() {
+                    paint({ applies: false });
+                });
+        }
+
+        function bind() {
+            if (typeof jQuery === 'undefined') {
+                setTimeout(bind, 100);
+                return;
+            }
+            jQuery(function() {
+                jQuery(document).on('change.hclAck', '#employee_id', refresh);
+                refresh();
+            });
+        }
+
+        bind();
+    })();
+</script>
+@endif
