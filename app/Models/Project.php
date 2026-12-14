@@ -88,4 +88,17 @@ class Project extends Model
     {
         return $query->where('project_status', 1);
     }
+
+    public function lotDestinationLabel(): string
+    {
+        return trim($this->project_code.' - '.$this->project_name);
+    }
+
+    public function lotDestinationOptionText(): string
+    {
+        $code = strtoupper(trim((string) ($this->company->code ?? '')));
+        $label = $this->lotDestinationLabel();
+
+        return $code !== '' ? $label.' ('.$code.')' : $label;
+    }
 }

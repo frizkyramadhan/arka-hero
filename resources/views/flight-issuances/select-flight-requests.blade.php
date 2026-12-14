@@ -63,6 +63,13 @@
                                                     </div>
                                                     <div class="col-md-2">
                                                         <div class="form-group">
+                                                            <label>Employee Name</label>
+                                                            <input type="text" class="form-control" id="employee_name"
+                                                                name="employee_name" placeholder="Search...">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
                                                             <label>Date From</label>
                                                             <input type="date" class="form-control" id="date_from"
                                                                 name="date_from">
@@ -190,6 +197,7 @@
                         d.status = statusVal && statusVal.length > 0 ? statusVal : null;
                         d.for_issuance = true; // Flag untuk default filter approved & issued
                         d.form_number = $('#form_number').val();
+                        d.employee_name = $('#employee_name').val();
                         d.date_from = $('#date_from').val();
                         d.date_to = $('#date_to').val();
                     }
@@ -314,7 +322,7 @@
             }
 
             $('#status, #date_from, #date_to').on('change', reloadKeepingSelection);
-            $('#form_number').on('keyup change', reloadKeepingSelection);
+            $('#form_number, #employee_name').on('keyup change', reloadKeepingSelection);
 
             // Reset filter + clear selection (explicit user action)
             $('#btn-reset').on('click', function() {
@@ -322,6 +330,7 @@
                 selectedFrIds = {};
                 $('#status').val(['approved', 'issued']).trigger('change.select2');
                 $('#form_number').val('');
+                $('#employee_name').val('');
                 $('#date_from').val('');
                 $('#date_to').val('');
                 table.ajax.reload(null, true);

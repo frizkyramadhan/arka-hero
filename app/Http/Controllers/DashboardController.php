@@ -28,6 +28,7 @@ use App\Models\LetterNumber;
 use App\Models\License;
 use App\Models\ManPowerPlan;
 use App\Models\Officialtravel;
+use App\Support\CompanyScope;
 use App\Models\OfficialtravelStop;
 use App\Models\Operableunit;
 use App\Models\OvertimeRequest;
@@ -189,7 +190,7 @@ class DashboardController extends Controller
         // Pending arrivals: any destination awaiting arrival the user may stamp (including manual destinations → origin project).
         $pendingArrivals = 0;
         if ($user->can('official-travels.stamp')) {
-            $pendingArrivalsQuery = Officialtravel::where('status', 'approved');
+            $pendingArrivalsQuery = Officialtravel::withoutGlobalScope(CompanyScope::class)->where('status', 'approved');
             if (! $user->hasRole('administrator')) {
                 UserProject::scopeOfficialTravelsPendingArrivalStampVisible($pendingArrivalsQuery, $user);
             } else {
@@ -206,7 +207,7 @@ class DashboardController extends Controller
         // Pending departures: destinations with arrival but no departure, scoped by project / manual rule.
         $pendingDepartures = 0;
         if ($user->can('official-travels.stamp')) {
-            $pendingDeparturesQuery = Officialtravel::where('status', 'approved');
+            $pendingDeparturesQuery = Officialtravel::withoutGlobalScope(CompanyScope::class)->where('status', 'approved');
             if (! $user->hasRole('administrator')) {
                 UserProject::scopeOfficialTravelsPendingDepartureStampVisible($pendingDeparturesQuery, $user);
             } else {
@@ -642,7 +643,13 @@ class DashboardController extends Controller
         //     return response()->json(['error' => 'Unauthorized'], 403);
         // }
 
-        $query = Officialtravel::with(['traveler.employee', 'stops'])
+        $unscoped = fn ($relation) => $relation->withoutGlobalScope(CompanyScope::class);
+        $query = Officialtravel::withoutGlobalScope(CompanyScope::class)
+            ->with([
+                'traveler' => $unscoped,
+                'traveler.employee' => $unscoped,
+                'stops',
+            ])
             ->where('status', 'approved');
         if (! $user->hasRole('administrator')) {
             UserProject::scopeOfficialTravelsPendingArrivalStampVisible($query, $user);
@@ -698,7 +705,13 @@ class DashboardController extends Controller
         //     return response()->json(['error' => 'Unauthorized'], 403);
         // }
 
-        $query = Officialtravel::with(['traveler.employee', 'stops'])
+        $unscoped = fn ($relation) => $relation->withoutGlobalScope(CompanyScope::class);
+        $query = Officialtravel::withoutGlobalScope(CompanyScope::class)
+            ->with([
+                'traveler' => $unscoped,
+                'traveler.employee' => $unscoped,
+                'stops',
+            ])
             ->where('status', 'approved');
         if (! $user->hasRole('administrator')) {
             UserProject::scopeOfficialTravelsPendingDepartureStampVisible($query, $user);
