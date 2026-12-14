@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use App\Models\Employee;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,6 +12,7 @@ use Carbon\Carbon;
 class EmployeeBond extends Model
 {
     use HasFactory;
+    use BelongsToCompany;
 
     protected $fillable = [
         'employee_id',

@@ -121,6 +121,21 @@
                                                 </div>
                                                 <div class="col-3">
                                                     <div class="form-group">
+                                                        <label class="form-control-label">Company</label>
+                                                        <select name="filter_company" class="form-control select2bs4"
+                                                            id="filter_company" style="width: 100%;">
+                                                            <option value="">- All -</option>
+                                                            @foreach ($companies as $company)
+                                                                <option value="{{ $company->id }}"
+                                                                    {{ request('filter_company') == $company->id ? 'selected' : '' }}>
+                                                                    {{ $company->code ?: '—' }} — {{ $company->name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-3">
+                                                    <div class="form-group">
                                                         <label class="form-control-label">Project</label>
                                                         <select name="filter_project" class="form-control select2bs4"
                                                             id="filter_project" style="width: 100%;">
@@ -194,14 +209,14 @@
                                     </div>
                                 </div>
                                 <div class="table-responsive">
-                                    <table id="example1" width="100%"
-                                        class="table table-bordered table-striped table-sm">
+                                    <table id="example1" width="100%" class="table table-bordered table-striped">
                                         <thead>
                                             <tr>
                                                 <th class="align-middle" width="5%">No</th>
                                                 <th class="align-middle">Name</th>
                                                 <th class="align-middle">Email</th>
                                                 <th class="align-middle">Employee</th>
+                                                <th class="align-middle">Company</th>
                                                 <th class="align-middle">Projects</th>
                                                 <th class="align-middle">Departments</th>
                                                 <th class="align-middle">Roles</th>
@@ -294,53 +309,6 @@
     <!-- Select2 -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/select2/css/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css') }}">
-    <style>
-        /* DataTable Header Styling */
-        #example1 thead th {
-            background-color: #f8f9fa;
-            border-color: #dee2e6;
-            font-weight: 600;
-            color: #495057;
-        }
-
-        #example1 {
-            width: 100% !important;
-            font-size: 0.875rem;
-        }
-
-        #example1 th,
-        #example1 td {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding: 0.5rem;
-        }
-
-        /* Allow wrapping for Name and Email columns */
-        #example1 th:nth-child(2),
-        #example1 td:nth-child(2),
-        #example1 th:nth-child(3),
-        #example1 td:nth-child(3) {
-            white-space: normal;
-            word-wrap: break-word;
-        }
-
-        /* Projects, Departments, and Roles columns - vertical display */
-        #example1 td:nth-child(5),
-        #example1 td:nth-child(6),
-        #example1 td:nth-child(7) {
-            white-space: normal;
-            vertical-align: top;
-        }
-
-        /* Badge styling for vertical layout */
-        #example1 td .d-flex.flex-column .badge {
-            display: inline-block;
-            width: fit-content;
-            max-width: 100%;
-            word-wrap: break-word;
-        }
-    </style>
 @endsection
 
 @section('scripts')
@@ -379,6 +347,7 @@
 
             var table = $("#example1").DataTable({
                 scrollX: true,
+                autoWidth: true,
                 processing: true,
                 serverSide: true,
                 searchDelay: 500, // Add delay for search input to prevent rapid requests
@@ -389,6 +358,7 @@
                         d.filter_name = $('#filter_name').val();
                         d.filter_email = $('#filter_email').val();
                         d.filter_employee = $('#filter_employee').val();
+                        d.filter_company = $('#filter_company').val();
                         d.filter_project = $('#filter_project').val();
                         d.filter_department = $('#filter_department').val();
                         d.filter_role = $('#filter_role').val();
@@ -435,6 +405,11 @@
                     {
                         data: "employee",
                         name: "employee",
+                        orderable: false,
+                    },
+                    {
+                        data: "companies",
+                        name: "companies",
                         orderable: false,
                     },
                     {
@@ -509,14 +484,14 @@
                 });
 
             // Immediate draw for select changes (no debounce needed)
-            $('#filter_project, #filter_department, #filter_role, #filter_status')
+            $('#filter_company, #filter_project, #filter_department, #filter_role, #filter_status')
                 .on('change', function() {
                     table.draw();
                 });
 
             $('#btn-reset').click(function() {
                 $('#filter_name, #filter_email, #filter_employee').val('');
-                $('#filter_project, #filter_department, #filter_role, #filter_status').val('').trigger(
+                $('#filter_company, #filter_project, #filter_department, #filter_role, #filter_status').val('').trigger(
                     'change');
                 table.draw();
             });

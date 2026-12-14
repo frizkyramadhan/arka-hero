@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 use App\Traits\HasLetterNumber;
 
@@ -12,7 +13,7 @@ use App\Traits\HasLetterNumber;
 
 class RecruitmentRequest extends Model implements NotifiableDocument
 {
-    use Uuids, HasLetterNumber;
+    use Uuids, HasLetterNumber, BelongsToCompany;
 
     protected $fillable = [
         'letter_number_id',

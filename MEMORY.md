@@ -1,5 +1,13 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-08
+**Last Updated**: 2026-12-10
+
+### [094] List tables stretch to full card width (2026-12-10)
+
+**Issue**: Official Travels list left an empty strip after Action on wide screens. DataTables `scrollX` sizes the table to content width, so columns stopped short of the card edge.
+
+**Fix**: `min-width: 100%` on `.dataTables_scrollHeadInner` and the header/body `table.dataTable` elements. Narrow screens still pan horizontally because content wider than the card keeps its calculated width.
+
+**Files**: `resources/views/layouts/partials/header.blade.php`
 
 ### [093] HCL Leave Acknowledge (2026-12-08)
 

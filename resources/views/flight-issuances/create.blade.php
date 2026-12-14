@@ -72,7 +72,7 @@
                                                 </div>
                                                 <input type="text" name="issued_number" id="issued_number"
                                                     class="form-control alert-warning @error('issued_number') is-invalid @enderror"
-                                                    value="{{ old('issued_number') }}" placeholder="FR0001/ARKA/LG/I/2026"
+                                                    value="{{ old('issued_number') }}" placeholder="FR0001/{{ \App\Models\Company::letterLabel() }}/LG/I/2026"
                                                     readonly required>
                                                 @error('issued_number')
                                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -697,6 +697,7 @@
                 const month = jsDate.getMonth() + 1; // 1-12
                 const year = jsDate.getFullYear();
                 const romanMonth = monthToRoman(month);
+                const companyLabel = @json(\App\Models\Company::letterLabel());
 
                 if (selectedOption.val() && selectedOption.text()) {
                     // Extract letter number from option text (same pattern as Official Travel)
@@ -704,7 +705,7 @@
 
                     if (letterNumber) {
                         // Generate issued number with selected letter number
-                        const formattedIssuedNumber = `${letterNumber}/ARKA/LG/${romanMonth}/${year}`;
+                        const formattedIssuedNumber = `${letterNumber}/${companyLabel}/LG/${romanMonth}/${year}`;
 
                         $('#issued_number').val(formattedIssuedNumber);
 
@@ -712,13 +713,13 @@
                         $('#issued_number').addClass('alert-success').removeClass('alert-warning');
                     } else {
                         // Reset to placeholder if no letter number found
-                        const defaultIssued = `[Letter Number]/ARKA/LG/${romanMonth}/${year}`;
+                        const defaultIssued = `[Letter Number]/${companyLabel}/LG/${romanMonth}/${year}`;
                         $('#issued_number').val(defaultIssued);
                         $('#issued_number').addClass('alert-warning').removeClass('alert-success');
                     }
                 } else {
                     // Reset to placeholder if no letter number selected
-                    const defaultIssued = `[Letter Number]/ARKA/LG/${romanMonth}/${year}`;
+                    const defaultIssued = `[Letter Number]/${companyLabel}/LG/${romanMonth}/${year}`;
                     $('#issued_number').val(defaultIssued);
                     $('#issued_number').addClass('alert-warning').removeClass('alert-success');
                 }

@@ -74,7 +74,7 @@ class LicenseImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnE
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'driver_license_no' => ['required'],
             'driver_license_type' => ['required'],
             'valid_date' => ['nullable'],

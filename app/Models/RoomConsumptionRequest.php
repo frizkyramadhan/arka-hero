@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\HasLetterNumber;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -13,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class RoomConsumptionRequest extends Model implements NotifiableDocument
 {
     use HasLetterNumber;
+    use BelongsToCompany;
     use HasUuids;
 
     public const STATUS_DRAFT = 'draft';

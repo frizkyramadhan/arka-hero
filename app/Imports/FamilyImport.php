@@ -73,7 +73,7 @@ class FamilyImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnEr
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'family_relationship' => ['required', 'in:Husband,Wife,Child,Parent,Sibling'],
             'family_name' => ['required', 'string']
         ];

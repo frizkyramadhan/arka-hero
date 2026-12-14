@@ -261,7 +261,7 @@
     <div class="form-wrap">
         <div class="header">
             <div class="logo-cell">
-                <img src="{{ url('assets/dist/img/logo.png') }}" alt="ARKA">
+                <x-company-logo :document="$order ?? $stockIn ?? $stockOut ?? null" fallback="assets/dist/img/logo.png" />
             </div>
             <div class="title-cell">{{ $formTitle }}</div>
         </div>

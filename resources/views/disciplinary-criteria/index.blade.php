@@ -53,17 +53,17 @@
                             </div>
                         </div>
                         <div class="table-responsive">
-                            <table id="criteria-table" width="100%" class="table table-sm table-bordered table-striped">
+                            <table id="criteria-table" width="100%" class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
-                                        <th class="text-center">No</th>
-                                        <th>Code</th>
-                                        <th>Title</th>
-                                        <th>Article</th>
-                                        <th class="text-center">Sanction Type</th>
-                                        <th class="text-center">Status</th>
-                                        <th class="text-center">Sort</th>
-                                        <th class="text-center" width="15%">Action</th>
+                                        <th class="align-middle text-center" width="5%">No</th>
+                                        <th class="align-middle">Code</th>
+                                        <th class="align-middle">Title</th>
+                                        <th class="align-middle">Article</th>
+                                        <th class="align-middle text-center">Sanction Type</th>
+                                        <th class="align-middle text-center" width="10%">Status</th>
+                                        <th class="align-middle text-center">Sort</th>
+                                        <th class="align-middle text-center" width="10%">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>

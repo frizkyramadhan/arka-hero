@@ -45,10 +45,10 @@
                                     <table id="example1" width="100%" class="table table-bordered table-striped">
                                         <thead>
                                             <tr>
-                                                <th style="width: 5%" class="text-center">No</th>
-                                                <th>Accommodation Name</th>
-                                                <th style="width: 10%" class="text-center">Status</th>
-                                                <th style="width: 10%" class="text-center">Action</th>
+                                                <th class="align-middle text-center" width="5%">No</th>
+                                                <th class="align-middle">Accommodation Name</th>
+                                                <th class="align-middle text-center" width="10%">Status</th>
+                                                <th class="align-middle text-center" width="10%">Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>

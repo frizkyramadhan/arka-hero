@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use App\Support\UserProject;
 use App\Traits\HasLetterNumber;
 use Illuminate\Database\Eloquent\Builder;
@@ -16,6 +17,7 @@ class Officialtravel extends Model implements NotifiableDocument
 {
     use HasFactory;
     use HasLetterNumber;
+    use BelongsToCompany;
     use HasUuids;
 
     protected $guarded = [];
@@ -675,14 +677,14 @@ class Officialtravel extends Model implements NotifiableDocument
 
     /**
      * Format official travel (LOT) number.
-     * Pattern: ARKA/[Letter Number]/HR-[Project Code]/bulan-romawi/tahun
+     * Pattern: {Company code}/[Letter Number]/HR-[Project Code]/bulan-romawi/tahun
      */
-    public static function formatOfficialTravelNumber(string $letterNumber, string $projectCode, ?\DateTimeInterface $date = null): string
+    public static function formatOfficialTravelNumber(string $letterNumber, string $projectCode, ?\DateTimeInterface $date = null, ?int $companyId = null): string
     {
         $date = $date ? \Carbon\Carbon::parse($date) : now();
         $romanMonth = self::monthToRoman((int) $date->format('n'));
 
-        return sprintf('ARKA/%s/HR-%s/%s/%s', $letterNumber, $projectCode, $romanMonth, $date->format('Y'));
+        return sprintf('%s/%s/HR-%s/%s/%s', Company::letterLabel($companyId), $letterNumber, $projectCode, $romanMonth, $date->format('Y'));
     }
 
     /**
@@ -694,7 +696,7 @@ class Officialtravel extends Model implements NotifiableDocument
         $romanMonth = self::monthToRoman((int) $date->format('n'));
         $projectPart = $projectCode ?: '[Project Code]';
 
-        return sprintf('ARKA/[Letter Number]/HR-%s/%s/%s', $projectPart, $romanMonth, $date->format('Y'));
+        return sprintf('%s/[Letter Number]/HR-%s/%s/%s', Company::letterLabel(), $projectPart, $romanMonth, $date->format('Y'));
     }
 
     private static function monthToRoman(int $number): string

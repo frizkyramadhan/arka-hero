@@ -42,8 +42,9 @@
                 <tr>
                     <td align="center" class="email-padding" style="padding: 16px 22px 12px; border-bottom: 2px solid #d9d0c4; background-color: #faf8f5;">
                         @if (!empty($logoUrl))
-                            <img src="{{ $logoUrl }}" alt="ARKA logo" width="160" height="40"
-                                 style="display: block; margin: 0 auto 8px auto; border: 0; outline: none; text-decoration: none; max-width: 160px; height: auto;">
+                            <img src="{{ $logoUrl }}" alt="{{ $logoAlt ?? 'ARKA logo' }}" width="{{ $logoWidth ?? 160 }}"
+                                 @if (!empty($logoHeight)) height="{{ $logoHeight }}" @endif
+                                 style="display: block; margin: 0 auto 8px auto; border: 0; outline: none; text-decoration: none; max-width: {{ $logoWidth ?? 160 }}px; height: auto;">
                         @endif
                         <div style="margin: 0; color: #3f4a55; font-size: 18px; line-height: 22px; font-weight: bold;">{{ $appName }}</div>
                         <div style="margin-top: 4px; color: #7a746c; font-size: 13px; line-height: 18px;">{{ $headline }} — {{ $documentLabel }} {{ $reference }}</div>

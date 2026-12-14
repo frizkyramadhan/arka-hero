@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class SupplyItemCategory extends Model
 {
     use HasUuids;
+    use BelongsToCompany;
 
     /** Default seeded prefix for office supplies (ATK workbook origin). */
     public const PREFIX_OFFICE_SUPPLY = 'GAA';

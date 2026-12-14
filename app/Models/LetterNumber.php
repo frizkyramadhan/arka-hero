@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 class LetterNumber extends Model
 {
     use HasFactory;
+    use BelongsToCompany;
 
     protected $guarded = [];
 
@@ -158,6 +160,12 @@ class LetterNumber extends Model
      * Menggunakan database sequence untuk menghindari race condition
      * Sequence per category/year/project_id
      */
+    public static function composeLetterNumber(string $categoryCode, int $sequence, ?int $companyId = null): string
+    {
+        // Sequence form is shared. The company code is the label in LOT and LG, not a suffix here.
+        return $categoryCode.sprintf('%04d', $sequence);
+    }
+
     public function generateLetterNumberReliable()
     {
         // Pastikan relasi category sudah di-load
@@ -198,7 +206,7 @@ class LetterNumber extends Model
                 $this->sequence_number = $nextSequence;
                 $this->year = $year;
                 $formattedSequence = sprintf('%04d', $nextSequence);
-                $this->letter_number = "{$category->category_code}{$formattedSequence}";
+                $this->letter_number = static::composeLetterNumber($category->category_code, $nextSequence, $this->company_id);
 
                 // Match DB unique index: letter_number + year + project_id
                 $exists = static::where('letter_number', $this->letter_number)
@@ -452,7 +460,7 @@ class LetterNumber extends Model
 
             return [
                 'next_sequence' => $nextSequence,
-                'next_letter_number' => "{$category->category_code}{$formattedSequence}",
+                'next_letter_number' => static::composeLetterNumber($category->category_code, $nextSequence, $projectId ? Project::query()->whereKey($projectId)->value('company_id') : null),
                 'year' => $year,
                 'project_id' => $projectId,
                 'category_code' => $category->category_code
@@ -502,7 +510,7 @@ class LetterNumber extends Model
 
             $estimates[$category->id] = [
                 'next_sequence' => $nextSequence,
-                'next_letter_number' => "{$category->category_code}{$formattedSequence}",
+                'next_letter_number' => static::composeLetterNumber($category->category_code, $nextSequence, \App\Support\CompanyContext::id()),
                 'year' => $year,
                 'project_id' => (count($projectIds) === 1) ? $projectIds[0] : null, // Specific project or aggregate
                 'category_code' => $category->category_code

@@ -10,6 +10,7 @@ use App\Imports\MultipleSheetImport;
 use App\Imports\PersonalImport;
 use App\Imports\TaxImport;
 use App\Models\Additionaldata;
+use App\Models\Company;
 use App\Models\Administration;
 use App\Models\Bank;
 use App\Models\Course;
@@ -31,6 +32,7 @@ use App\Models\Position;
 use App\Models\Religion;
 use App\Models\Taxidentification;
 use App\Services\AraimInventoriesClient;
+use App\Support\CompanyContext;
 use App\Support\EmployeeSupportingDocumentStorage;
 use App\Support\UserProject;
 use Illuminate\Database\QueryException;
@@ -1276,20 +1278,27 @@ class EmployeeController extends Controller
 
     public function export(Request $request)
     {
+        if (! CompanyContext::id()) {
+            return redirect()->back()->with('toast_error', 'Pilih company dulu sebelum export.');
+        }
+
         // Generous limits for potentially large multi-sheet Excel files.
         ini_set('memory_limit', '512M');
         set_time_limit(300);
 
         try {
             $ids = $this->filteredEmployeeIdsForExport($request);
+            $company = Company::query()->find(CompanyContext::id());
+            $code = $company?->code ?: 'company';
 
             Log::info('Employee export', [
+                'company_id' => CompanyContext::id(),
                 'filters'      => $request->only(['date1', 'date2', 'nik', 'fullname', 'department_name', 'position_name', 'project_code', 'grade_id', 'level_id', 'class', 'status', 'search']),
                 'employee_count' => count($ids),
             ]);
 
             return (new MultipleSheetExport($ids))
-                ->download('export-' . date('Y-m-d') . '.xlsx');
+                ->download('employees-' . $code . '-' . date('Y-m-d') . '.xlsx');
         } catch (\Throwable $e) {
             Log::error('Employee export failed', [
                 'error'   => $e->getMessage(),
@@ -1305,6 +1314,10 @@ class EmployeeController extends Controller
 
     public function import(Request $request)
     {
+        if (! CompanyContext::id()) {
+            return redirect()->back()->with('toast_error', 'Pilih company dulu sebelum import.');
+        }
+
         $this->validate($request, [
             'employee' => 'required|mimes:xls,xlsx',
         ], [

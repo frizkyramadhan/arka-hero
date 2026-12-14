@@ -107,7 +107,7 @@ class EmployeeWorkforceApiController extends Controller
             ]);
         }
 
-        $employees = Employee::query()->whereIn('id', $employeeIds->all())->orderBy('fullname')->get();
+        $employees = Employee::query()->with('company')->whereIn('id', $employeeIds->all())->orderBy('fullname')->get();
 
         $data = [];
         $leaveTotal = 0;
@@ -154,7 +154,7 @@ class EmployeeWorkforceApiController extends Controller
             ->with([
                 'leaveType',
                 'administration',
-                'employee',
+                'employee.company',
                 'cancellations' => fn ($q) => $q->orderByDesc('requested_at'),
             ])
             ->orderByDesc('approved_at')
@@ -183,13 +183,13 @@ class EmployeeWorkforceApiController extends Controller
             ->where('approved_at', '>=', $from)
             ->where('approved_at', '<=', $to)
             ->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'stops.arrivalChecker',
                 'stops.departureChecker',
                 'creator',
@@ -221,7 +221,7 @@ class EmployeeWorkforceApiController extends Controller
             ->where('finished_at', '>=', $from)
             ->where('finished_at', '<=', $to)
             ->whereHas('details', fn ($q) => $q->whereNotNull('administration_id'))
-            ->with(['project', 'details' => fn ($q) => $q->orderBy('sort_order'), 'details.administration.employee'])
+            ->with(['project', 'details' => fn ($q) => $q->orderBy('sort_order'), 'details.administration.employee.company'])
             ->orderByDesc('finished_at')
             ->get();
 
@@ -516,7 +516,7 @@ class EmployeeWorkforceApiController extends Controller
     private function applyWorkforceAdministrationScope(Employee $employee, ?Carbon $periodFrom): void
     {
         $admins = $employee->administrations()
-            ->with(['position.department', 'project'])
+            ->with(['position.department', 'project', 'company'])
             ->get()
             ->filter(fn (Administration $a) => $this->administrationEligibleForWorkforcePeriod($a, $periodFrom))
             ->values();
@@ -704,7 +704,7 @@ class EmployeeWorkforceApiController extends Controller
             ->with([
                 'leaveType',
                 'administration',
-                'employee',
+                'employee.company',
                 'cancellations' => fn ($q) => $q->orderByDesc('requested_at'),
             ])
             ->orderByDesc('approved_at')
@@ -725,13 +725,13 @@ class EmployeeWorkforceApiController extends Controller
             ->where('approved_at', '>=', $from)
             ->where('approved_at', '<=', $to)
             ->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'stops.arrivalChecker',
                 'stops.departureChecker',
                 'creator',
@@ -761,7 +761,7 @@ class EmployeeWorkforceApiController extends Controller
             ->whereHas('details', function ($q) use ($adminIds) {
                 $q->whereIn('administration_id', $adminIds);
             })
-            ->with(['project', 'details' => fn ($q) => $q->orderBy('sort_order'), 'details.administration.employee'])
+            ->with(['project', 'details' => fn ($q) => $q->orderBy('sort_order'), 'details.administration.employee.company'])
             ->orderByDesc('finished_at')
             ->get();
     }

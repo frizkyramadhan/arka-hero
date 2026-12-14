@@ -59,6 +59,6 @@
     'rows' => $rows,
     'minRows' => 20,
     'signatures' => $signatures,
-    'footerCode' => 'ARKA/HCS/IV/06.23',
+    'footerCode' => \App\Models\Company::formFooter('06.23', $stockIn),
     'backUrl' => route('supplies.stock-ins.show', $stockIn),
 ])

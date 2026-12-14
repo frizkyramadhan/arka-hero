@@ -283,7 +283,7 @@
             {{-- Header --}}
             <div class="header">
                 <div class="logo-cell">
-                    <img src="{{ asset('assets/dist/img/logo.png') }}" alt="ARKA">
+                    <x-company-logo :document="$doc" fallback="assets/dist/img/logo.png" />
                 </div>
                 <div class="title">Room &amp; Consumption Request Form</div>
             </div>

@@ -4,6 +4,7 @@ namespace App\Imports;
 
 use App\Models\Employee;
 use App\Models\Religion;
+use App\Support\CompanyContext;
 use Maatwebsite\Excel\Concerns\ToModel;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Maatwebsite\Excel\Concerns\Importable;
@@ -244,10 +245,25 @@ class PersonalImport implements ToModel, WithHeadingRow, WithMultipleSheets, Wit
                 }
             }
 
-            // Use updateOrCreate to handle both insert and update scenarios
+            $companyId = CompanyContext::id();
+            if (! $companyId) {
+                $this->onFailure(new Failure(
+                    $this->rowNumber,
+                    'identity_card_no',
+                    ['Select a company before importing employees.'],
+                    $row
+                ));
+
+                return null;
+            }
+
+            // Match inside the active company so the same identity card can exist in another company.
             $employee = Employee::updateOrCreate(
-                ['identity_card' => trim($row['identity_card_no'])], // The attribute(s) to search by
-                $employeeData // The attributes to update or create with
+                [
+                    'company_id' => $companyId,
+                    'identity_card' => trim($row['identity_card_no']),
+                ],
+                $employeeData
             );
 
             return $employee;

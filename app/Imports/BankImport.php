@@ -75,7 +75,7 @@ class BankImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFail
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'bank_name' => ['nullable', 'string', 'exists:banks,bank_name']
         ];
     }

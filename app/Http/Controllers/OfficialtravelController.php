@@ -470,7 +470,10 @@ class OfficialtravelController extends Controller
                     ->orderBy('created_at', 'desc')
                     ->first();
 
-                $sequence = $lastTravel ? (int) substr($lastTravel->official_travel_number, 6, 4) + 1 : 1;
+                $sequence = 1;
+                if ($lastTravel && preg_match('/B(\d{4})/', (string) $lastTravel->official_travel_number, $match)) {
+                    $sequence = (int) $match[1] + 1;
+                }
                 $travelNumber = Officialtravel::formatOfficialTravelNumber(sprintf('B%04d', $sequence), $projectCode);
             }
 

@@ -3,6 +3,7 @@
 namespace App\Imports;
 
 use App\Models\Administration;
+use App\Support\CompanyContext;
 use App\Models\Employee;
 use App\Models\Project;
 use App\Models\Position;
@@ -87,7 +88,7 @@ class AdministrationImport implements ToModel, WithHeadingRow, WithValidation, S
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'project_code' => ['nullable', 'string', 'exists:projects,project_code'],
             'position' => ['nullable', 'string', 'exists:positions,position_name'],
             'grade' => ['nullable', 'string', 'exists:grades,name'],
@@ -306,6 +307,7 @@ class AdministrationImport implements ToModel, WithHeadingRow, WithValidation, S
             // Prepare data for administration record
             $administrationData = [
                 'employee_id' => $employee->id,
+                'company_id' => CompanyContext::id(),
                 'project_id' => $project->id,
                 'position_id' => $position->id,
                 'grade_id' => $grade ? $grade->id : null,

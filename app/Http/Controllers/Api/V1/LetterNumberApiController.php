@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Http\Controllers\Controller;
+use App\Http\Resources\CompanyResource;
 use App\Models\LetterNumber;
 use App\Models\LetterSubject;
 use Illuminate\Http\JsonResponse;
@@ -266,7 +266,7 @@ class LetterNumberApiController extends Controller
             $letterNumber = LetterNumber::with([
                 'category',
                 'subject',
-                'administration.employee',
+                'administration.employee.company',
                 'administration.project',
                 'project',
                 'reservedBy',
@@ -289,6 +289,7 @@ class LetterNumberApiController extends Controller
                     'remarks' => $letterNumber->remarks,
                     'status' => $letterNumber->status,
                     'employee_name' => $letterNumber->employee_name,
+                    'company' => CompanyResource::identifier($letterNumber->administration?->employee?->company ?? $letterNumber->company),
                     'nik' => $letterNumber->nik,
                     'project_id' => $letterNumber->project_id,
                     'project_code' => $letterNumber->administration && $letterNumber->administration->project

@@ -73,7 +73,7 @@ class TaxImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFailu
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'tax_identification_no' => ['required'],
             'valid_date' => ['nullable'],
         ];

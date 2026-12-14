@@ -18,6 +18,7 @@ class WorkforceAdministrationResource extends JsonResource
         return [
             'id' => $this->id,
             'nik' => $this->nik,
+            'company' => CompanyResource::identifier($this->company),
             'is_active' => (int) $this->is_active,
             'termination_date' => $this->termination_date?->format('Y-m-d'),
             'termination_reason' => $this->termination_reason,

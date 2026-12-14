@@ -72,7 +72,7 @@ class OperableunitImport implements ToModel, WithHeadingRow, WithValidation, Ski
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'unit_name' => ['required', 'string', 'in:LV / SARANA, DUMP TRUCK, ADT, EXCAVATOR, DOZER, GRADER, COMPACTOR, CRANE, OTHER'],
             'unit_type' => ['nullable', 'string'],
             'remarks' => ['nullable', 'string'],

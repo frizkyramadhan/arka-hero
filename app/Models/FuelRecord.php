@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 
 class FuelRecord extends Model
 {
+    use BelongsToCompany;
     use Uuids;
 
     public const STATUS_SUBMITTED = 'submitted';
@@ -20,6 +22,7 @@ class FuelRecord extends Model
     public const STATUS_CLAIMED = 'claimed';
 
     protected $fillable = [
+        'company_id',
         'vehicle_id',
         'fuel_date',
         'odometer',

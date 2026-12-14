@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Project;
 use App\Models\User;
+use App\Support\CompanyScope;
 use App\Support\HclLeaveAcknowledge;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -65,6 +67,7 @@ class UserController extends Controller
         $roles = Role::orderBy('name', 'asc')->get();
         $projects = Project::where('project_status', 1)->orderBy('project_code', 'asc')->get();
         $departments = Department::where('department_status', 1)->orderBy('department_name', 'asc')->get();
+        $companies = Company::query()->orderBy('name')->get();
         $employees = Employee::whereDoesntHave('user')
             ->join('administrations', 'employees.id', '=', 'administrations.employee_id')
             ->where('administrations.is_active', 1)
@@ -79,7 +82,7 @@ class UserController extends Controller
         $rolesSummary = Role::withCount('users', 'permissions')->orderBy('name', 'asc')->get();
         $permissionsSummary = Permission::withCount('roles')->orderBy('name', 'asc')->get();
 
-        return view('users.index', compact('title', 'subtitle', 'roles', 'projects', 'departments', 'employees', 'stats', 'rolesSummary', 'permissionsSummary'));
+        return view('users.index', compact('title', 'subtitle', 'roles', 'projects', 'departments', 'companies', 'employees', 'stats', 'rolesSummary', 'permissionsSummary'));
     }
 
     public function getUserDetails($id)
@@ -97,7 +100,13 @@ class UserController extends Controller
 
     public function getUsers(Request $request)
     {
-        $users = User::with(['roles', 'projects', 'departments', 'employee'])->orderBy('name', 'asc');
+        $users = User::with([
+            'roles',
+            'projects',
+            'departments',
+            'companies',
+            'employee' => fn ($q) => $q->withoutGlobalScope(CompanyScope::class),
+        ])->orderBy('name', 'asc');
         $roles = Role::orderBy('name', 'asc')->get();
 
         return datatables()->of($users)
@@ -148,6 +157,20 @@ class UserController extends Controller
 
                 return $html;
             })
+            ->addColumn('companies', function ($model) {
+                $companies = $model->companies;
+                if ($companies->isEmpty()) {
+                    return '<span class="text-muted">-</span>';
+                }
+                $html = '<div class="d-flex flex-wrap">';
+                foreach ($companies as $company) {
+                    $label = $company->code ? e($company->code) : '—';
+                    $html .= '<span class="'.$company->codeBadgeClass().' mr-1 mb-1" title="'.e($company->name).'">'.$label.'</span>';
+                }
+                $html .= '</div>';
+
+                return $html;
+            })
             ->addColumn('employee', function ($model) {
                 if ($model->employee) {
                     return '<span class="badge badge-success">'.$model->employee->fullname.'</span>';
@@ -187,6 +210,10 @@ class UserController extends Controller
                             })
                             ->orWhereHas('roles', function ($q) use ($searchValue) {
                                 $q->where('name', 'LIKE', "%$searchValue%");
+                            })
+                            ->orWhereHas('companies', function ($q) use ($searchValue) {
+                                $q->where('name', 'LIKE', "%$searchValue%")
+                                    ->orWhere('code', 'LIKE', "%$searchValue%");
                             });
                     });
                 }
@@ -204,7 +231,15 @@ class UserController extends Controller
                 // Filter by employee
                 if (! empty($request->get('filter_employee'))) {
                     $instance->whereHas('employee', function ($q) use ($request) {
-                        $q->where('fullname', 'LIKE', '%'.$request->get('filter_employee').'%');
+                        $q->withoutGlobalScope(CompanyScope::class)
+                            ->where('fullname', 'LIKE', '%'.$request->get('filter_employee').'%');
+                    });
+                }
+
+                // Filter by company
+                if (! empty($request->get('filter_company'))) {
+                    $instance->whereHas('companies', function ($q) use ($request) {
+                        $q->where('companies.id', $request->get('filter_company'));
                     });
                 }
 
@@ -237,7 +272,7 @@ class UserController extends Controller
             ->addColumn('action', function ($model) use ($roles) {
                 return view('users.action', compact('model', 'roles'))->render();
             })
-            ->rawColumns(['roles', 'projects', 'departments', 'employee', 'user_status', 'action'])
+            ->rawColumns(['roles', 'projects', 'departments', 'companies', 'employee', 'user_status', 'action'])
             ->toJson();
     }
 
@@ -257,9 +292,10 @@ class UserController extends Controller
             ->select('employees.*', 'administrations.nik')
             ->orderBy('administrations.nik', 'asc')
             ->get();
+        $companies = \App\Models\Company::query()->orderBy('name')->get();
         $title = 'Create User';
 
-        return view('users.create', compact('roles', 'projects', 'departments', 'employees', 'title'));
+        return view('users.create', compact('roles', 'projects', 'departments', 'employees', 'companies', 'title'));
     }
 
     /**
@@ -280,6 +316,8 @@ class UserController extends Controller
                 'roles' => 'required|array|min:1',
                 'projects' => 'nullable|array',
                 'departments' => 'nullable|array',
+                'companies' => 'required|array|min:1',
+                'companies.*' => 'exists:companies,id',
             ], [
                 'name.required' => 'Name is required',
                 'username.required' => 'Username is required',
@@ -350,6 +388,8 @@ class UserController extends Controller
                 $user->departments()->sync($request->departments);
             }
 
+            $this->syncCompanies($user, $request->input('companies', []));
+
             DB::commit();
 
             return redirect('users')->with('toast_success', 'User added successfully!');
@@ -393,7 +433,7 @@ class UserController extends Controller
      */
     public function edit($id)
     {
-        $user = User::with(['roles', 'projects', 'departments', 'employee'])->findOrFail($id);
+        $user = User::with(['roles', 'projects', 'departments', 'companies', 'employee'])->findOrFail($id);
         $roles = Role::with('permissions')->orderBy('name', 'asc')->get();
         $projects = Project::where('project_status', 1)->orderBy('project_code', 'asc')->get();
         $departments = Department::where('department_status', 1)->orderBy('department_name', 'asc')->get();
@@ -407,9 +447,11 @@ class UserController extends Controller
         $userRoleNames = $user->roles->pluck('name')->toArray();
         $userProjectIds = $user->projects->pluck('id')->toArray();
         $userDepartmentIds = $user->departments->pluck('id')->toArray();
+        $userCompanyIds = $user->companies->pluck('id')->all();
+        $companies = \App\Models\Company::query()->orderBy('name')->get();
         $title = 'Edit User';
 
-        return view('users.edit', compact('user', 'roles', 'projects', 'departments', 'employees', 'userRoleNames', 'userProjectIds', 'userDepartmentIds', 'title'));
+        return view('users.edit', compact('user', 'roles', 'projects', 'departments', 'employees', 'companies', 'userRoleNames', 'userProjectIds', 'userDepartmentIds', 'userCompanyIds', 'title'));
     }
 
     /**
@@ -431,6 +473,8 @@ class UserController extends Controller
                 'user_status' => 'required',
                 'projects' => 'nullable|array',
                 'departments' => 'nullable|array',
+                'companies' => 'required|array|min:1',
+                'companies.*' => 'exists:companies,id',
             ], [
                 'name.required' => 'Name is required',
                 'username.required' => 'Username is required',
@@ -492,6 +536,8 @@ class UserController extends Controller
             } else {
                 $user->departments()->detach();
             }
+
+            $this->syncCompanies($user, $request->input('companies', []));
 
             DB::commit();
 
@@ -576,6 +622,14 @@ class UserController extends Controller
                 'success' => false,
                 'message' => 'Failed to load users',
             ], 500);
+        }
+    }
+
+    private function syncCompanies(User $user, array $companyIds): void
+    {
+        $user->companies()->sync($companyIds);
+        if (! in_array((int) $user->last_active_company_id, array_map('intval', $companyIds), true)) {
+            $user->forceFill(['last_active_company_id' => $companyIds[0] ?? null])->save();
         }
     }
 }

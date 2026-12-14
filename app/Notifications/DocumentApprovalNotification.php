@@ -52,7 +52,7 @@ class DocumentApprovalNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $viewData = $this->mailViewData($notifiable, true);
-        $logoPath = self::logoFilesystemPath();
+        $logoPath = $this->brandLogoFilesystemPath();
 
         $mail = (new MailMessage)
             ->subject($viewData['subject'])
@@ -72,7 +72,8 @@ class DocumentApprovalNotification extends Notification implements ShouldQueue
         $fromAddress = (string) config('document_notifications.from.address');
         $mail->withSymfonyMessage(function ($message) use ($logoPath, $fromAddress) {
             if ($logoPath !== null) {
-                $message->embedFromPath($logoPath, 'arka-logo', 'image/jpeg');
+                $mime = str_ends_with(strtolower($logoPath), '.png') ? 'image/png' : 'image/jpeg';
+                $message->embedFromPath($logoPath, 'arka-logo', $mime);
             }
 
             $headers = $message->getHeaders();
@@ -103,9 +104,10 @@ class DocumentApprovalNotification extends Notification implements ShouldQueue
         $title = $this->document->notificationTitle();
         $url = $this->resolveActionUrl();
         $recipientName = self::resolveRecipientDisplayName($notifiable);
-        $logoUrl = $embedLogo && self::logoFilesystemPath() !== null
+        $adikaraLogo = \App\Support\CompanyBrand::isAdikara(\App\Support\CompanyBrand::from($this->document));
+        $logoUrl = $embedLogo && $this->brandLogoFilesystemPath() !== null
             ? 'cid:arka-logo'
-            : self::logoUrl();
+            : $this->brandLogoUrl();
 
         $subject = match ($this->event) {
             self::EVENT_APPROVAL_REQUESTED, self::EVENT_APPROVAL_NEEDED => "[{$appName}] {$label} {$reference} needs your approval",
@@ -145,6 +147,9 @@ class DocumentApprovalNotification extends Notification implements ShouldQueue
             'cta' => $cta,
             'actionUrl' => $url,
             'logoUrl' => $logoUrl,
+            'logoAlt' => \App\Support\CompanyBrand::logoAlt($this->document),
+            'logoWidth' => $adikaraLogo ? 302 : 160,
+            'logoHeight' => $adikaraLogo ? null : 40,
             'recipientName' => $recipientName,
             'event' => $this->event,
             'documentType' => $this->document->notificationDocumentType(),
@@ -189,6 +194,28 @@ class DocumentApprovalNotification extends Notification implements ShouldQueue
     public static function approvalRequestsUrl(): string
     {
         return route('approval.requests.index');
+    }
+
+    public function brandLogoUrl(): string
+    {
+        if (\App\Support\CompanyBrand::isAdikara(\App\Support\CompanyBrand::from($this->document))) {
+            $base = rtrim((string) config('document_notifications.base_url'), '/');
+
+            return $base.'/'.\App\Support\CompanyBrand::ADIKARA_LOGO;
+        }
+
+        return self::logoUrl();
+    }
+
+    public function brandLogoFilesystemPath(): ?string
+    {
+        if (\App\Support\CompanyBrand::isAdikara(\App\Support\CompanyBrand::from($this->document))) {
+            $full = public_path(\App\Support\CompanyBrand::ADIKARA_LOGO);
+
+            return is_file($full) ? $full : null;
+        }
+
+        return self::logoFilesystemPath();
     }
 
     public static function logoUrl(): string

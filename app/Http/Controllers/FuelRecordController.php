@@ -96,6 +96,7 @@ class FuelRecordController extends Controller
         try {
             DB::beginTransaction();
             $data['total_cost'] = round((float) $data['quantity'] * (float) $data['price_per_liter'], 2);
+            $data = $this->stampVehicleCompany($data);
             $this->assertReceiptNotDuplicate($data);
             $data['created_by'] = Auth::id();
             $data['status'] = FuelRecord::STATUS_VERIFIED;
@@ -150,6 +151,7 @@ class FuelRecordController extends Controller
         try {
             DB::beginTransaction();
             $data['total_cost'] = round((float) $data['quantity'] * (float) $data['price_per_liter'], 2);
+            $data = $this->stampVehicleCompany($data);
             $this->assertReceiptNotDuplicate($data, $fuelRecord->id);
             if ($request->hasFile('receipt_image')) {
                 $this->deleteReceipt($fuelRecord->receipt_image);
@@ -279,6 +281,7 @@ class FuelRecordController extends Controller
             DB::beginTransaction();
 
             $data['total_cost'] = $this->resolveTotal($data);
+            $data = $this->stampVehicleCompany($data);
             $this->assertReceiptNotDuplicate($data);
             $data['created_by'] = Auth::id();
             $data['driver_id'] = Auth::user()?->employee_id;
@@ -357,6 +360,7 @@ class FuelRecordController extends Controller
         try {
             DB::beginTransaction();
             $data['total_cost'] = $this->resolveTotal($data);
+            $data = $this->stampVehicleCompany($data);
             $this->assertReceiptNotDuplicate($data, $fuelRecord->id);
             $data['status'] = FuelRecord::STATUS_SUBMITTED;
             $data['verification_notes'] = null;
@@ -492,6 +496,24 @@ class FuelRecordController extends Controller
     /* ------------------------------------------------------------------ */
     /* Helpers                                                             */
     /* ------------------------------------------------------------------ */
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function stampVehicleCompany(array $data): array
+    {
+        $vehicle = Vehicle::query()->find($data['vehicle_id'] ?? null);
+        if (! $vehicle || ! $vehicle->company_id) {
+            throw ValidationException::withMessages([
+                'vehicle_id' => 'Vehicle is not in the active company.',
+            ]);
+        }
+
+        $data['company_id'] = $vehicle->company_id;
+
+        return $data;
+    }
 
     protected function validated(Request $request): array
     {

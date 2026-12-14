@@ -347,7 +347,7 @@
         <div class="container">
             <!-- Header -->
             <div class="header">
-                <img src="{{ asset('images/logo_2.jpg') }}" alt="ARKA" style="width: 200px; height: auto;">
+                <x-company-logo :document="$fptk" fallback="images/logo_2.jpg" style="width: 200px; height: auto;" />
                 <div class="document-title">FORMULIR PERMINTAAN TENAGA KERJA</div>
                 <div class="document-number">{{ $letterInfo['display_number'] ?? $fptk->request_number }}</div>
             </div>
@@ -573,7 +573,7 @@
 
             <!-- Footer -->
             <div class="footer">
-                <div>ARKA/HCS/IV/01.01</div>
+                <div>{{ \App\Models\Company::formFooter('01.01', $fptk) }}</div>
                 <div>Rev.2</div>
                 <div>Page 1/1</div>
             </div>

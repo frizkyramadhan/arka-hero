@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\CompanyController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\EmployeeApiController;
 use App\Http\Controllers\Api\V1\EmployeeWorkforceApiController;
@@ -35,6 +36,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+Route::get('companies', [CompanyController::class, 'index'])->name('api.companies.index');
+Route::get('companies/{company}', [CompanyController::class, 'show'])->name('api.companies.show');
 Route::apiResource('positions', PositionController::class);
 Route::apiResource('departments', DepartmentController::class);
 Route::apiResource('projects', ProjectController::class);

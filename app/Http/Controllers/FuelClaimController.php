@@ -105,7 +105,10 @@ class FuelClaimController extends Controller
                 throw new \RuntimeException('Some selected records are not available (must be verified and unclaimed).');
             }
 
+            $companyId = $this->singleCompanyId($records);
+
             $claim = FuelClaim::create([
+                'company_id' => $companyId,
                 'claim_number' => FuelClaim::generateClaimNumber(),
                 'period_from' => $data['period_from'] ?? $records->min('fuel_date'),
                 'period_to' => $data['period_to'] ?? $records->max('fuel_date'),
@@ -202,6 +205,8 @@ class FuelClaimController extends Controller
                     throw new \RuntimeException('Some selected receipts are no longer available.');
                 }
 
+                $this->singleCompanyId($records, (int) $claim->company_id);
+
                 FuelRecord::query()
                     ->whereIn('id', $records->pluck('id'))
                     ->update([
@@ -277,6 +282,11 @@ class FuelClaimController extends Controller
                     throw new \RuntimeException('Receipt does not belong to this claim.');
                 }
 
+                $vehicle = Vehicle::query()->find($data['vehicle_id']);
+                if (! $vehicle || (int) $vehicle->company_id !== (int) $claim->company_id) {
+                    throw new \RuntimeException('Vehicle is not in this claim\'s company.');
+                }
+                $data['company_id'] = $claim->company_id;
                 $data['total_cost'] = round((float) $data['quantity'] * (float) $data['price_per_liter'], 2);
 
                 $checker = app(FuelReceiptDuplicateChecker::class);
@@ -308,8 +318,7 @@ class FuelClaimController extends Controller
 
                 $record->update($data);
 
-                $vehicle = Vehicle::query()->find($data['vehicle_id']);
-                if ($vehicle && (int) $data['odometer'] > (int) $vehicle->odometer) {
+                if ((int) $data['odometer'] > (int) $vehicle->odometer) {
                     $vehicle->update(['odometer' => (int) $data['odometer']]);
                 }
 
@@ -397,6 +406,24 @@ class FuelClaimController extends Controller
 
             return back()->with('toast_error', $e->getMessage());
         }
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<int, FuelRecord>  $records
+     */
+    protected function singleCompanyId($records, ?int $expected = null): int
+    {
+        $ids = $records->pluck('company_id')->filter()->unique()->values();
+        if ($ids->count() !== 1) {
+            throw new \RuntimeException('A claim can only include receipts from one company.');
+        }
+
+        $companyId = (int) $ids->first();
+        if ($expected !== null && $companyId !== $expected) {
+            throw new \RuntimeException('Receipt is not in this claim\'s company.');
+        }
+
+        return $companyId;
     }
 
     /**

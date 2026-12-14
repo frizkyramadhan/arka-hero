@@ -1,5 +1,5 @@
 **Purpose**: Track current work and immediate priorities for ARKA HERO HRMS
-**Last Updated**: 2026-12-08
+**Last Updated**: 2026-12-10
 
 ## Task Management Guidelines
 
@@ -55,6 +55,14 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Company (id, name, code) di respons API yang memuat data karyawan: employee, workforce, perjalanan dinas, nomor surat. [CompanyResource::identifier] (completed: 2026-12-11)`
+-   `[done] P1: API daftar company tanpa header atau parameter. GET /api/companies dan GET /api/companies/{id}. [CompanyController, CompanyResource] (completed: 2026-12-11)`
+-   `[done] P2: List LOT memenuhi lebar card di layar lebar; kolom tetap bisa digeser di layar sempit [layouts/partials/header.blade.php min-width 100% pada tabel scrollX] (completed: 2026-12-10)`
+-   `[done] P1: Kop, company default, LOT cadangan, dan nota BBM mengikuti company. Alamat Adikara di company. Footer formulir memakai kode company. [companies.address, Company::formFooter, CompanyContext, fuel_records.company_id, fuel_claims.company_id] (completed: 2026-12-10)`
+-   `[done] P1: Logo PT. Adikara Mulia di cetakan dan email notifikasi dokumen Adikara. Cetakan dan email ARKA tetap logo lama. [public/images/logo-adikara.jpg, CompanyBrand, x-company-logo, DocumentApprovalNotification] (completed: 2026-12-10)`
+-   `[done] P1: Nomor surat Adikara sama dengan ARKA (PAR0001). Kode company hanya label di LOT dan LG [Company::letterLabel, composeLetterNumber, formatOfficialTravelNumber] (completed: 2026-12-10)`
+-   `[done] P1: Export/import employee mengikuti company aktif. KTP yang sama boleh ada di company lain; sheet lain menolak KTP di luar company aktif. [EmployeeController::export/import, EmployeeInActiveCompany, PersonalImport] (completed: 2026-12-10)`
+-   `[done] P1: Company di atas Project. Data ARKA yang ada jadi company PT. Arkananta Apta Pratista. Role tetap di akun, akses company lewat company_user. [companies, BelongsToCompany, CompanyContext] (completed: 2026-12-09)`
 -   `[done] P1: Info HCL Leave Acknowledge di card Approver Selection saat pilih employee (HR create/edit dan My Leave Create) [HclLeaveAcknowledge::preview, leave.requests.hcl-acknowledge-info] (completed: 2026-12-08)`
 -   `[done] P1: HCL Leave Acknowledge hanya untuk user department Management; role hcl-acknowledge-exempt dihapus [HclLeaveAcknowledge::DEPARTMENT, user_department] (completed: 2026-12-08)`
 -   `[done] P1: HCL Leave Acknowledge di akhir approval reguler untuk cuti Manager dan Director [HclLeaveAcknowledge, requires_hcl_acknowledge, hcl-director] (completed: 2026-12-08)`

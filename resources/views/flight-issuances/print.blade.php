@@ -78,6 +78,7 @@
             .company-address {
                 font-size: 9pt;
                 margin-bottom: 2px;
+                white-space: pre-line;
             }
 
             .company-contact {
@@ -202,13 +203,16 @@
             <!-- Header -->
             <div class="header">
                 <div class="logo-section">
-                    <img src="{{ asset('images/logo_1.png') }}" alt="ARKA Mining and Construction Logo">
+                    <x-company-logo :document="$issuance" fallback="images/logo_1.png" />
                 </div>
                 <div class="company-info">
-                    <div class="company-name">PT. ARKANANTA APTA PRATISTA</div>
-                    <div class="company-type">Mining and Construction</div>
-                    <div class="company-address">JI.MT.Haryono No.131 - 133 RT.43 Balikpapan 76126</div>
-                    <div class="company-contact">Telp.: (0542) 7212 710 Fax.: (0542) 7212 730</div>
+                    <div class="company-name">{{ $issuance->company->name ?? 'PT. ARKANANTA APTA PRATISTA' }}</div>
+                    @if (strtoupper((string) ($issuance->company->code ?? 'ARKA')) === 'ARKA')
+                        <div class="company-type">Mining and Construction</div>
+                    @endif
+                    @if ($issuance->company?->address)
+                        <div class="company-address">{{ $issuance->company->address }}</div>
+                    @endif
                 </div>
             </div>
 
@@ -390,7 +394,7 @@
                     ->values();
                 $signatoryName = $approverNames->isNotEmpty()
                     ? $approverNames->last()
-                    : $issuance->issuedBy->name ?? 'PT. ARKANANTA APTA PRATISTA';
+                    : $issuance->issuedBy->name ?? ($issuance->company->name ?? 'PT. ARKANANTA APTA PRATISTA');
             @endphp
             <div class="signature-section">
                 <div class="signature-line">Hormat kami,</div>

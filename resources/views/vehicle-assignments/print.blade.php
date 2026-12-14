@@ -346,8 +346,8 @@
     <div class="form-wrap">
         <div class="header">
             <div class="logo-cell">
-                <img src="{{ asset('assets/dist/img/logo.png') }}" alt="ARKA"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                <x-company-logo :document="$doc" fallback="assets/dist/img/logo.png"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
                 <strong style="display:none;color:#c0392b;font-size:22px;letter-spacing:2px">ARKA</strong>
             </div>
             <div class="title-cell">
@@ -529,7 +529,7 @@
         </table>
 
         <div class="footer">
-            <span>ARKA/HCS/IV/04.02</span>
+            <span>{{ \App\Models\Company::formFooter('04.02', $doc) }}</span>
             <span>Rev. 2</span>
             <span>Page 1 / 1</span>
         </div>

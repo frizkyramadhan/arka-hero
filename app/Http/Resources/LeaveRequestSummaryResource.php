@@ -42,7 +42,10 @@ class LeaveRequestSummaryResource extends JsonResource
                     return null;
                 }
 
-                return ['fullname' => $this->employee->fullname];
+                return [
+                    'fullname' => $this->employee->fullname,
+                    'company' => CompanyResource::identifier($this->employee->company),
+                ];
             }),
             'administration' => $this->whenLoaded('administration', function () {
                 if (! $this->administration) {

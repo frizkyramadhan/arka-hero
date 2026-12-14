@@ -24,6 +24,7 @@ class OfficialtravelResource extends JsonResource
 
         return [
             'fullname' => $employee->fullname,
+            'company' => CompanyResource::identifier($employee->company),
         ];
     }
 
