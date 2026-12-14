@@ -72,13 +72,17 @@ class AppServiceProvider extends ServiceProvider
         // Register observers
         Administration::observe(AdministrationObserver::class);
 
-        // Force URL scheme for subfolder/port setup
-        if (config('app.url')) {
-            URL::forceRootUrl(config('app.url'));
+        // LAN keeps the request host. Public Cloudflare access stays on APP_URL.
+        if (! $this->app->runningInConsole()) {
+            $request = request();
+            $host = $request->getHost();
+            $lanHosts = ['192.168.32.146', 'saphireone.local', 'localhost'];
 
-            $scheme = parse_url(config('app.url'), PHP_URL_SCHEME);
-            if ($scheme) {
-                URL::forceScheme($scheme);
+            if (in_array($host, $lanHosts, true) || filter_var($host, FILTER_VALIDATE_IP)) {
+                URL::forceRootUrl($request->getSchemeAndHttpHost());
+            } elseif (config('app.url')) {
+                URL::forceScheme('https');
+                URL::forceRootUrl(config('app.url'));
             }
         }
     }
