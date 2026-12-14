@@ -1,5 +1,19 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-14
+
+### [096] LOT destinations cross companies (2026-12-14)
+
+**Decision**: Official travel destinations, itinerary edits, and arrival/departure checkpoints can use an active project from any company. The LOT itself stays in the traveler's company. Origin project stays the active company. A user stamps another company's LOT only when the destination matches a project assigned to them.
+
+**Files**: `OfficialtravelController::activeProjectsForDestinationSelect`, `findOfficialtravelForCheckpoint`, `UserProject::assignedProjectsForOfficialTravel`, `DashboardController` pending arrival/departure queries.
+
+### [095] Local /arka-hero redirected to /login (2026-12-14)
+
+**Issue**: `http://localhost/arka-hero` 302'd to `http://localhost/login` (404). LAN root URL used scheme+host only, so the Laragon subfolder was dropped.
+
+**Fix**: `URL::forceRootUrl` for LAN/IP hosts now appends `$request->getBaseUrl()`. Port 8080 at the host root is unchanged. Public Cloudflare still uses `APP_URL`.
+
+**Files**: `app/Providers/AppServiceProvider.php`
 
 ### [094] List tables stretch to full card width (2026-12-10)
 

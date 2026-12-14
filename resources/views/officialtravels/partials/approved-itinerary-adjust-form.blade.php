@@ -68,7 +68,7 @@
                         } elseif ($rowDest !== '' && isset($destinationProjects)) {
                             $rowManual = true;
                             foreach ($destinationProjects as $project) {
-                                $label = $project->project_code . ' - ' . $project->project_name;
+                                $label = $project->lotDestinationLabel();
                                 if ((string) $rowDest === (string) $label) {
                                     $rowManual = false;
                                     break;
@@ -118,10 +118,10 @@
                                         style="width:100%">
                                         <option value="">Select project</option>
                                         @foreach ($destinationProjects as $project)
-                                            @php $destinationOptLabel = $project->project_code . ' - ' . $project->project_name; @endphp
+                                            @php $destinationOptLabel = $project->lotDestinationLabel(); @endphp
                                             <option value="{{ $destinationOptLabel }}"
                                                 {{ !$rowManual && (string) $rowDest === (string) $destinationOptLabel ? 'selected' : '' }}>
-                                                {{ $destinationOptLabel }}</option>
+                                                {{ $project->lotDestinationOptionText() }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -157,8 +157,8 @@
                                 style="width:100%">
                                 <option value="">Select project</option>
                                 @foreach ($destinationProjects as $project)
-                                    @php $destinationOptLabel = $project->project_code . ' - ' . $project->project_name; @endphp
-                                    <option value="{{ $destinationOptLabel }}">{{ $destinationOptLabel }}</option>
+                                    @php $destinationOptLabel = $project->lotDestinationLabel(); @endphp
+                                    <option value="{{ $destinationOptLabel }}">{{ $project->lotDestinationOptionText() }}</option>
                                 @endforeach
                             </select>
                         </div>

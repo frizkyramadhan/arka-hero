@@ -79,7 +79,7 @@ class AppServiceProvider extends ServiceProvider
             $lanHosts = ['192.168.32.146', 'saphireone.local', 'localhost'];
 
             if (in_array($host, $lanHosts, true) || filter_var($host, FILTER_VALIDATE_IP)) {
-                URL::forceRootUrl($request->getSchemeAndHttpHost());
+                URL::forceRootUrl(rtrim($request->getSchemeAndHttpHost().$request->getBaseUrl(), '/'));
             } elseif (config('app.url')) {
                 URL::forceScheme('https');
                 URL::forceRootUrl(config('app.url'));

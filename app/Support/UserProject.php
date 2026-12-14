@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Models\Project;
 use App\Models\RecruitmentCandidate;
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 
@@ -96,6 +97,25 @@ final class UserProject
     }
 
     /**
+     * Project assignment for LOT destinations and checkpoints, across companies.
+     *
+     * @return Collection<int, Project>
+     */
+    public static function assignedProjectsForOfficialTravel(?User $user = null): Collection
+    {
+        $user = self::resolveUser($user);
+        if ($user === null) {
+            return collect();
+        }
+
+        return $user->projects()
+            ->withoutGlobalScope(CompanyScope::class)
+            ->where('project_status', 1)
+            ->orderBy('project_code')
+            ->get();
+    }
+
+    /**
      * Apakah string destinasi LOT cocok dengan salah satu proyek aktif user–project?
      * (sama dengan kriteria stamp arrival/departure)
      */
@@ -111,7 +131,7 @@ final class UserProject
             return false;
         }
 
-        $assigned = $user->projects()->where('project_status', 1)->orderBy('project_code')->get();
+        $assigned = self::assignedProjectsForOfficialTravel($user);
         if ($assigned->isEmpty()) {
             return false;
         }
@@ -152,7 +172,10 @@ final class UserProject
         }
 
         if ($stop->is_manual) {
-            return self::canAccessProjectId((int) $officialTravel->official_travel_origin, $user);
+            $originId = (int) $officialTravel->official_travel_origin;
+
+            return $originId > 0
+                && self::assignedProjectsForOfficialTravel($user)->contains('id', $originId);
         }
 
         return self::destinationMatchesUserAssignedProjects($user, $stop->destination);
@@ -214,14 +237,13 @@ final class UserProject
             return;
         }
 
-        $projectIds = $user->projects()->where('project_status', 1)->pluck('projects.id')->all();
+        $assigned = self::assignedProjectsForOfficialTravel($user);
+        $projectIds = $assigned->pluck('id')->all();
         if ($projectIds === []) {
             $query->whereRaw('0 = 1');
 
             return;
         }
-
-        $assigned = $user->projects()->where('project_status', 1)->orderBy('project_code')->get();
 
         $query->where(function (Builder $outer) use ($projectIds, $assigned) {
             $outer->where(function (Builder $open) use ($projectIds, $assigned) {
@@ -282,14 +304,13 @@ final class UserProject
             return;
         }
 
-        $projectIds = $user->projects()->where('project_status', 1)->pluck('projects.id')->all();
+        $assigned = self::assignedProjectsForOfficialTravel($user);
+        $projectIds = $assigned->pluck('id')->all();
         if ($projectIds === []) {
             $query->whereRaw('0 = 1');
 
             return;
         }
-
-        $assigned = $user->projects()->where('project_status', 1)->orderBy('project_code')->get();
 
         $query->whereHas('stops', function (Builder $q) use ($projectIds, $assigned) {
             $q->whereNotNull('arrival_at_destination')
@@ -334,7 +355,7 @@ final class UserProject
             return;
         }
 
-        $assigned = $user->projects()->where('project_status', 1)->orderBy('project_code')->get();
+        $assigned = self::assignedProjectsForOfficialTravel($user);
         if ($assigned->isEmpty()) {
             $query->whereRaw('0 = 1');
 
@@ -382,14 +403,13 @@ final class UserProject
             return;
         }
 
-        $projectIds = $user->projects()->where('project_status', 1)->pluck('projects.id')->all();
+        $assigned = self::assignedProjectsForOfficialTravel($user);
+        $projectIds = $assigned->pluck('id')->all();
         if ($projectIds === []) {
             $query->whereRaw('0 = 1');
 
             return;
         }
-
-        $assigned = $user->projects()->where('project_status', 1)->orderBy('project_code')->get();
 
         $query->where(function (Builder $outer) use ($projectIds, $assigned) {
             $outer->whereIn('officialtravels.official_travel_origin', $projectIds);

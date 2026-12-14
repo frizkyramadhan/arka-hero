@@ -12,6 +12,8 @@ use App\Models\Officialtravel_detail;
 use App\Models\OfficialtravelStop;
 use App\Models\Project;
 use App\Models\Transportation;
+use App\Support\CompanyContext;
+use App\Support\CompanyScope;
 use App\Support\UserProject;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -32,10 +34,61 @@ class OfficialtravelController extends Controller
      */
     protected function activeProjectsForDestinationSelect()
     {
-        return Project::query()
+        return Project::withoutGlobalScope(CompanyScope::class)
+            ->with('company:id,code')
             ->where('project_status', 1)
             ->orderBy('project_code')
             ->get();
+    }
+
+    /**
+     * LOT checkpoint may target a project of another company. Hide the record when the user cannot stamp it.
+     *
+     * @param  'arrival'|'departure'  $kind
+     */
+    protected function findOfficialtravelForCheckpoint($id, string $kind): Officialtravel
+    {
+        $unscoped = fn ($query) => $query->withoutGlobalScope(CompanyScope::class);
+        $officialtravel = Officialtravel::withoutGlobalScope(CompanyScope::class)->with([
+            'traveler' => $unscoped,
+            'traveler.employee' => $unscoped,
+            'project' => $unscoped,
+            'transportation',
+            'accommodation',
+            'details.follower' => $unscoped,
+            'details.follower.employee' => $unscoped,
+            'latestStop',
+            'stops',
+        ])->find($id);
+
+        if (! $officialtravel) {
+            abort(404);
+        }
+
+        $sameCompany = (int) $officialtravel->company_id === (int) CompanyContext::id();
+        $user = Auth::user();
+        $allowed = $kind === 'arrival'
+            ? $officialtravel->userCanStampAnyArrival($user)
+            : $officialtravel->userCanStampAnyDeparture($user);
+
+        if (! $sameCompany && ! $allowed) {
+            abort(404);
+        }
+
+        return $officialtravel;
+    }
+
+    protected function redirectAfterCheckpoint(Officialtravel $officialtravel, string $message)
+    {
+        $user = Auth::user();
+        $sameCompany = (int) $officialtravel->company_id === (int) CompanyContext::id();
+        $member = $user && $user->companies()->whereKey($officialtravel->company_id)->exists();
+
+        if ($sameCompany || $member) {
+            return redirect()->route('officialtravels.show', $officialtravel->id)->with('toast_success', $message);
+        }
+
+        return redirect()->route('officialtravel')->with('toast_success', $message);
     }
 
     /**
@@ -1143,15 +1196,7 @@ class OfficialtravelController extends Controller
      */
     public function showArrivalForm($id)
     {
-        $officialtravel = Officialtravel::with([
-            'traveler.employee',
-            'project',
-            'transportation',
-            'accommodation',
-            'details.follower.employee',
-            'latestStop',
-            'stops',
-        ])->findOrFail($id);
+        $officialtravel = $this->findOfficialtravelForCheckpoint($id, 'arrival');
 
         if (! $officialtravel->canRecordArrival()) {
             return redirect()->back()->with('toast_error', 'Cannot record arrival at this time. Please check the current status.');
@@ -1175,9 +1220,11 @@ class OfficialtravelController extends Controller
     /**
      * Process arrival stamp
      */
-    public function arrivalStamp(Request $request, Officialtravel $officialtravel)
+    public function arrivalStamp(Request $request, $officialtravel)
     {
         try {
+            $officialtravel = $this->findOfficialtravelForCheckpoint($officialtravel, 'arrival');
+
             if (! $officialtravel->canRecordArrival()) {
                 return redirect()->back()->with('toast_error', 'Cannot record arrival at this time. Please check the current status.');
             }
@@ -1251,7 +1298,7 @@ class OfficialtravelController extends Controller
 
             DB::commit();
 
-            return redirect('officialtravels/'.$officialtravel->id)->with('toast_success', 'Arrival recorded successfully!');
+            return $this->redirectAfterCheckpoint($officialtravel, 'Arrival recorded successfully!');
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollback();
 
@@ -1272,15 +1319,7 @@ class OfficialtravelController extends Controller
      */
     public function showDepartureForm($id)
     {
-        $officialtravel = Officialtravel::with([
-            'traveler.employee',
-            'project',
-            'transportation',
-            'accommodation',
-            'details.follower.employee',
-            'latestStop',
-            'stops',
-        ])->findOrFail($id);
+        $officialtravel = $this->findOfficialtravelForCheckpoint($id, 'departure');
 
         if (! $officialtravel->canRecordDeparture()) {
             return redirect()->back()->with('toast_error', 'Cannot record departure at this time. Please check the current status.');
@@ -1307,15 +1346,7 @@ class OfficialtravelController extends Controller
     public function departureStamp(Request $request, $id)
     {
         try {
-            $officialtravel = Officialtravel::with([
-                'traveler.employee',
-                'project',
-                'transportation',
-                'accommodation',
-                'details.follower.employee',
-                'latestStop',
-                'stops',
-            ])->findOrFail($id);
+            $officialtravel = $this->findOfficialtravelForCheckpoint($id, 'departure');
 
             if (! $officialtravel->canRecordDeparture()) {
                 return redirect()->back()->with('toast_error', 'Cannot record departure at this time. Please check the current status.');
@@ -1380,9 +1411,7 @@ class OfficialtravelController extends Controller
 
             DB::commit();
 
-            return redirect()
-                ->route('officialtravels.show', $officialtravel->id)
-                ->with('toast_success', 'Departure recorded successfully!');
+            return $this->redirectAfterCheckpoint($officialtravel, 'Departure recorded successfully!');
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
 
