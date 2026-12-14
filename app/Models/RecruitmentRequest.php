@@ -367,6 +367,19 @@ class RecruitmentRequest extends Model implements NotifiableDocument
         return max(0, $calendarDays - $holdDays);
     }
 
+    /**
+     * Auto-close deadline: 6 calendar months from $startedAt, extended by hold overlap up to $asOf.
+     * Hold time does not count toward the 6-month active window.
+     */
+    public function autoCloseAt($startedAt, $asOf = null): \Carbon\Carbon
+    {
+        $startedAt = \Carbon\Carbon::parse($startedAt);
+        $asOf = \Carbon\Carbon::parse($asOf ?? now());
+        $holdSeconds = $this->totalHoldSecondsBetween($startedAt, $asOf);
+
+        return $startedAt->copy()->addMonthsNoOverflow(6)->addSeconds($holdSeconds);
+    }
+
     public function incrementPositionsFilled()
     {
         $this->increment('positions_filled');

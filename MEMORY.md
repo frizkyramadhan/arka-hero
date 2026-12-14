@@ -170,9 +170,9 @@
 
 **Change**: An approved FPTK can be closed by HR as **Promosi / Mutasi Internal** or **Void**, with required notes. In-process sessions are cancelled with the note as the reason. A manually closed FPTK can be reopened to Approved (reason required); cancelled sessions stay cancelled. Fulfilled and expired auto-closes also write a closure row and cannot be reopened. Closed FPTKs from before this change have no row and can be reopened.
 
-**Gotchas**: Close and reopen reuse the `recruitment-requests.hold` permission and project scope. The 6-month expiry cron counts from the latest reopen, otherwise a reopened FPTK would expire again that same night. The old session route `recruitment.sessions.close-request` was removed; the session page now opens the same close modal.
+**Gotchas**: Close and reopen reuse the `recruitment-requests.hold` permission and project scope. The 6-month expiry cron counts from the latest reopen, otherwise a reopened FPTK would expire again that same night. Hold overlap after that start extends the deadline via `RecruitmentRequest::autoCloseAt()` (hold days do not count toward the 6-month active window); on-hold FPTKs stay out of the approved query until unhold. The old session route `recruitment.sessions.close-request` was removed; the session page now opens the same close modal.
 
-**Files**: `recruitment_request_closures` migration, `RecruitmentRequestClosure`, `RecruitmentRequest::closeWith/canBeReopened/reopen`, `RecruitmentRequestController::close/reopen`, `CloseExpiredRecruitmentRequests`, `requests/partials/close-modals.blade.php`, `requests/show.blade.php`, `sessions/show.blade.php`.
+**Files**: `recruitment_request_closures` migration, `RecruitmentRequestClosure`, `RecruitmentRequest::closeWith/canBeReopened/reopen/autoCloseAt`, `RecruitmentRequestController::close/reopen`, `CloseExpiredRecruitmentRequests`, `requests/partials/close-modals.blade.php`, `requests/show.blade.php`, `sessions/show.blade.php`.
 
 ### [078] Rehired NIK periods follow the first DOH (2026-10-05)
 

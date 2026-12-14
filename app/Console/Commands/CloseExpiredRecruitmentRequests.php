@@ -22,7 +22,7 @@ class CloseExpiredRecruitmentRequests extends Command
      *
      * @var string
      */
-    protected $description = 'Auto close FPTKs that have passed 6 months since approval date.';
+    protected $description = 'Auto close FPTKs that have passed 6 months of active (non-hold) time since approval.';
 
     /**
      * Execute the console command.
@@ -31,8 +31,10 @@ class CloseExpiredRecruitmentRequests extends Command
     {
         $now = Carbon::now();
 
-        // Fetch approved FPTKs only
-        $fptks = RecruitmentRequest::where('status', RecruitmentRequest::STATUS_APPROVED)->get();
+        // Approved only — on_hold FPTKs are skipped until unhold
+        $fptks = RecruitmentRequest::where('status', RecruitmentRequest::STATUS_APPROVED)
+            ->with('holds')
+            ->get();
 
         $closed = 0;
         foreach ($fptks as $fptk) {
@@ -47,19 +49,22 @@ class CloseExpiredRecruitmentRequests extends Command
             }
 
             $startedAt = max(Carbon::parse($approvedAt), Carbon::parse($fptk->closures()->max('reopened_at') ?? $approvedAt));
-            $expiry = $startedAt->copy()->addMonthsNoOverflow(6);
+            // Hold intervals after $startedAt extend the deadline (do not count toward 6 months)
+            $expiry = $fptk->autoCloseAt($startedAt, $now);
             if ($now->greaterThan($expiry)) {
                 $fptk->closeWith('expired');
                 $closed++;
-                Log::info('Auto-closed FPTK after 6 months', [
+                Log::info('Auto-closed FPTK after 6 months active time', [
                     'fptk_id' => $fptk->id,
                     'approved_at' => $approvedAt,
+                    'started_at' => $startedAt->toDateTimeString(),
+                    'expiry_at' => $expiry->toDateTimeString(),
                     'closed_at' => $now->toDateTimeString(),
                 ]);
             }
         }
 
-        $this->info("Closed {$closed} FPTK(s) that exceeded 6 months since approval.");
+        $this->info("Closed {$closed} FPTK(s) that exceeded 6 months of active time since approval.");
         return Command::SUCCESS;
     }
 }
