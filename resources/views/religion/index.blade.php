@@ -41,13 +41,13 @@
             </div><!-- /.card-header -->
             <div class="card-body">
               <div class="table-responsive">
-                <table id="example1" width="100%" class="table table-sm table-bordered table-striped">
+                <table id="example1" width="100%" class="table table-bordered table-striped">
                   <thead>
                     <tr>
-                      <th class="text-center">No</th>
-                      <th>Religion</th>
-                      <th class="text-center">Status</th>
-                      <th class="text-center">Action</th>
+                      <th class="align-middle text-center" width="5%">No</th>
+                      <th class="align-middle">Religion</th>
+                      <th class="align-middle text-center" width="10%">Status</th>
+                      <th class="align-middle text-center" width="10%">Action</th>
                     </tr>
                   </thead>
                   <tbody>

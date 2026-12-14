@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class SupplyOrder extends Model implements NotifiableDocument
 {
     use HasUuids;
+    use BelongsToCompany;
 
     public const STATUS_DRAFT = 'draft';
 

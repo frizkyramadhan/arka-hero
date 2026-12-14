@@ -58,6 +58,6 @@
     'rows' => $rows,
     'minRows' => 20,
     'signatures' => $signatures,
-    'footerCode' => 'ARKA/HCS/IV/06.22',
+    'footerCode' => \App\Models\Company::formFooter('06.22', $order),
     'backUrl' => $backUrl,
 ])

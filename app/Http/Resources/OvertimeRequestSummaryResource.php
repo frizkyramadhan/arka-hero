@@ -39,7 +39,10 @@ class OvertimeRequestSummaryResource extends JsonResource
                     && $detail->administration->relationLoaded('employee')
                     && $detail->administration->employee
                 ) {
-                    return ['fullname' => $detail->administration->employee->fullname];
+                    return [
+                        'fullname' => $detail->administration->employee->fullname,
+                        'company' => CompanyResource::identifier($detail->administration->employee->company),
+                    ];
                 }
 
                 return null;
@@ -53,7 +56,10 @@ class OvertimeRequestSummaryResource extends JsonResource
                         && $detail->administration->relationLoaded('employee')
                         && $detail->administration->employee
                     ) {
-                        $employeePayload = ['fullname' => $detail->administration->employee->fullname];
+                        $employeePayload = [
+                            'fullname' => $detail->administration->employee->fullname,
+                            'company' => CompanyResource::identifier($detail->administration->employee->company),
+                        ];
                     }
 
                     return [

@@ -46,7 +46,8 @@
             }
 
             .logo-section {
-                width: 180px;
+                width: 200px;
+                flex-shrink: 0;
                 display: flex;
                 align-items: center;
                 justify-content: flex-start;
@@ -551,8 +552,8 @@
             <!-- Header -->
             <div class="header">
                 <div class="logo-section">
-                    <img src="{{ asset('images/logo_2.jpg') }}" alt="ARKA"
-                        style="height: 50px; width: 200px; max-height: 100%;">
+                    <x-company-logo :document="$flightRequest" fallback="images/logo_2.jpg"
+                        style="height: 50px; width: 200px; max-height: 100%;" />
                 </div>
                 <div class="document-title">
                     <div class="document-title-line1">Permintaan Penerbangan / </div>
@@ -790,7 +791,7 @@
 
             <!-- Footer -->
             <div class="footer">
-                <div>ARKA/HCS/IV/04.03</div>
+                <div>{{ \App\Models\Company::formFooter('04.03', $flightRequest) }}</div>
                 <div>Rev.2</div>
                 <div>Page 1/1</div>
             </div>

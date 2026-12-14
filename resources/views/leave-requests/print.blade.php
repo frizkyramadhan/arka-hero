@@ -290,7 +290,7 @@
         <div class="print-container">
             <div class="header">
                 <div class="logo-section">
-                    <img src="{{ asset('images/logo_2.jpg') }}" alt="ARKA">
+                    <x-company-logo :document="$leaveRequest" fallback="images/logo_2.jpg" />
                 </div>
                 <div class="document-title">
                     <h1>Formulir Permohonan Cuti</h1>

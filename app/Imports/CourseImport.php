@@ -72,7 +72,7 @@ class CourseImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnEr
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'course_name' => ['required', 'string'],
             'course_address' => ['nullable', 'string'],
             'course_year' => ['nullable', 'numeric'],

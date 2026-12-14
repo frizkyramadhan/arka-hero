@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 
 class RecruitmentCandidate extends Model
 {
     use Uuids;
+    use BelongsToCompany;
 
     protected $fillable = [
         'candidate_number',

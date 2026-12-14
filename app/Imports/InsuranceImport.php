@@ -72,7 +72,7 @@ class InsuranceImport implements ToModel, WithHeadingRow, WithValidation, SkipsO
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'health_insurance' => ['required', 'in:BPJS Kesehatan,BPJS Ketenagakerjaan'],
             'health_insurance_no' => ['required'],
         ];

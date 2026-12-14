@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Support\CompanyContext;
+use App\Support\CompanyScope;
 use Carbon\Carbon;
+use Spatie\Activitylog\Models\Activity;
 use App\Models\Administration;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
@@ -34,6 +37,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Paginator::useBootstrapFive();
+        Activity::creating(function (Activity $activity) {
+            if (empty($activity->company_id)) {
+                $activity->company_id = CompanyContext::id();
+            }
+        });
+        Activity::addGlobalScope(new CompanyScope);
         Carbon::setLocale('id');
 
         /*

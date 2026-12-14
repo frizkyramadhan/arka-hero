@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Models\FuelBotSubmission;
+use App\Models\FuelBotSubscriber;
 use App\Models\FuelRecord;
 use App\Models\Vehicle;
+use App\Support\CompanyScope;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -19,7 +21,7 @@ class FuelBotIngestService
     public function syncSubmission(FuelBotSubmission $submission): FuelRecord
     {
         if ($submission->fuel_record_id) {
-            $existing = FuelRecord::find($submission->fuel_record_id);
+            $existing = FuelRecord::withoutGlobalScope(CompanyScope::class)->find($submission->fuel_record_id);
             if ($existing) {
                 return $existing;
             }
@@ -47,8 +49,16 @@ class FuelBotIngestService
             throw new \RuntimeException('Kendaraan tidak dapat dikenali. Cantumkan kode unit (mis. VA083) pada nota atau caption.');
         }
 
-        if (! Vehicle::where('id', $vehicleId)->exists()) {
+        $subscriber = FuelBotSubscriber::withoutGlobalScope(CompanyScope::class)
+            ->where('telegram_user_id', $submission->telegram_user_id)
+            ->where('is_active', true)
+            ->first();
+        $vehicle = Vehicle::withoutGlobalScope(CompanyScope::class)->find($vehicleId);
+        if (! $vehicle) {
             throw new \RuntimeException('Kendaraan tidak ditemukan.');
+        }
+        if ($subscriber && (int) $vehicle->company_id !== (int) $subscriber->company_id) {
+            throw new \RuntimeException('Kendaraan bukan milik company yang terdaftar pada bot.');
         }
 
         $qty = (float) $parsed['quantity'];
@@ -64,7 +74,7 @@ class FuelBotIngestService
             $total,
         );
 
-        return DB::transaction(function () use ($submission, $parsed, $vehicleId, $qty, $price, $total) {
+        return DB::transaction(function () use ($submission, $parsed, $vehicle, $qty, $price, $total) {
             $submission->loadMissing('user');
 
             $receiptPath = null;
@@ -80,7 +90,8 @@ class FuelBotIngestService
             ])));
 
             $record = FuelRecord::create([
-                'vehicle_id' => $vehicleId,
+                'company_id' => $vehicle->company_id,
+                'vehicle_id' => $vehicle->id,
                 'fuel_date' => $parsed['fuel_date'],
                 'odometer' => (int) $parsed['odometer'],
                 'fuel_type' => (string) $parsed['fuel_type'],
@@ -99,8 +110,7 @@ class FuelBotIngestService
                 'ai_raw_json' => $parsed['ai_raw_json'] ?? $parsed,
             ]);
 
-            $vehicle = Vehicle::find($vehicleId);
-            if ($vehicle && (int) $parsed['odometer'] > (int) $vehicle->odometer) {
+            if ((int) $parsed['odometer'] > (int) $vehicle->odometer) {
                 $vehicle->update(['odometer' => (int) $parsed['odometer']]);
             }
 
@@ -119,7 +129,7 @@ class FuelBotIngestService
     {
         $normalized = Str::upper(preg_replace('/\s+/', '', $code) ?? '');
 
-        return Vehicle::query()
+        return Vehicle::withoutGlobalScope(CompanyScope::class)
             ->where('status', 'active')
             ->get(['id', 'kode'])
             ->first(function (Vehicle $v) use ($normalized) {

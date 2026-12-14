@@ -115,6 +115,13 @@ Route::prefix('employee-registration')->group(function () {
 })->middleware(['throttle:10,1']); // Rate limiting
 
 Route::group(['middleware' => ['auth']], function () {
+    Route::post('company/switch', [\App\Http\Controllers\CompanySwitchController::class, 'store'])->name('company.switch');
+    Route::get('companies', [\App\Http\Controllers\CompanyController::class, 'index'])->name('companies.index');
+    Route::get('companies/create', [\App\Http\Controllers\CompanyController::class, 'create'])->name('companies.create');
+    Route::post('companies', [\App\Http\Controllers\CompanyController::class, 'store'])->name('companies.store');
+    Route::get('companies/{company}', [\App\Http\Controllers\CompanyController::class, 'show'])->name('companies.show');
+    Route::get('companies/{company}/edit', [\App\Http\Controllers\CompanyController::class, 'edit'])->name('companies.edit');
+    Route::put('companies/{company}', [\App\Http\Controllers\CompanyController::class, 'update'])->name('companies.update');
     // Route::get('/', [ProfileController::class, 'dashboard'])->name('dashboard');
     Route::get('dashboard/getHobpn', [ProfileController::class, 'getHobpn'])->name('hobpn.list');
     Route::get('dashboard/getBojkt', [ProfileController::class, 'getBojkt'])->name('bojkt.list');

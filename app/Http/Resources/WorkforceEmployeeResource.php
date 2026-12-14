@@ -17,6 +17,7 @@ class WorkforceEmployeeResource extends JsonResource
     {
         return [
             'fullname' => $this->fullname,
+            'company' => CompanyResource::identifier($this->company),
         ];
     }
 }

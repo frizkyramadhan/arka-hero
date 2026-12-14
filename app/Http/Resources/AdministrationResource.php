@@ -26,6 +26,7 @@ class AdministrationResource extends JsonResource
             'no_fptk' => $this->no_fptk,
             'no_sk_active' => $this->no_sk_active,
             'is_active' => $this->is_active,
+            'company' => CompanyResource::identifier($this->company),
             'employee' => $this->whenLoaded('employee', function () {
                 if (! $this->employee) {
                     return null;
@@ -33,6 +34,7 @@ class AdministrationResource extends JsonResource
 
                 return [
                     'fullname' => $this->employee->fullname,
+                    'company' => CompanyResource::identifier($this->employee->company ?? $this->company),
                 ];
             }),
             'position' => $this->whenLoaded('position', function () {

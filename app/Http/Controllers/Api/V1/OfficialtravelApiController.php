@@ -78,13 +78,13 @@ class OfficialtravelApiController extends Controller
 
             // Get official travels with all related data
             $officialtravels = $query->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'details.follower.position.department',
                 'details.follower.project',
                 'stops.arrivalChecker',
@@ -136,13 +136,13 @@ class OfficialtravelApiController extends Controller
 
             // Get official travels with all related data
             $officialtravels = $query->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'details.follower.position.department',
                 'details.follower.project',
                 'stops.arrivalChecker',
@@ -195,13 +195,13 @@ class OfficialtravelApiController extends Controller
             }
 
             $officialtravels = $query->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'details.follower.position.department',
                 'details.follower.project',
                 'stops.arrivalChecker',
@@ -254,13 +254,13 @@ class OfficialtravelApiController extends Controller
             $query = Officialtravel::query();
 
             $officialtravel = $query->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'details.follower.position.department',
                 'details.follower.project',
                 'stops.arrivalChecker',
@@ -316,13 +316,13 @@ class OfficialtravelApiController extends Controller
             $query = Officialtravel::query();
 
             $officialtravel = $query->with([
-                'traveler.employee',
+                'traveler.employee.company',
                 'traveler.position.department',
                 'traveler.project',
                 'project',
                 'transportation',
                 'accommodation',
-                'details.follower.employee',
+                'details.follower.employee.company',
                 'details.follower.position.department',
                 'details.follower.project',
                 'stops.arrivalChecker',

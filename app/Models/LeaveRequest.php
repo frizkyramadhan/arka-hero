@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class LeaveRequest extends Model implements NotifiableDocument
 {
-    use HasFactory, Uuids;
+    use HasFactory, Uuids, BelongsToCompany;
 
     public const CHARGED_STATUSES = ['approved', 'auto_approved', 'closed'];
 

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 use App\Traits\HasLetterNumber;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class FlightRequestIssuance extends Model implements NotifiableDocument
 {
-    use HasFactory, Uuids, HasLetterNumber;
+    use HasFactory, Uuids, HasLetterNumber, BelongsToCompany;
 
     const STATUS_PENDING = 'pending';
     const STATUS_APPROVED = 'approved';

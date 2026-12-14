@@ -35,15 +35,15 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table id="levels-table" width="100%" class="table table-sm table-bordered table-striped">
+                                <table id="levels-table" width="100%" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
-                                            <th class="text-center">No</th>
-                                            <th width="25%">Name</th>
-                                            <th class="text-center" width="12%">Order</th>
-                                            <th class="text-center" width="15%">Roster Cycle</th>
-                                            <th class="text-center" width="12%">Status</th>
-                                            <th class="text-center" width="15%">Action</th>
+                                            <th class="align-middle text-center" width="5%">No</th>
+                                            <th class="align-middle" width="25%">Name</th>
+                                            <th class="align-middle text-center" width="12%">Order</th>
+                                            <th class="align-middle text-center" width="15%">Roster Cycle</th>
+                                            <th class="align-middle text-center" width="12%">Status</th>
+                                            <th class="align-middle text-center" width="10%">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>

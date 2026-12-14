@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\HasLetterNumber;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,7 @@ class VehicleAssignment extends Model
 {
     use HasLetterNumber;
     use Uuids;
+    use BelongsToCompany;
 
     public const STATUS_DRAFT = 'draft';
 

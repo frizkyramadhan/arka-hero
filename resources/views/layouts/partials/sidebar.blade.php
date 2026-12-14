@@ -1046,12 +1046,21 @@
                 @canany(['users.show', 'roles.show', 'permissions.show', 'activity-logs.show',
                 'fuel-bot-subscribers.show', 'fuel-bot-logs.show'])
                 <li class="nav-header">SYSTEMS</li>
+                @role('administrator')
+                <li class="nav-item">
+                    <a href="{{ route('companies.index') }}" class="nav-link {{ Request::is('companies*') ? 'active' : '' }}">
+                        <i class="nav-icon fas fa-building"></i>
+                        <p>Companies</p>
+                    </a>
+                </li>
+                @endrole
                 <li class="nav-item">
                     <a href="{{ url('users') }}" class="nav-link {{ Request::is('users*') ? 'active' : '' }}">
                         <i class="nav-icon fas fa-user-cog"></i>
                         <p>Users</p>
                     </a>
                 </li>
+
                 <li class="nav-item">
                     <a href="{{ url('roles') }}" class="nav-link {{ Request::is('roles*') ? 'active' : '' }}">
                         <i class="nav-icon fas fa-user-tag"></i>

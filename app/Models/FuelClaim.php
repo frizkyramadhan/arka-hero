@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class FuelClaim extends Model
 {
+    use BelongsToCompany;
     use Uuids;
 
     public const STATUS_DRAFT = 'draft';
@@ -23,6 +25,7 @@ class FuelClaim extends Model
     public const STATUS_CANCELLED = 'cancelled';
 
     protected $fillable = [
+        'company_id',
         'claim_number',
         'period_from',
         'period_to',
@@ -74,7 +77,7 @@ class FuelClaim extends Model
         $prefix = 'FC-'.now()->format('Ym').'-';
 
         return DB::transaction(function () use ($prefix) {
-            $last = static::query()
+            $last = static::withoutGlobalScope(\App\Support\CompanyScope::class)
                 ->where('claim_number', 'like', $prefix.'%')
                 ->orderByDesc('claim_number')
                 ->lockForUpdate()

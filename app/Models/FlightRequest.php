@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Contracts\NotifiableDocument;
+use App\Models\Concerns\BelongsToCompany;
 use App\Traits\Uuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +11,7 @@ use Illuminate\Http\Request;
 
 class FlightRequest extends Model implements NotifiableDocument
 {
-    use HasFactory, Uuids;
+    use HasFactory, Uuids, BelongsToCompany;
 
     protected $guarded = [];
 

@@ -141,6 +141,24 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
+                                    <label>Companies</label>
+                                    <div class="row">
+                                        @foreach ($companies as $company)
+                                            <div class="col-md-6">
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" name="companies[]"
+                                                        id="company_{{ $company->id }}" value="{{ $company->id }}"
+                                                        {{ is_array(old('companies', $userCompanyIds)) && in_array($company->id, old('companies', $userCompanyIds)) ? 'checked' : '' }}>
+                                                    <label class="form-check-label" for="company_{{ $company->id }}">{{ $company->name }}</label>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                    @error('companies')
+                                        <div class="text-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="form-group">
                                     <label>Roles</label>
                                     <div class="row">
                                         @php

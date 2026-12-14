@@ -224,7 +224,7 @@
     <body>
         <div class="container-fluid">
             <div class="header">
-                <img src="{{ asset('assets/dist/img/logo.png') }}" alt="ARKA" class="logo">
+                <x-company-logo :document="$officialtravel" fallback="assets/dist/img/logo.png" class="logo" />
                 <div class="title">LETTER OF OFFICIAL TRAVEL</div>
             </div>
 
@@ -646,7 +646,7 @@
             </div>
 
             <div class="footer">
-                <div>ARKA/HCS/IV/04.01</div>
+                <div>{{ \App\Models\Company::formFooter('04.01', $officialtravel) }}</div>
                 <div>Rev.2</div>
                 <div>Page 1/ 1</div>
             </div>

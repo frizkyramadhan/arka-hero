@@ -776,7 +776,7 @@
                 const currentYear = '{{ now()->year }}';
                 const letterPart = letterNumber || '[Letter Number]';
 
-                return `ARKA/${letterPart}/HR-${projectCode}/${currentMonth}/${currentYear}`;
+                return `{{ \App\Models\Company::letterLabel() }}/${letterPart}/HR-${projectCode}/${currentMonth}/${currentYear}`;
             }
 
             function refreshLotNumberDisplay() {

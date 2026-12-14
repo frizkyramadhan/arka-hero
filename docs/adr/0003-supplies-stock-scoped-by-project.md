@@ -12,7 +12,7 @@ The ATK workbook has one header location (“HO Balikpapan”) and a Keluar colu
 - The stock that Masuk/Keluar changes belongs to a **Project** (`project_code`). There is no Warehouse entity.
 - **Need location** on Stock Out is free text (office, mess, floor, or a nickname). It is not `department_id` and it is not the Project that owns the stock.
 - Ending balance is per Supply Item per Project.
-- The **catalog is global**: one Supply Item (e.g. GAA001) is shared; only the quantity differs by Project.
+- Catalog ownership moved to a Company. See [0017](0017-supply-catalog-per-company.md). Stock remains per Project.
 
 ## Considered options
 

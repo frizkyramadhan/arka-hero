@@ -485,8 +485,6 @@
                 ];
             }
 
-            $logoUrl = asset('images/logo_2.jpg');
-            $logoFallback = asset('assets/dist/img/logo.png');
         @endphp
 
         <div class="print-wrap">
@@ -501,9 +499,7 @@
 
             <div class="header">
                 <div class="logo-box">
-                    <img src="{{ $logoUrl }}" alt="ARKA"
-                        onerror="this.onerror=null;this.src='{{ $logoFallback }}';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='block';};">
-                    <div class="logo-fallback" style="display:none;">ARKA</div>
+                    <x-company-logo :document="$overtimeRequest" fallback="images/logo_2.jpg" />
                 </div>
                 <div class="doc-title">Surat Perintah Lembur</div>
             </div>
@@ -606,7 +602,7 @@
             </div>
 
             <div class="doc-footer">
-                <div class="code">ARKA/HCS/IV/02.03</div>
+                <div class="code">{{ \App\Models\Company::formFooter('02.03', $overtimeRequest) }}</div>
                 <div class="rev">Rev.2</div>
                 <div class="page">Page 1/1</div>
             </div>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\AllocatesSupplyDocumentNumber;
+use App\Models\Concerns\BelongsToCompany;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class SupplyStockIn extends Model
 {
     use AllocatesSupplyDocumentNumber;
+    use BelongsToCompany;
     use HasUuids;
 
     public const NUMBER_PREFIX = 'SI';

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AdministrationResource;
+use App\Http\Resources\CompanyResource;
 use App\Models\Administration;
 use App\Models\Employee;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,6 +22,8 @@ class EmployeeApiController extends Controller
         try {
             $administrations = Administration::with([
                 'employee',
+                'employee.company',
+                'company',
                 'employee.religion',
                 'position',
                 'position.department',
@@ -58,6 +61,8 @@ class EmployeeApiController extends Controller
             $administrations = Administration::where('is_active', 1)
                 ->with([
                     'employee',
+                    'employee.company',
+                    'company',
                     'employee.religion',
                     'position',
                     'position.department',
@@ -92,14 +97,21 @@ class EmployeeApiController extends Controller
     public function getEmployees()
     {
         try {
-            $employees = Employee::select('id', 'fullname')
+            $employees = Employee::select('id', 'fullname', 'company_id')
+                ->with('company')
                 ->whereHas('administrations', function ($query) {
                     $query->where('is_active', 1);
                 })
                 ->orderBy('fullname')
                 ->get();
 
-            return response()->json($employees);
+            return response()->json($employees->map(function (Employee $employee) {
+                return [
+                    'id' => $employee->id,
+                    'fullname' => $employee->fullname,
+                    'company' => CompanyResource::identifier($employee->company),
+                ];
+            })->values());
         } catch (\Exception $e) {
             return response()->json([
                 'status' => 'error',
@@ -119,14 +131,15 @@ class EmployeeApiController extends Controller
             $administrations = Administration::query()
                 ->where('is_active', 1)
                 ->whereHas('employee')
-                ->with(['employee:id,fullname,gender'])
-                ->get(['id', 'nik', 'employee_id']);
+                ->with(['employee:id,fullname,gender,company_id', 'employee.company', 'company'])
+                ->get(['id', 'nik', 'employee_id', 'company_id']);
 
             $data = $administrations->map(function ($administration) {
                 return [
                     'nik' => (string) $administration->nik,
                     'fullname' => $administration->employee->fullname,
                     'gender' => $administration->employee->gender,
+                    'company' => CompanyResource::identifier($administration->company ?? $administration->employee->company),
                 ];
             })->values();
 
@@ -155,6 +168,8 @@ class EmployeeApiController extends Controller
             $administrations = Administration::where('employee_id', $id)
                 ->with([
                     'employee',
+                    'employee.company',
+                    'company',
                     'employee.religion',
                     'position',
                     'position.department',
@@ -203,6 +218,8 @@ class EmployeeApiController extends Controller
             $administrations = Administration::where('nik', $nik)
                 ->with([
                     'employee',
+                    'employee.company',
+                    'company',
                     'employee.religion',
                     'position',
                     'position.department',
@@ -261,7 +278,7 @@ class EmployeeApiController extends Controller
             $limit = min(50, max(1, (int) $request->query('limit', 20)));
 
             $employees = Employee::query()
-                ->select('employees.id', 'employees.fullname')
+                ->select('employees.id', 'employees.fullname', 'employees.company_id')
                 ->where(function (Builder $outer) use ($q) {
                     $outer->where('employees.fullname', 'LIKE', '%'.$q.'%')
                         ->orWhereHas('administrations', function (Builder $admin) use ($q) {
@@ -275,7 +292,7 @@ class EmployeeApiController extends Controller
                 ->whereHas('administrations', function (Builder $admin) {
                     $admin->where('is_active', 1);
                 })
-                ->with(['administrations' => function ($rel) {
+                ->with(['company', 'administrations' => function ($rel) {
                     $rel->where('is_active', 1)
                         ->orderByDesc('id')
                         ->select('id', 'employee_id', 'nik', 'active_nik', 'is_active');
@@ -290,6 +307,7 @@ class EmployeeApiController extends Controller
                 return [
                     'id' => $employee->id,
                     'fullname' => $employee->fullname,
+                    'company' => CompanyResource::identifier($employee->company),
                     'active_nik' => $active
                         ? (string) ($active->active_nik ?: $active->nik)
                         : null,
@@ -389,6 +407,8 @@ class EmployeeApiController extends Controller
             // Get administrations with all related data
             $administrations = $query->with([
                 'employee',
+                'employee.company',
+                'company',
                 'employee.religion',
                 'position',
                 'position.department',

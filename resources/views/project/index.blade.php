@@ -43,17 +43,17 @@
                             <div class="card-body">
                                 <div class="table-responsive">
                                     <table id="example1" width="100%"
-                                        class="table table-sm table-bordered table-striped">
+                                        class="table table-bordered table-striped">
                                         <thead>
                                             <tr>
-                                                <th class="text-center">No</th>
-                                                <th>Project Code</th>
-                                                <th>Project Name</th>
-                                                <th>Project Location</th>
-                                                <th>Bowheer</th>
-                                                <th class="text-center">Leave Type</th>
-                                                <th class="text-center">Status</th>
-                                                <th class="text-center">Action</th>
+                                                <th class="align-middle text-center" width="5%">No</th>
+                                                <th class="align-middle">Project Code</th>
+                                                <th class="align-middle">Project Name</th>
+                                                <th class="align-middle">Project Location</th>
+                                                <th class="align-middle">Bowheer</th>
+                                                <th class="align-middle text-center">Leave Type</th>
+                                                <th class="align-middle text-center" width="10%">Status</th>
+                                                <th class="align-middle text-center" width="10%">Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>

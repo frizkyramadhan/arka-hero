@@ -54,6 +54,12 @@
             div.dataTables_scrollBody {
                 -webkit-overflow-scrolling: touch;
             }
+            /* scrollX sizes the table to its content; stretch it when the card is wider. */
+            div.dataTables_scrollHeadInner,
+            div.dataTables_scrollHeadInner > table.dataTable,
+            div.dataTables_scrollBody > table.dataTable {
+                min-width: 100%;
+            }
 
             /* Tooltips must not sit on list action buttons and swallow the click. */
             .tooltip {

@@ -546,6 +546,8 @@ flowchart TD
 
 ## Database Schema Overview
 
+Company sits above Project. `companies.code` is empty for PT. Arkananta Apta Pratista and set for every other company (Adikara is `AM`). `company_user` is the only access split; roles stay on the user. `users.employee_id` still points at one employee. Rows that belong to one company carry `company_id` and are filtered by the active company. Departments stay a shared list. See `GLOSSARY.md` and `docs/adr/0015-company-above-project.md`.
+
 ### Core Tables (140 migrations)
 
 **User & Authentication**:
@@ -1218,7 +1220,7 @@ graph LR
 ### JavaScript Architecture
 
 - **Core Library**: jQuery
-- **DataTables**: Server-side processing for large datasets. List tables use `scrollX` (all columns visible, horizontal pan on mobile/PWA) instead of the Responsive extension that hides columns. Hook: `public/assets/dist/js/datatables-scrollx.js`.
+- **DataTables**: Server-side processing for large datasets. List tables use `scrollX` (all columns visible, horizontal pan on mobile/PWA) instead of the Responsive extension that hides columns. Hook: `public/assets/dist/js/datatables-scrollx.js`. When content is narrower than the card, `min-width: 100%` on the scrollX header and body tables stretches the list across the full width.
 - **AJAX**: For dynamic content loading and form submissions
 - **Chart.js**: Dashboard visualizations
 - **Select2**: Enhanced select dropdowns with search

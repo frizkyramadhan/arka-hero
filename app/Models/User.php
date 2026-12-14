@@ -51,6 +51,16 @@ class User extends Authenticatable
         return $this->belongsTo(Employee::class);
     }
 
+    public function companies()
+    {
+        return $this->belongsToMany(Company::class);
+    }
+
+    public function lastActiveCompany()
+    {
+        return $this->belongsTo(Company::class, 'last_active_company_id');
+    }
+
     /**
      * Use users.name as the display name in the email To header.
      */

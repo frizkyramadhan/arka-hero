@@ -243,7 +243,7 @@
         @endphp
         <section class="sheet{{ $hasNext ? ' has-next' : '' }}">
             <header class="sheet-header">
-                <img class="logo" src="{{ asset('assets/dist/img/logo.png') }}" alt="ARKA">
+                <x-company-logo :document="$fuelClaim" fallback="assets/dist/img/logo.png" class="logo" />
                 <div class="title-block">
                     <h1>Fuel Claim — {{ $fuelClaim->claim_number }}</h1>
                     <div class="meta">
@@ -309,7 +309,7 @@
     @empty
         <section class="sheet">
             <header class="sheet-header">
-                <img class="logo" src="{{ asset('assets/dist/img/logo.png') }}" alt="ARKA">
+                <x-company-logo :document="$fuelClaim" fallback="assets/dist/img/logo.png" class="logo" />
                 <div class="title-block">
                     <h1>Fuel Claim — {{ $fuelClaim->claim_number }}</h1>
                     <div class="meta">Tidak ada nota pada claim ini.</div>

@@ -72,7 +72,7 @@ class EducationImport implements ToModel, WithHeadingRow, WithValidation, SkipsO
     {
         return [
             'full_name' => ['required', 'string', 'exists:employees,fullname'],
-            'identity_card_no' => ['required', 'string', 'exists:employees,identity_card'],
+            'identity_card_no' => ['required', 'string', new \App\Rules\EmployeeInActiveCompany],
             'education_name' => ['required', 'string'],
             'education_address' => ['nullable', 'string'],
             'education_year' => ['nullable', 'numeric'],

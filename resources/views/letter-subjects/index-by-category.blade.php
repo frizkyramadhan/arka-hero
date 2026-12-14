@@ -59,15 +59,15 @@
 
                                 <div class="table-responsive">
                                     <table id="subjects-table" width="100%"
-                                        class="table table-sm table-bordered table-striped">
+                                        class="table table-bordered table-striped">
                                         <thead>
                                             <tr>
-                                                <th class="text-center">No</th>
-                                                <th>Subject Name</th>
-                                                <th class="text-center">Status</th>
-                                                <th class="text-center">Created By</th>
-                                                <th class="text-center">Created At</th>
-                                                <th class="text-center">Action</th>
+                                                <th class="align-middle text-center" width="5%">No</th>
+                                                <th class="align-middle">Subject Name</th>
+                                                <th class="align-middle text-center" width="10%">Status</th>
+                                                <th class="align-middle text-center">Created By</th>
+                                                <th class="align-middle text-center">Created At</th>
+                                                <th class="align-middle text-center" width="10%">Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>

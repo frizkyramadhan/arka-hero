@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCompany;
 use App\Models\Administration;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Project extends Model
 {
     use HasFactory;
+    use BelongsToCompany;
 
     protected $guarded = [];
 
@@ -18,7 +20,8 @@ class Project extends Model
         'project_location',
         'bowheer',
         'project_status',
-        'leave_type'
+        'leave_type',
+        'company_id',
     ];
 
     public function administrations()
