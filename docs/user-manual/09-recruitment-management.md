@@ -4,6 +4,7 @@
 
 | **Versi** | **Tanggal** | **Revisi (ringkas)**                                                                                                                                                                                                                                                                                                             |
 | :-------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.7       | 2026-12-14  | **Auto-close 6 bulan** — masa **Hold** tidak dihitung ke batas kedaluwarsa; deadline diperpanjang sebesar durasi hold. |
 | 1.6       | 2026-10-07  | **Close FPTK** — FPTK **Approved** dapat di-close dengan alasan **Promosi / Mutasi Internal** atau **Void** beserta catatan; sesi yang masih berjalan otomatis dibatalkan; **Reopen FPTK** dan kartu **Close History**. |
 | 1.5       | 2026-08-28  | **FPTK Internship/Daily Worker** — tabel **Recruitment Sessions** di detail FPTK hanya **MCU** dan **Hiring & Onboarding**; session baru dimulai di MCU. |
 | 1.4       | 2026-07-28  | **Hold FPTK** — panduan diperluas: syarat status, aksi yang dibekukan, kartu **Hold History**, filter **On Hold**, dampak dashboard/laporan; field **Requested By** / **Requested On** digabung ke kartu **FPTK Information**. |
@@ -313,7 +314,7 @@ Riwayat bersifat audit; periode hold yang sudah ditutup tetap tersimpan setelah 
 **Catatan**
 
 - Hold **tidak** menggantikan **Rejected**, **Cancelled**, atau **Closed**; gunakan hold hanya untuk penundaan sementara yang disepakati HR/Management.
-- Penutupan otomatis FPTK jangka panjang (jika ada kebijakan/command terpisah di lingkungan Anda) **tidak** diubah oleh fitur hold — koordinasikan dengan administrator bila perlu.
+- Penutupan otomatis FPTK setelah **6 bulan** menghitung hanya waktu aktif: **masa hold tidak dihitung** (deadline diperpanjang sebesar durasi hold). Saat status **On Hold**, cron penutupan juga melewati FPTK tersebut hingga **Unhold**.
 - Untuk **MPP** (**Active** → **On Hold**), permission **`mpp.hold`**, dan perilaku freeze serupa di level rencana proyek, lihat penjelasan singkat di [bagian 4](#recruitment-mpp-hold) (MPP tidak otomatis men-hold FPTK turunannya).
 
 <a id="fptk-close-reopen"></a>
@@ -333,9 +334,9 @@ Gunakan **Close FPTK** bila FPTK yang sudah **Approved** tidak lagi direkrut dar
 
 1. Buka detail FPTK **Closed** yang di-close manual (promosi/void).
 2. Klik **Reopen FPTK**, isi **Reopen Reason**, lalu konfirmasi. Status kembali **Approved**.
-3. Sesi yang dibatalkan saat close **tidak** aktif kembali; tambahkan kandidat baru bila perlu. Batas 6 bulan penutupan otomatis dihitung ulang sejak tanggal reopen.
+3. Sesi yang dibatalkan saat close **tidak** aktif kembali; tambahkan kandidat baru bila perlu. Batas 6 bulan penutupan otomatis dihitung ulang sejak tanggal reopen (masa hold setelahnya tetap tidak dihitung).
 
-FPTK yang tertutup otomatis karena **Terpenuhi** (semua posisi terisi) atau **Kedaluwarsa** (6 bulan) tidak dapat dibuka kembali. Kartu **Close History** di detail FPTK mencatat setiap close (alasan, catatan, pelaku, tanggal) dan reopen.
+FPTK yang tertutup otomatis karena **Terpenuhi** (semua posisi terisi) atau **Kedaluwarsa** (6 bulan waktu aktif, tanpa masa hold) tidak dapat dibuka kembali. Kartu **Close History** di detail FPTK mencatat setiap close (alasan, catatan, pelaku, tanggal) dan reopen.
 
 ---
 
