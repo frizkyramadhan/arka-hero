@@ -353,8 +353,9 @@
                         </a>
                     @endif
 
-                    @if (auth()->user()->can('leave-entitlements.edit'))
-                        <a href="{{ route('leave.entitlements.employee.show', $employee) }}" class="btn btn-warning">
+                    @if (auth()->user()->can('leave-entitlements.edit') && $periodStartVal && $periodEndVal)
+                        <a href="{{ route('leave.entitlements.employee.edit', ['employee' => $employee->id, 'period_start' => \Carbon\Carbon::parse($periodStartVal)->format('Y-m-d'), 'period_end' => \Carbon\Carbon::parse($periodEndVal)->format('Y-m-d')]) }}"
+                            class="btn btn-warning">
                             <i class="fas fa-edit mr-1"></i> Kelola Entitlements
                         </a>
                     @endif
