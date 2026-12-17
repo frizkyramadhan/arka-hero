@@ -587,6 +587,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/', [LetterNumberController::class, 'index'])->name('index');
         Route::get('/data', [LetterNumberController::class, 'getLetterNumbers'])->name('data');
         Route::get('/create/{categoryId?}', [LetterNumberController::class, 'create'])->name('create');
+        Route::get('/preview-next', [LetterNumberController::class, 'previewNext'])->name('preview-next');
         Route::post('/', [LetterNumberController::class, 'store'])->name('store');
         Route::get('/export', [LetterNumberController::class, 'export'])->name('export');
         Route::post('/import', [LetterNumberController::class, 'import'])->name('import');

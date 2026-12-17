@@ -31,23 +31,25 @@
                             </div>
                             <div class="card-body">
                                 <!-- Next Number Preview -->
-                                <div id="form-next-number-preview" style="display: none;" class="alert alert-info mb-3">
-                                    <div class="row align-items-center">
-                                        <div class="col-md-8">
-                                            <h6 class="mb-1">
-                                                <i class="fas fa-eye"></i> Next Number Preview
-                                            </h6>
-                                            <p class="mb-0">
-                                                The next letter number for this category will be:
-                                                <strong id="form-next-letter-number" class="text-warning"></strong>
-                                            </p>
-                                        </div>
-                                        <div class="col-md-4 text-right">
-                                            <span class="badge badge-info">
-                                                Sequence: <span id="form-next-sequence"></span>
-                                            </span>
-                                        </div>
-                                    </div>
+                                <div id="form-next-number-preview" style="display: none;" class="number-preview mb-3">
+                                    <h6 class="mb-2">
+                                        <i class="fas fa-eye"></i> Number Preview
+                                    </h6>
+                                    <p class="mb-1">
+                                        Next number for
+                                        <strong id="form-preview-company"></strong>
+                                        /
+                                        <strong id="form-preview-project"></strong>
+                                        (<span id="form-preview-year"></span>):
+                                        <strong id="form-next-letter-number" class="number-preview-value"></strong>
+                                        <span class="number-preview-seq ml-1">
+                                            Sequence: <span id="form-next-sequence"></span>
+                                        </span>
+                                    </p>
+                                    <p class="mb-0">
+                                        Last number:
+                                        <strong id="form-last-letter-number" class="number-preview-value"></strong>
+                                    </p>
                                 </div>
 
                                 <div class="row">
@@ -177,6 +179,7 @@
                                     <ul class="mb-0">
                                         <li>Letter number will be auto-generated</li>
                                         <li>Format: [CATEGORY][SEQUENCE]</li>
+                                        <li>Each company keeps its own sequence per project</li>
                                         <li>Initial status: <strong>Reserved</strong></li>
                                     </ul>
                                 </div>
@@ -497,6 +500,32 @@
             color: #fff;
         }
 
+        .number-preview {
+            background-color: #f4f7fb;
+            border: 1px solid #d5dee8;
+            border-left: 4px solid #1f4e79;
+            border-radius: 0.25rem;
+            color: #1c2833;
+            padding: 0.75rem 1rem;
+        }
+
+        .number-preview-value {
+            color: #0b2540;
+            font-weight: 700;
+        }
+
+        .number-preview-seq {
+            display: inline-block;
+            background-color: #1f4e79;
+            color: #fff;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1.4;
+            padding: 0.15em 0.55em;
+            vertical-align: middle;
+        }
+
         .mb-2 {
             margin-bottom: 0.5rem !important;
         }
@@ -608,48 +637,51 @@
                 }
             }
 
+            function lastNumberText(data) {
+                if (!data.last_letter_number) {
+                    return 'None yet';
+                }
+                if (data.last_status === 'cancelled') {
+                    return data.last_letter_number + ' (cancelled)';
+                }
+                return data.last_letter_number;
+            }
+
             function updateNextNumberInfo(categoryId, projectId) {
-                // Clear previous preview
-                $('#next-number-info').hide();
                 $('#form-next-number-preview').hide();
 
-                // Only show preview if both category and project are selected
                 if (!categoryId || !projectId) {
                     return;
                 }
 
-                // Make AJAX request to preview next number (requires API_KEY; routes/api.php has no v1 segment)
                 $.ajax({
-                    url: "{{ url('api/letter-numbers/preview-next-number') }}",
-                    method: 'POST',
+                    url: "{{ route('letter-numbers.preview-next') }}",
+                    method: 'GET',
                     headers: {
-                        'X-API-Key': @json(config('services.api.key') ?? ''),
                         'Accept': 'application/json',
                     },
                     data: {
                         letter_category_id: categoryId,
                         project_id: projectId,
                         letter_date: $('#letter_date').val(),
-                        _token: "{{ csrf_token() }}"
                     },
                     success: function(response) {
-                        if (response.success && response.data) {
-                            var data = response.data;
-
-                            // Update sidebar info
-                            $('#next-letter-number').text(data.letter_number);
-                            $('#next-sequence').text(data.sequence_number);
-                            $('#next-number-info').show();
-
-                            // Update form preview
-                            $('#form-next-letter-number').text(data.letter_number);
-                            $('#form-next-sequence').text(data.sequence_number);
-                            $('#form-next-number-preview').show();
+                        if (!response.success || !response.data) {
+                            return;
                         }
+                        var data = response.data;
+                        var lastText = lastNumberText(data);
+
+                        $('#form-next-letter-number').text(data.letter_number);
+                        $('#form-next-sequence').text(data.sequence_number);
+                        $('#form-last-letter-number').text(lastText);
+                        $('#form-preview-company').text(data.company_code || '');
+                        $('#form-preview-project').text(data.project_code || '');
+                        $('#form-preview-year').text(data.year || '');
+                        $('#form-next-number-preview').show();
                     },
                     error: function(xhr) {
                         console.error('Failed to preview next number:', xhr.responseJSON);
-                        $('#next-number-info').hide();
                         $('#form-next-number-preview').hide();
                     }
                 });
@@ -691,11 +723,9 @@
                 updateNextNumberInfo(categoryId, $('#project_id').val());
             });
 
-            // Update preview when project changes
-            $('#project_id').change(function() {
-                var categoryId = $('#letter_category_id').val();
-                var projectId = $(this).val();
-                updateNextNumberInfo(categoryId, projectId);
+            // Update preview when project or letter date changes
+            $('#project_id, #letter_date').on('change', function() {
+                updateNextNumberInfo($('#letter_category_id').val(), $('#project_id').val());
             });
 
             // Initial call if a category is pre-selected

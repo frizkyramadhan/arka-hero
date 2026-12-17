@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Controllers\Controller;
 use App\Http\Resources\CompanyResource;
 use App\Models\LetterNumber;
 use App\Models\LetterSubject;
@@ -334,42 +335,38 @@ class LetterNumberApiController extends Controller
             $letterDate = $request->letter_date ? new \Carbon\Carbon($request->letter_date) : now();
             $year = $letterDate->year;
 
-            // Get next sequence number for this category and project
-            $nextSequence = LetterNumber::getNextSequenceNumberSafe($categoryId, $year, $projectId);
-
-            // Get category details
             $category = \App\Models\LetterCategory::find($categoryId);
-
-            if (! $category) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Category not found',
-                ], 404);
-            }
-
-            // Get project details
             $project = \App\Models\Project::find($projectId);
 
-            if (! $project) {
+            if (! $category || ! $project) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Project not found',
+                    'message' => 'Category or project not found',
                 ], 404);
             }
 
-            // Generate the letter number
-            $letterNumber = $category->category_code . sprintf('%04d', $nextSequence);
+            $estimate = LetterNumber::getEstimatedNextNumber($categoryId, $year, $projectId);
+            if (! $estimate) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unable to preview the next letter number.',
+                ], 422);
+            }
 
             return response()->json([
                 'success' => true,
                 'message' => 'Next letter number preview retrieved successfully',
                 'data' => [
-                    'letter_number' => $letterNumber,
+                    'letter_number' => $estimate['next_letter_number'],
+                    'last_letter_number' => $estimate['last_letter_number'],
+                    'last_sequence' => $estimate['last_sequence'],
+                    'last_status' => $estimate['last_status'],
                     'category_code' => $category->category_code,
                     'category_name' => $category->category_name,
                     'project_code' => $project->project_code,
                     'project_name' => $project->project_name,
-                    'sequence_number' => $nextSequence,
+                    'company_code' => \App\Models\Company::letterLabel((int) $project->company_id),
+                    'sequence_number' => $estimate['next_sequence'],
                     'year' => $year,
                     'letter_date' => $letterDate->format('Y-m-d'),
                 ],
