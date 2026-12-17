@@ -1,5 +1,5 @@
 **Purpose**: Track current work and immediate priorities for ARKA HERO HRMS
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-17
 
 ## Task Management Guidelines
 
@@ -55,6 +55,7 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Preview nomor berikutnya dan nomor terakhir di Create Letter Number mengikuti company aktif [LetterNumberController::previewNext, letter-numbers/create.blade.php] (completed: 2026-12-17)`
 -   `[done] P1: Company (id, name, code) di respons API yang memuat data karyawan: employee, workforce, perjalanan dinas, nomor surat. [CompanyResource::identifier] (completed: 2026-12-11)`
 -   `[done] P1: API daftar company tanpa header atau parameter. GET /api/companies dan GET /api/companies/{id}. [CompanyController, CompanyResource] (completed: 2026-12-11)`
 -   `[done] P2: List LOT memenuhi lebar card di layar lebar; kolom tetap bisa digeser di layar sempit [layouts/partials/header.blade.php min-width 100% pada tabel scrollX] (completed: 2026-12-10)`

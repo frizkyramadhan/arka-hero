@@ -21,7 +21,7 @@ class LetterNumberController extends Controller
     public function __construct()
     {
         $this->middleware('permission:letter-numbers.show')->only(['index', 'show']);
-        $this->middleware('permission:letter-numbers.create')->only(['create', 'store']);
+        $this->middleware('permission:letter-numbers.create')->only(['create', 'store', 'previewNext']);
         $this->middleware('permission:letter-numbers.edit')->only(['edit', 'update']);
         $this->middleware('permission:letter-numbers.delete')->only('destroy');
     }
@@ -203,26 +203,6 @@ class LetterNumberController extends Controller
             }
         }
 
-        // Get estimated next numbers for all categories
-        // Since numbering is per project, we'll show for first project as default preview
-        // User can see actual preview when they select a project
-        $defaultProjectId = $projects->first() ? $projects->first()->id : null;
-        $estimatedNextNumbers = $defaultProjectId
-            ? LetterNumber::getEstimatedNextNumbersForAllCategories(null, [$defaultProjectId])
-            : [];
-
-        // Get last numbers for each category for context (for default project)
-        $lastNumbersByCategory = [];
-        $letterCountsByCategory = [];
-        foreach ($categories as $category) {
-            $lastNumbersByCategory[$category->id] = $defaultProjectId
-                ? LetterNumber::getLastNumbersForCategory($category->id, 3, null, $defaultProjectId, null)
-                : collect();
-            $letterCountsByCategory[$category->id] = $defaultProjectId
-                ? LetterNumber::getLetterCountForCategory($category->id, null, $defaultProjectId, null)
-                : 0;
-        }
-
         return view('letter-numbers.create', compact(
             'title',
             'categories',
@@ -230,11 +210,49 @@ class LetterNumberController extends Controller
             'administrations',
             'projects',
             'departments',
-            'selectedCategory',
-            'estimatedNextNumbers',
-            'lastNumbersByCategory',
-            'letterCountsByCategory'
+            'selectedCategory'
         ));
+    }
+
+    public function previewNext(Request $request)
+    {
+        $data = $request->validate([
+            'letter_category_id' => 'required|exists:letter_categories,id',
+            'project_id' => $this->letterNumberProjectIdRules(),
+            'letter_date' => 'nullable|date',
+        ]);
+
+        $category = LetterCategory::findOrFail($data['letter_category_id']);
+        $this->validateCategoryAccess($category->category_code);
+
+        $project = \App\Models\Project::query()->findOrFail($data['project_id']);
+        $year = ! empty($data['letter_date'])
+            ? (int) \Carbon\Carbon::parse($data['letter_date'])->year
+            : (int) date('Y');
+
+        $estimate = LetterNumber::getEstimatedNextNumber($category->id, $year, (int) $project->id);
+        if (! $estimate) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unable to preview the next letter number.',
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'letter_number' => $estimate['next_letter_number'],
+                'sequence_number' => $estimate['next_sequence'],
+                'last_letter_number' => $estimate['last_letter_number'],
+                'last_sequence' => $estimate['last_sequence'],
+                'last_status' => $estimate['last_status'],
+                'year' => $estimate['year'],
+                'project_code' => $project->project_code,
+                'project_name' => $project->project_name,
+                'company_code' => \App\Models\Company::letterLabel((int) $project->company_id),
+                'category_code' => $estimate['category_code'],
+            ],
+        ]);
     }
 
     public function store(Request $request)

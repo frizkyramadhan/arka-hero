@@ -456,14 +456,16 @@ class LetterNumber extends Model
 
             $lastNumber = $query->orderBy('sequence_number', 'desc')->first();
             $nextSequence = $lastNumber ? $lastNumber->sequence_number + 1 : 1;
-            $formattedSequence = sprintf('%04d', $nextSequence);
 
             return [
                 'next_sequence' => $nextSequence,
                 'next_letter_number' => static::composeLetterNumber($category->category_code, $nextSequence, $projectId ? Project::query()->whereKey($projectId)->value('company_id') : null),
+                'last_letter_number' => $lastNumber?->letter_number,
+                'last_sequence' => $lastNumber?->sequence_number,
+                'last_status' => $lastNumber?->status,
                 'year' => $year,
                 'project_id' => $projectId,
-                'category_code' => $category->category_code
+                'category_code' => $category->category_code,
             ];
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Error getting estimated next number: ' . $e->getMessage());

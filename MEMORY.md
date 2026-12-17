@@ -1,5 +1,13 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-14
+**Last Updated**: 2026-12-17
+
+### [097] Create letter number preview follows the active company (2026-12-17)
+
+**Issue**: Create Letter Number hid the next-number preview. The form called `POST /api/letter-numbers/preview-next-number`, which has no login session, so the company scope fell back to ARKA. After Adikara existed, that request 404'd for an Adikara project and the preview stayed hidden. The last number was never rendered.
+
+**Fix**: `GET letter-numbers/preview-next` runs in the logged-in session. Choosing project and category (and changing the letter date) shows the next number and the last number for that project, category, and year inside the active company. The sequence is the same `max(sequence_number)+1` used when the letter is saved.
+
+**Files**: `LetterNumberController::previewNext`, `LetterNumber::getEstimatedNextNumber`, `letter-numbers/create.blade.php`, `LetterNumberApiController::previewNextNumber`.
 
 ### [096] LOT destinations cross companies (2026-12-14)
 
