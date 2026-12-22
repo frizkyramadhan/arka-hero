@@ -21,9 +21,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Events\AfterSheet;
 use Maatwebsite\Excel\Facades\Excel;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
 
 class RecruitmentReportController extends Controller
 {
@@ -740,7 +744,7 @@ class RecruitmentReportController extends Controller
 
         $rows = collect($this->buildAgingData($date1, $date2, $department, $project, $status));
 
-        return Excel::download(new class($rows) implements FromCollection, WithHeadings, WithMapping
+        return Excel::download(new class($rows) implements FromCollection, ShouldAutoSize, WithEvents, WithHeadings, WithMapping
         {
             private $rows;
 
@@ -754,6 +758,32 @@ class RecruitmentReportController extends Controller
                 return $this->rows;
             }
 
+            public function registerEvents(): array
+            {
+                return [
+                    AfterSheet::class => function (AfterSheet $event) {
+                        $sheet = $event->sheet->getDelegate();
+                        $lastRow = $sheet->getHighestRow();
+                        $lastCol = $sheet->getHighestColumn();
+
+                        $sheet->getStyle('A1:'.$lastCol.'1')->getFont()->setBold(true);
+                        $sheet->getStyle('A1:'.$lastCol.$lastRow)->getAlignment()->setVertical(Alignment::VERTICAL_TOP);
+                        $sheet->freezePane('A2');
+
+                        $timeline = 'M';
+                        $sheet->getStyle($timeline.'1:'.$timeline.$lastRow)->getAlignment()->setWrapText(true);
+                        $sheet->getColumnDimension($timeline)->setAutoSize(false);
+                        $sheet->getColumnDimension($timeline)->setWidth(64);
+
+                        for ($row = 2; $row <= $lastRow; $row++) {
+                            $text = (string) $sheet->getCell($timeline.$row)->getValue();
+                            $lines = max(1, substr_count($text, "\n") + 1);
+                            $sheet->getRowDimension($row)->setRowHeight($lines * 16);
+                        }
+                    },
+                ];
+            }
+
             public function headings(): array
             {
                 return [
@@ -765,9 +795,11 @@ class RecruitmentReportController extends Controller
                     'Requested At',
                     'Status',
                     'Days Open',
+                    'Hold Days',
                     'Latest Approval',
                     'Approved At',
                     'Days to Approve',
+                    'Approval Timeline',
                     'SLA Target (Days)',
                     'SLA Status',
                     'SLA Days Remaining',
@@ -784,6 +816,10 @@ class RecruitmentReportController extends Controller
 
             public function map($row): array
             {
+                $excelNumber = static function ($value) {
+                    return ($value === 0 || $value === '0') ? '0' : $value;
+                };
+
                 return [
                     $row['request_no'],
                     $row['department'],
@@ -792,23 +828,25 @@ class RecruitmentReportController extends Controller
                     $row['requested_by'],
                     $row['requested_at'],
                     $row['status'],
-                    $row['days_open'],
+                    $excelNumber($row['days_open']),
+                    $excelNumber($row['hold_days']),
                     $row['latest_approval'],
                     $row['approved_at'],
                     // Fix Excel display issue with integer 0
                     ($row['days_to_approve'] === 0 || $row['days_to_approve'] === '0')
                         ? '0'
                         : (is_numeric($row['days_to_approve']) ? (string) $row['days_to_approve'] : $row['days_to_approve']),
-                    $row['sla_target'],
+                    $row['approval_timeline'],
+                    $excelNumber($row['sla_target']),
                     $row['sla_status'],
-                    $row['sla_days_remaining'] !== null ? $row['sla_days_remaining'] : '-',
+                    $row['sla_days_remaining'] !== null ? $excelNumber($row['sla_days_remaining']) : '-',
                     $row['remarks'],
                     $row['request_reason'],
                     $row['approval_flow_type'],
                     $row['expected_approvers'],
-                    $row['approval_sla_target'],
-                    $row['actual_approvers_count'],
-                    $row['expected_approvers_count'],
+                    $excelNumber($row['approval_sla_target']),
+                    $excelNumber($row['actual_approvers_count']),
+                    $excelNumber($row['expected_approvers_count']),
                     $row['approval_efficiency'],
                 ];
             }
@@ -1004,100 +1042,158 @@ class RecruitmentReportController extends Controller
 
         $rows = [];
         foreach ($requests as $recruitmentRequest) {
-            // Calculate days open
-            $daysOpen = $this->holdAdjustedDays($recruitmentRequest, $recruitmentRequest->created_at, now());
-
-            // Get latest approval info
-            $latestApproval = null;
-            $approvedAt = null;
-            $daysToApprove = null;
-            $latestApprovalName = '-';
-            $approvalRemarks = '-';
-
-            if ($recruitmentRequest->approval_plans && $recruitmentRequest->approval_plans->count() > 0) {
-                $approvedPlans = $recruitmentRequest->approval_plans->where('status', 1);
-                if ($approvedPlans->count() > 0) {
-                    // Get the latest approval by approval_order (step) instead of updated_at
-                    $latestApproval = $approvedPlans->sortByDesc('approval_order')->first();
-                    $approvedAt = $latestApproval->decisionAt() ? $latestApproval->decisionAt()->format('d/m/Y H:i') : '-';
-
-                    // Calculate days to approve: from request creation to the LAST approval step completion
-                    $daysToApprove = $latestApproval->decisionAt() ? $recruitmentRequest->created_at->diffInDays($latestApproval->decisionAt()) : null;
-
-                    $latestApprovalName = $latestApproval->approver ? $latestApproval->approver->name : '-';
-                    $approvalRemarks = $latestApproval->remarks ?: '-';
-                }
-            }
-
-            // Calculate SLA metrics - 6 months from approval completion
-            $slaTarget = 180; // Target: 6 months (180 days) from approval completion
-            $slaStatus = '-';
-            $slaClass = '';
-            $slaDaysRemaining = null;
-
-            if ($daysToApprove !== null) {
-                // Calculate days from approval completion to 6 months target
-                $approvalCompletionDate = $latestApproval->decisionAt();
-                if ($approvalCompletionDate) {
-                    $slaDeadline = $approvalCompletionDate->copy()->addDays($slaTarget);
-                    $currentDate = now();
-
-                    if ($currentDate <= $slaDeadline) {
-                        $slaStatus = 'Active';
-                        $slaClass = 'badge-success';
-                        $slaDaysRemaining = $currentDate->diffInDays($slaDeadline);
-                    } else {
-                        $slaStatus = 'Overdue';
-                        $slaClass = 'badge-danger';
-                        $slaDaysRemaining = $currentDate->diffInDays($slaDeadline);
-                    }
-                }
-            } elseif ($recruitmentRequest->status === 'on_hold') {
-                $slaStatus = 'On Hold';
-                $slaClass = 'badge-dark';
-            } elseif ($recruitmentRequest->status === 'submitted') {
-                $slaStatus = 'Pending Approval';
-                $slaClass = 'badge-warning';
-            }
-
-            // Get conditional approval metrics
-            $approvalMetrics = $this->calculateConditionalApprovalMetrics($recruitmentRequest);
-
-            // Calculate approval efficiency
-            $actualApprovers = $recruitmentRequest->approval_plans ? $recruitmentRequest->approval_plans->where('status', 1)->count() : 0;
-            $approvalEfficiency = $approvalMetrics['approval_stages'] > 0 ?
-                round(($actualApprovers / $approvalMetrics['approval_stages']) * 100, 1) : 0;
-
-            $rows[] = [
-                'request_id' => $recruitmentRequest->id,
-                'request_no' => $recruitmentRequest->request_number,
-                'department' => $recruitmentRequest->department ? $recruitmentRequest->department->department_name : '-',
-                'position' => $recruitmentRequest->position ? $recruitmentRequest->position->position_name : '-',
-                'project' => $recruitmentRequest->project ? $recruitmentRequest->project->project_name : '-',
-                'requested_by' => $recruitmentRequest->createdBy ? $recruitmentRequest->createdBy->name : '-',
-                'requested_at' => $recruitmentRequest->created_at->format('d/m/Y H:i'),
-                'status' => $recruitmentRequest->status === 'on_hold' ? 'On Hold' : ucfirst($recruitmentRequest->status),
-                'days_open' => $daysOpen,
-                'latest_approval' => $latestApprovalName,
-                'approved_at' => $approvedAt,
-                'days_to_approve' => $daysToApprove !== null ? $daysToApprove : '-',
-                'sla_target' => $slaTarget,
-                'sla_status' => $slaStatus,
-                'sla_class' => $slaClass,
-                'sla_days_remaining' => $slaDaysRemaining,
-                'remarks' => $approvalRemarks,
-                // New fields for conditional approval
-                'request_reason' => ucfirst($recruitmentRequest->request_reason ?? 'Legacy'),
-                'approval_flow_type' => $approvalMetrics['flow_type'],
-                'expected_approvers' => $approvalMetrics['expected_approvers'],
-                'approval_sla_target' => $approvalMetrics['sla_target'],
-                'actual_approvers_count' => $actualApprovers,
-                'expected_approvers_count' => $approvalMetrics['approval_stages'],
-                'approval_efficiency' => $approvalEfficiency.'%',
-            ];
+            $rows[] = $this->agingReportRow($recruitmentRequest);
         }
 
         return $rows;
+    }
+
+    /**
+     * One Request Aging & SLA row. Hold time is excluded from aging, approval wait, and SLA.
+     */
+    private function agingReportRow(RecruitmentRequest $recruitmentRequest): array
+    {
+        $daysOpen = $this->holdAdjustedDays($recruitmentRequest, $recruitmentRequest->created_at, now());
+        $holdDays = $this->holdDaysBetween($recruitmentRequest, $recruitmentRequest->created_at, now());
+
+        $latestApproval = null;
+        $approvedAt = '-';
+        $daysToApprove = null;
+        $latestApprovalName = '-';
+        $approvalRemarks = '-';
+
+        if ($recruitmentRequest->approval_plans && $recruitmentRequest->approval_plans->count() > 0) {
+            $approvedPlans = $recruitmentRequest->approval_plans->where('status', 1);
+            if ($approvedPlans->count() > 0) {
+                $latestApproval = $approvedPlans->sortByDesc('approval_order')->first();
+                $approvedAt = $latestApproval->decisionAt() ? $latestApproval->decisionAt()->format('d/m/Y H:i') : '-';
+                $daysToApprove = $latestApproval->decisionAt()
+                    ? $this->holdAdjustedDays($recruitmentRequest, $recruitmentRequest->created_at, $latestApproval->decisionAt())
+                    : null;
+                $latestApprovalName = $latestApproval->approver ? $latestApproval->approver->name : '-';
+                $approvalRemarks = $latestApproval->remarks ?: '-';
+            }
+        }
+
+        $approvalMetrics = $this->calculateConditionalApprovalMetrics($recruitmentRequest);
+        $slaTarget = $approvalMetrics['sla_target'];
+        $slaStatus = '-';
+        $slaClass = '';
+        $slaDaysRemaining = null;
+        $approvalCompletionDate = $latestApproval?->decisionAt();
+
+        if ($recruitmentRequest->status === 'on_hold') {
+            $slaStatus = 'On Hold';
+            $slaClass = 'badge-dark';
+            if ($approvalCompletionDate) {
+                $elapsed = $this->holdAdjustedDays($recruitmentRequest, $approvalCompletionDate, now());
+                $slaDaysRemaining = $slaTarget - $elapsed;
+            }
+        } elseif ($daysToApprove !== null && $approvalCompletionDate) {
+            $elapsed = $this->holdAdjustedDays($recruitmentRequest, $approvalCompletionDate, now());
+            $slaDaysRemaining = $slaTarget - $elapsed;
+            if ($slaDaysRemaining >= 0) {
+                $slaStatus = 'Active';
+                $slaClass = 'badge-success';
+            } else {
+                $slaStatus = 'Overdue';
+                $slaClass = 'badge-danger';
+            }
+        } elseif ($recruitmentRequest->status === 'submitted') {
+            $slaStatus = 'Pending Approval';
+            $slaClass = 'badge-warning';
+        } elseif (in_array($recruitmentRequest->status, ['approved', 'rejected'], true)) {
+            $elapsed = $this->holdAdjustedDays($recruitmentRequest, $recruitmentRequest->created_at, now());
+            $slaDaysRemaining = $slaTarget - $elapsed;
+            if ($slaDaysRemaining >= 0) {
+                $slaStatus = 'Active';
+                $slaClass = 'badge-success';
+            } else {
+                $slaStatus = 'Overdue';
+                $slaClass = 'badge-danger';
+            }
+        }
+
+        $actualApprovers = $recruitmentRequest->approval_plans ? $recruitmentRequest->approval_plans->where('status', 1)->count() : 0;
+        $approvalEfficiency = $approvalMetrics['approval_stages'] > 0
+            ? round(($actualApprovers / $approvalMetrics['approval_stages']) * 100, 1) : 0;
+
+        $steps = $recruitmentRequest->approvalAgingSteps();
+        foreach ($steps as &$step) {
+            $step['duration'] = $this->formatAgingDuration((int) $step['seconds']);
+        }
+        unset($step);
+
+        return [
+            'request_id' => $recruitmentRequest->id,
+            'request_no' => $recruitmentRequest->request_number,
+            'department' => $recruitmentRequest->department ? $recruitmentRequest->department->department_name : '-',
+            'position' => $recruitmentRequest->position ? $recruitmentRequest->position->position_name : '-',
+            'project' => $recruitmentRequest->project ? $recruitmentRequest->project->project_name : '-',
+            'requested_by' => $recruitmentRequest->createdBy ? $recruitmentRequest->createdBy->name : '-',
+            'requested_at' => $recruitmentRequest->created_at->format('d/m/Y H:i'),
+            'status' => $recruitmentRequest->status === 'on_hold' ? 'On Hold' : ucfirst($recruitmentRequest->status),
+            'days_open' => $daysOpen,
+            'hold_days' => $holdDays,
+            'latest_approval' => $latestApprovalName,
+            'approved_at' => $approvedAt ?: '-',
+            'days_to_approve' => $daysToApprove !== null ? $daysToApprove : '-',
+            'approval_steps' => $steps,
+            'approval_timeline' => $this->formatApprovalTimelineText($steps),
+            'sla_target' => $slaTarget,
+            'sla_status' => $slaStatus,
+            'sla_class' => $slaClass,
+            'sla_days_remaining' => $slaDaysRemaining,
+            'remarks' => $approvalRemarks,
+            'request_reason' => ucfirst($recruitmentRequest->request_reason ?? 'Legacy'),
+            'approval_flow_type' => $approvalMetrics['flow_type'],
+            'expected_approvers' => $approvalMetrics['expected_approvers'],
+            'approval_sla_target' => $approvalMetrics['sla_target'],
+            'actual_approvers_count' => $actualApprovers,
+            'expected_approvers_count' => $approvalMetrics['approval_stages'],
+            'approval_efficiency' => $approvalEfficiency.'%',
+        ];
+    }
+
+    private function formatAgingDuration(int $seconds): string
+    {
+        $seconds = max(0, $seconds);
+        $days = intdiv($seconds, 86400);
+        $hours = intdiv($seconds % 86400, 3600);
+        $minutes = intdiv($seconds % 3600, 60);
+        $parts = [];
+        if ($days > 0) {
+            $parts[] = $days.' hari';
+        }
+        if ($hours > 0) {
+            $parts[] = $hours.' jam';
+        }
+        if ($minutes > 0 || $parts === []) {
+            $parts[] = $minutes.' menit';
+        }
+
+        return implode(' ', $parts);
+    }
+
+    private function formatApprovalTimelineText(array $steps): string
+    {
+        if ($steps === []) {
+            return '-';
+        }
+
+        return collect($steps)->map(function (array $step) {
+            $label = $step['order'].'. '.$step['name'];
+            if (! empty($step['position'])) {
+                $label .= ' ('.$step['position'].')';
+            }
+            if ($step['state'] === 'waiting') {
+                return $label.' | menunggu '.$step['duration'];
+            }
+            $when = $step['acted_at'] ?: '-';
+            $state = $step['state'] === 'rejected' ? 'ditolak' : $step['duration'];
+
+            return $label.' | '.$when.' | '.$state;
+        })->implode("\n");
     }
 
     public function timeToHire()
@@ -2401,93 +2497,7 @@ class RecruitmentReportController extends Controller
         // Build data
         $data = [];
         foreach ($requests as $recruitmentRequest) {
-            $daysOpen = $this->holdAdjustedDays($recruitmentRequest, $recruitmentRequest->created_at, now());
-            $latestApproval = null;
-            $approvedAt = null;
-            $daysToApprove = null;
-            $latestApprovalName = '-';
-            $approvalRemarks = '-';
-
-            if ($recruitmentRequest->approval_plans && $recruitmentRequest->approval_plans->count() > 0) {
-                $approvedPlans = $recruitmentRequest->approval_plans->where('status', 1);
-                if ($approvedPlans->count() > 0) {
-                    // Get the latest approval by approval_order (step) instead of updated_at
-                    $latestApproval = $approvedPlans->sortByDesc('approval_order')->first();
-                    $approvedAt = $latestApproval->decisionAt() ? $latestApproval->decisionAt()->format('d/m/Y H:i') : '-';
-
-                    // Calculate days to approve: from request creation to the LAST approval step completion
-                    $daysToApprove = $latestApproval->decisionAt() ? $recruitmentRequest->created_at->diffInDays($latestApproval->decisionAt()) : null;
-
-                    $latestApprovalName = $latestApproval->approver ? $latestApproval->approver->name : '-';
-                    $approvalRemarks = $latestApproval->remarks ?: '-';
-                }
-            }
-
-            // Get conditional approval metrics
-            $approvalMetrics = $this->calculateConditionalApprovalMetrics($recruitmentRequest);
-            $slaTarget = $approvalMetrics['sla_target'];
-            $slaStatus = '-';
-            $slaClass = '';
-            $slaDaysRemaining = null;
-
-            if ($daysToApprove !== null) {
-                // Calculate days from approval completion to SLA target
-                $approvalCompletionDate = $latestApproval->decisionAt();
-                if ($approvalCompletionDate) {
-                    $slaDeadline = $approvalCompletionDate->copy()->addDays($slaTarget);
-                    $currentDate = now();
-
-                    if ($currentDate <= $slaDeadline) {
-                        $slaStatus = 'Active';
-                        $slaClass = 'badge-success';
-                        $slaDaysRemaining = $currentDate->diffInDays($slaDeadline);
-                    } else {
-                        $slaStatus = 'Overdue';
-                        $slaClass = 'badge-danger';
-                        $slaDaysRemaining = -$slaDeadline->diffInDays($currentDate); // Negative value for overdue
-                    }
-                }
-            } elseif ($recruitmentRequest->status === 'on_hold') {
-                $slaStatus = 'On Hold';
-                $slaClass = 'badge-dark';
-            } elseif ($recruitmentRequest->status === 'submitted') {
-                $slaStatus = 'Pending Approval';
-                $slaClass = 'badge-warning';
-            } elseif (in_array($recruitmentRequest->status, ['approved', 'rejected'])) {
-                // For legacy FPTK without approval plans, use request creation date
-                $slaDeadline = $recruitmentRequest->created_at->addDays($slaTarget);
-                $currentDate = now();
-
-                if ($currentDate <= $slaDeadline) {
-                    $slaStatus = 'Active';
-                    $slaClass = 'badge-success';
-                    $slaDaysRemaining = $currentDate->diffInDays($slaDeadline);
-                } else {
-                    $slaStatus = 'Overdue';
-                    $slaClass = 'badge-danger';
-                    $slaDaysRemaining = -$slaDeadline->diffInDays($currentDate); // Negative value for overdue
-                }
-            }
-
-            $data[] = [
-                'request_id' => $recruitmentRequest->id,
-                'request_no' => $recruitmentRequest->request_number,
-                'department' => $recruitmentRequest->department ? $recruitmentRequest->department->department_name : '-',
-                'position' => $recruitmentRequest->position ? $recruitmentRequest->position->position_name : '-',
-                'project' => $recruitmentRequest->project ? $recruitmentRequest->project->project_name : '-',
-                'requested_by' => $recruitmentRequest->createdBy ? $recruitmentRequest->createdBy->name : '-',
-                'requested_at' => $recruitmentRequest->created_at->format('d/m/Y H:i'),
-                'status' => $recruitmentRequest->status === 'on_hold' ? 'On Hold' : ucfirst($recruitmentRequest->status),
-                'days_open' => $daysOpen,
-                'latest_approval' => $latestApprovalName,
-                'approved_at' => $approvedAt,
-                'days_to_approve' => $daysToApprove !== null ? $daysToApprove : '-',
-                'sla_target' => $slaTarget,
-                'sla_status' => $slaStatus,
-                'sla_class' => $slaClass,
-                'sla_days_remaining' => $slaDaysRemaining,
-                'remarks' => $approvalRemarks,
-            ];
+            $data[] = $this->agingReportRow($recruitmentRequest);
         }
 
         return response()->json([

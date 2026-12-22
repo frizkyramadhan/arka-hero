@@ -162,8 +162,27 @@
                     </div>
                 </div>
 
-                <div class="table-responsive">
-                    <table id="agingTable" class="table table-sm table-bordered table-striped">
+                <div class="table-responsive aging-table-wrap">
+                    <table id="agingTable" class="table table-bordered table-striped aging-table">
+                        <colgroup>
+                            <col style="width: 270px">
+                            <col style="width: 180px">
+                            <col style="width: 180px">
+                            <col style="width: 170px">
+                            <col style="width: 160px">
+                            <col style="width: 150px">
+                            <col style="width: 110px">
+                            <col style="width: 100px">
+                            <col style="width: 100px">
+                            <col style="width: 170px">
+                            <col style="width: 150px">
+                            <col style="width: 140px">
+                            <col style="width: 300px">
+                            <col style="width: 100px">
+                            <col style="width: 130px">
+                            <col style="width: 170px">
+                            <col style="width: 180px">
+                        </colgroup>
                         <thead>
                             <tr>
                                 <th class="align-middle">Request No</th>
@@ -174,9 +193,11 @@
                                 <th class="align-middle">Requested At</th>
                                 <th class="align-middle">Status</th>
                                 <th class="align-middle">Days Open</th>
+                                <th class="align-middle">Hold Days</th>
                                 <th class="align-middle">Latest Approval</th>
                                 <th class="align-middle">Approved At</th>
                                 <th class="align-middle">Days to Approve</th>
+                                <th class="align-middle">Approval Timeline</th>
                                 <th class="align-middle">SLA Target</th>
                                 <th class="align-middle">SLA Status</th>
                                 <th class="align-middle">SLA Days Remaining</th>
@@ -185,11 +206,12 @@
                         </thead>
                     </table>
                 </div>
-                <div class="mt-2">
+                <div class="mt-3">
                     <small class="text-muted">
                         <i class="fas fa-info-circle"></i>
                         <strong>SLA Information:</strong>
                         SLA period is calculated based on approval flow type and request reason.
+                        Days Open, Days to Approve, Approval Timeline, and SLA exclude On Hold time.
                     </small>
                 </div>
             </div>
@@ -202,6 +224,91 @@
     <!-- DataTables -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}">
+    <style>
+        .aging-table-wrap {
+            overflow-x: visible;
+        }
+
+        .aging-table-wrap > .dataTables_wrapper {
+            overflow-x: visible;
+        }
+
+        .aging-table-wrap .dataTables_scrollHeadInner,
+        .aging-table-wrap .dataTables_scrollHeadInner > table.dataTable,
+        .aging-table-wrap .dataTables_scrollBody > table.dataTable,
+        .aging-table-wrap table.aging-table {
+            width: 2760px !important;
+            min-width: 2760px !important;
+            table-layout: fixed !important;
+        }
+
+        .aging-table-wrap table.dataTable th,
+        .aging-table-wrap table.dataTable td {
+            box-sizing: border-box !important;
+            padding: 0.85rem 0.9rem;
+            line-height: 1.45;
+            vertical-align: top;
+        }
+
+        .aging-table-wrap table.dataTable th {
+            white-space: nowrap;
+            vertical-align: middle;
+            padding-right: 1.75rem;
+        }
+
+        .aging-table-wrap table.dataTable td {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .aging-table-wrap table.dataTable td:first-child {
+            white-space: nowrap;
+        }
+
+        .aging-approval-list {
+            min-width: 240px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .aging-approval-list li {
+            padding: 0.55rem 0.7rem;
+            margin-bottom: 0.55rem;
+            background: #f8f9fa;
+            border-left: 3px solid #6c757d;
+            border-radius: 0.25rem;
+        }
+
+        .aging-approval-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .aging-approval-list li.is-waiting {
+            border-left-color: #ffc107;
+            background: #fff8e6;
+        }
+
+        .aging-approval-list li.is-rejected {
+            border-left-color: #dc3545;
+            background: #fdecee;
+        }
+
+        .aging-approval-name {
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .aging-approval-meta {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .aging-approval-duration {
+            font-size: 0.92rem;
+        }
+    </style>
 @endpush
 
 @push('scripts')
@@ -221,6 +328,29 @@
 
     <script>
         $(document).ready(function() {
+            var agingColumnWidths = [270, 180, 180, 170, 160, 150, 110, 100, 100, 170, 150, 140, 300, 100, 130, 170, 180];
+
+            function lockAgingColumnWidths() {
+                var $wrap = $('#agingTable').closest('.dataTables_wrapper');
+                $wrap.find('table').each(function() {
+                    var tableEl = this;
+                    tableEl.style.setProperty('width', '2760px', 'important');
+                    tableEl.style.setProperty('table-layout', 'fixed', 'important');
+                    var colgroup = tableEl.querySelector('colgroup');
+                    if (!colgroup) {
+                        colgroup = document.createElement('colgroup');
+                        tableEl.insertBefore(colgroup, tableEl.firstChild);
+                    }
+                    colgroup.innerHTML = agingColumnWidths.map(function(width) {
+                        return '<col style="width:' + width + 'px">';
+                    }).join('');
+                });
+                $wrap.find('.dataTables_scrollHeadInner').css({
+                    width: '2760px',
+                    minWidth: '2760px'
+                });
+            }
+
             var table = $('#agingTable').DataTable({
                 processing: true,
                 serverSide: true,
@@ -265,6 +395,9 @@
                         data: 'days_open'
                     },
                     {
+                        data: 'hold_days'
+                    },
+                    {
                         data: 'latest_approval'
                     },
                     {
@@ -272,6 +405,41 @@
                     },
                     {
                         data: 'days_to_approve'
+                    },
+                    {
+                        data: 'approval_steps',
+                        orderable: false,
+                        render: function(data, type, row) {
+                            if (type !== 'display') {
+                                return row.approval_timeline || '-';
+                            }
+                            if (!data || !data.length) {
+                                return '-';
+                            }
+
+                            var html = '<ol class="aging-approval-list">';
+                            data.forEach(function(step) {
+                                var stateClass = step.state === 'waiting' ? ' is-waiting' :
+                                    (step.state === 'rejected' ? ' is-rejected' : '');
+                                var duration = step.state === 'waiting' ?
+                                    'Menunggu ' + step.duration :
+                                    (step.state === 'rejected' ? 'Ditolak · ' + step.duration : step.duration);
+                                html += '<li class="' + stateClass.trim() + '">';
+                                html += '<div class="aging-approval-name">' + step.order + '. ' +
+                                    $('<div>').text(step.name || '-').html() + '</div>';
+                                if (step.position) {
+                                    html += '<div class="aging-approval-meta">' +
+                                        $('<div>').text(step.position).html() + '</div>';
+                                }
+                                if (step.acted_at) {
+                                    html += '<div class="aging-approval-meta">' + step.acted_at + '</div>';
+                                }
+                                html += '<div class="aging-approval-duration">' + duration + '</div>';
+                                html += '</li>';
+                            });
+                            html += '</ol>';
+                            return html;
+                        }
                     },
                     {
                         data: 'sla_target'
@@ -285,6 +453,8 @@
                                 return '<span class="badge badge-danger">' + data + '</span>';
                             } else if (data === 'Pending Approval') {
                                 return '<span class="badge badge-warning">' + data + '</span>';
+                            } else if (data === 'On Hold') {
+                                return '<span class="badge badge-dark">' + data + '</span>';
                             } else {
                                 return data || '-';
                             }
@@ -311,11 +481,12 @@
                 order: [
                     [5, 'desc']
                 ],
-                scrollX: true,
-                scrollCollapse: true,
                 autoWidth: false,
                 language: {
                     processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span>'
+                },
+                drawCallback: function() {
+                    lockAgingColumnWidths();
                 }
             });
 
@@ -373,6 +544,7 @@
 
             // Update summary after table load
             table.on('draw', function() {
+                lockAgingColumnWidths();
                 updateSLASummary();
             });
 

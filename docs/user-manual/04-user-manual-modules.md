@@ -2045,7 +2045,7 @@ Buka **HERO SECTION** → **Recruitment Management** → **Reports**. Judul: **R
 | Laporan                              | Isi singkat                                                |
 | :----------------------------------- | :--------------------------------------------------------- |
 | **Recruitment Funnel by Stage**      | Progres kandidat per tahap; filter tanggal; ekspor Excel.  |
-| **Request Aging & SLA**              | Lama proses FPTK, bottleneck persetujuan, kepatuhan SLA.   |
+| **Request Aging & SLA**              | Lama proses FPTK, durasi tiap approver, kepatuhan SLA; hari hold tidak dihitung.   |
 | **Time-to-Hire Analysis**            | Hari dari pembuatan permintaan hingga onboarding kandidat. |
 | **Offer Acceptance Rate**            | Tingkat penerimaan offering per departemen/posisi.         |
 | **Interview & Assessment Analytics** | Hasil assessment kandidat yang lulus **CV Review**.        |
