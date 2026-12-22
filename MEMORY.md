@@ -1,5 +1,29 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-17
+**Last Updated**: 2026-12-22
+
+### [100] Aging Excel export keeps Hold Days 0 and wraps approval steps (2026-12-22)
+
+**Issue**: Request Aging & SLA Excel already had Hold Days and Approval Timeline, but integer 0 was written as a blank cell, and multi-step timeline text stayed on one unwrapped line at the default column width.
+
+**Fix**: `exportAging` writes numeric 0 as `0`, wraps the Approval Timeline column, and sets row height from the number of approval steps.
+
+**Files**: `app/Http/Controllers/RecruitmentReportController.php`
+
+### [099] Aging report header and row columns share one width (2026-12-22)
+
+**Issue**: Request Aging & SLA header columns were narrower than the body. Global `datatables-scrollx.js` forces `scrollX`, which clones the header into a second table without the `#agingTable` id or `colgroup`, so page CSS never reached the visible header.
+
+**Fix**: Apply the fixed 2760px column widths to both the scroll head and body tables, and copy the same `colgroup` onto the header clone after each draw.
+
+**Files**: `resources/views/recruitment/reports/aging.blade.php`
+
+### [098] Request Aging & SLA shows per-approver wait and hold-adjusted clocks (2026-12-22)
+
+**Issue**: Aging report only showed the last approver and total days to approve, so a slow step in a 4-person chain was invisible. Days to Approve and SLA still used calendar time after a hold, and approved-then-held FPTKs did not show SLA **On Hold**.
+
+**Fix**: Column **Approval Timeline** lists each approver, decision time, and wait from the previous step (or request time). Current pending approver shows **Menunggu**. **Hold Days** is visible. Days Open, Days to Approve, step wait, and SLA remaining exclude hold overlap via `adjustedSecondsBetween` / `adjustedDaysBetween`.
+
+**Files**: `RecruitmentRequest::approvalAgingSteps`, `RecruitmentReportController::agingReportRow`, `resources/views/recruitment/reports/aging.blade.php`.
 
 ### [097] Create letter number preview follows the active company (2026-12-17)
 

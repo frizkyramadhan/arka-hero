@@ -368,6 +368,99 @@ class RecruitmentRequest extends Model implements NotifiableDocument
     }
 
     /**
+     * Elapsed seconds between dates minus overlapping hold time (never negative).
+     */
+    public function adjustedSecondsBetween($from, $to): int
+    {
+        if (! $from || ! $to) {
+            return 0;
+        }
+
+        $from = \Carbon\Carbon::parse($from);
+        $to = \Carbon\Carbon::parse($to);
+        if ($to->lte($from)) {
+            return 0;
+        }
+
+        return max(0, (int) $from->diffInSeconds($to) - $this->totalHoldSecondsBetween($from, $to));
+    }
+
+    /**
+     * Per-approver wait from request (or previous step) to decision.
+     * Hold overlap is excluded. The current pending step is included while approval is still open.
+     *
+     * @return array<int, array{order:int,name:string,position:?string,acted_at:?string,seconds:int,state:string}>
+     */
+    public function approvalAgingSteps($asOf = null): array
+    {
+        $asOf = \Carbon\Carbon::parse($asOf ?? now());
+        $plans = $this->relationLoaded('approval_plans')
+            ? $this->approval_plans
+            : $this->approval_plans()->with('approver')->get();
+
+        if ($plans->isEmpty()) {
+            return [];
+        }
+
+        $groups = $plans
+            ->sortBy([
+                ['approval_order', 'asc'],
+                ['id', 'asc'],
+            ])
+            ->groupBy(fn ($plan) => $plan->approval_order ?? 0);
+
+        $cursor = $this->created_at ? \Carbon\Carbon::parse($this->created_at) : $asOf->copy();
+        $canWait = in_array($this->status, [self::STATUS_SUBMITTED, self::STATUS_ON_HOLD], true);
+        $steps = [];
+
+        foreach ($groups as $order => $group) {
+            $groupEnds = [];
+            $groupWaiting = false;
+            $groupRejected = false;
+
+            foreach ($group as $plan) {
+                $status = (int) $plan->status;
+                $name = $plan->approver->name ?? '-';
+                $position = $plan->approver_position_name ?: null;
+
+                if (in_array($status, [1, 2], true)) {
+                    $end = $plan->decisionAt() ?? $asOf->copy();
+                    $steps[] = [
+                        'order' => (int) $order,
+                        'name' => $name,
+                        'position' => $position,
+                        'acted_at' => $end->format('d/m/Y H:i'),
+                        'seconds' => $this->adjustedSecondsBetween($cursor, $end),
+                        'state' => $status === 2 ? 'rejected' : 'approved',
+                    ];
+                    $groupEnds[] = $end;
+                    if ($status === 2) {
+                        $groupRejected = true;
+                    }
+                } elseif ($canWait) {
+                    $steps[] = [
+                        'order' => (int) $order,
+                        'name' => $name,
+                        'position' => $position,
+                        'acted_at' => null,
+                        'seconds' => $this->adjustedSecondsBetween($cursor, $asOf),
+                        'state' => 'waiting',
+                    ];
+                    $groupWaiting = true;
+                }
+            }
+
+            if ($groupRejected || $groupWaiting || empty($groupEnds)) {
+                break;
+            }
+
+            $cursor = collect($groupEnds)->max();
+        }
+
+        return $steps;
+    }
+
+    /**
      * Auto-close deadline: 6 calendar months from $startedAt, extended by hold overlap up to $asOf.
      * Hold time does not count toward the 6-month active window.
      */

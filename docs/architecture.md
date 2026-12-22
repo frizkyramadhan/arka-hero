@@ -184,6 +184,7 @@ graph LR
 
 - FPTK (Formasi Permintaan Tenaga Kerja) - Workforce requisition system
 - FPTK/MPP **HOLD** (`on_hold`): HR freezes recruitment & approval; hold intervals excluded from Time to Hire / Fill / aging / stale clocks (`recruitment_request_holds`, `man_power_plan_holds`). Permissions `recruitment-requests.hold` / `mpp.hold` assigned manually.
+- Request Aging & SLA (`RecruitmentReportController::agingReportRow`): each FPTK lists per-approver wait (`RecruitmentRequest::approvalAgingSteps`) from request/previous decision to `acted_at`. Days Open, Days to Approve, step wait, and SLA remaining subtract hold overlap. Current pending approver shows as waiting. Excel export (`exportAging`) uses the same row, keeps numeric 0 visible, and wraps each approval step onto its own line.
 - 3-level approval workflow (Acknowledgment → PM Approval → Director Approval)
 - Candidate database with CV management and blacklist feature
 - Multi-stage recruitment process (PKWTT/PKWT and MPP):

@@ -885,7 +885,7 @@ Buka **HERO SECTION** → **Recruitment Management** → **Reports**. Judul: **R
 | Laporan                              | Isi singkat                                                |
 | :----------------------------------- | :--------------------------------------------------------- |
 | **Recruitment Funnel by Stage**      | Progres kandidat per tahap; filter tanggal; ekspor Excel.  |
-| **Request Aging & SLA**              | Lama proses FPTK, bottleneck persetujuan, kepatuhan SLA; status **On Hold** dan hari terbuka disesuaikan (hari hold tidak dihitung).   |
+| **Request Aging & SLA**              | Lama proses FPTK, durasi tiap approver, kepatuhan SLA; **Hold Days** tampil terpisah. **Days Open**, **Days to Approve**, **Approval Timeline**, dan SLA tidak menghitung waktu **On Hold**. Status SLA **On Hold** saat FPTK sedang ditahan. Export Excel memakai kolom yang sama; tiap langkah **Approval Timeline** tampil di baris terpisah, dan **Hold Days** 0 tetap tertulis 0. |
 | **Time-to-Hire Analysis**            | Hari dari pembuatan permintaan hingga onboarding kandidat; **hold days** dikurangkan dari perhitungan. |
 | **Offer Acceptance Rate**            | Tingkat penerimaan offering per departemen/posisi.         |
 | **Interview & Assessment Analytics** | Hasil assessment kandidat yang lulus **CV Review**.        |
