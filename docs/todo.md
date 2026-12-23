@@ -55,6 +55,7 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P2: List Request Aging & SLA dibuat sedikit lebih compact [aging.blade.php] (completed: 2026-12-23)`
 -   `[done] P1: Export Excel Request Aging & SLA menampilkan Hold Days 0 dan membungkus tiap langkah Approval Timeline [RecruitmentReportController::exportAging] (completed: 2026-12-22)`
 -   `[done] P1: Request Aging & SLA menyamakan lebar header dan baris setelah scrollX meng-clone header [aging.blade.php lockAgingColumnWidths] (completed: 2026-12-22)`
 -   `[done] P1: Request Aging & SLA menampilkan durasi tiap approver dan mengecualikan waktu On Hold dari aging/SLA [approvalAgingSteps, agingReportRow, aging.blade.php] (completed: 2026-12-22)`
