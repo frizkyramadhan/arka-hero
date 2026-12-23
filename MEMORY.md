@@ -1,5 +1,13 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-22
+**Last Updated**: 2026-12-23
+
+### [101] Aging report list is slightly more compact (2026-12-23)
+
+**Issue**: After the Approval Timeline cards were spaced out, Request Aging & SLA rows were taller than needed for scanning.
+
+**Fix**: Reduce table cell padding and approval-card padding/margins. Header and body column widths stay locked together.
+
+**Files**: `resources/views/recruitment/reports/aging.blade.php`
 
 ### [100] Aging Excel export keeps Hold Days 0 and wraps approval steps (2026-12-22)
 

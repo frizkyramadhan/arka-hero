@@ -245,15 +245,15 @@
         .aging-table-wrap table.dataTable th,
         .aging-table-wrap table.dataTable td {
             box-sizing: border-box !important;
-            padding: 0.85rem 0.9rem;
-            line-height: 1.45;
+            padding: 0.5rem 0.65rem;
+            line-height: 1.3;
             vertical-align: top;
         }
 
         .aging-table-wrap table.dataTable th {
             white-space: nowrap;
             vertical-align: middle;
-            padding-right: 1.75rem;
+            padding-right: 1.5rem;
         }
 
         .aging-table-wrap table.dataTable td {
@@ -273,8 +273,8 @@
         }
 
         .aging-approval-list li {
-            padding: 0.55rem 0.7rem;
-            margin-bottom: 0.55rem;
+            padding: 0.3rem 0.5rem;
+            margin-bottom: 0.28rem;
             background: #f8f9fa;
             border-left: 3px solid #6c757d;
             border-radius: 0.25rem;
@@ -296,17 +296,17 @@
 
         .aging-approval-name {
             font-weight: 600;
-            margin-bottom: 0.15rem;
+            margin-bottom: 0.05rem;
         }
 
         .aging-approval-meta {
             color: #6c757d;
-            font-size: 0.85rem;
-            margin-bottom: 0.2rem;
+            font-size: 0.8rem;
+            margin-bottom: 0.05rem;
         }
 
         .aging-approval-duration {
-            font-size: 0.92rem;
+            font-size: 0.85rem;
         }
     </style>
 @endpush
