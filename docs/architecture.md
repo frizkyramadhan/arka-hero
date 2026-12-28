@@ -777,6 +777,34 @@ erDiagram
 - `POST /api/v1/fuel-bot/fuel-records` - Multipart ingest from bot (idempotent `client_uuid`)
 - `POST /api/v1/telegram/fuel-bot/webhook` - Telegram updates (secret_token; no X-API-Key)
 
+**Flight Management (FRF & LG)**:
+
+Auth for these routes is the same as other `/api/*` endpoints: `X-API-Key` (or Bearer API key). Optional `X-Company-Id`. Full request/response notes: `docs/FLIGHT_API.md`.
+
+- `GET /api/v1/flight-search` - Compact combined FRF+LG search by NIK, booking code, or q
+- `GET /api/v1/flight-requests` - Paginated FRF list with filters (nik, booking_code, search)
+- `GET /api/v1/flight-requests/meta` - Status, type, and workflow metadata
+- `GET /api/v1/flight-requests/lookups/employees` - Active employee administrations
+- `GET /api/v1/flight-requests/lookups/followers` - Standalone follower candidates
+- `GET /api/v1/flight-requests/lookups/leave-requests` - Leave requests eligible for FRF
+- `GET /api/v1/flight-requests/lookups/official-travels` - LOT records eligible for FRF
+- `POST /api/v1/flight-requests` - Create FRF (`submit_action`: draft|submit)
+- `GET /api/v1/flight-requests/{id}` - FRF detail (segments, followers, approvals, LGs)
+- `PUT /api/v1/flight-requests/{id}` - Update FRF (draft/approved/issued)
+- `DELETE /api/v1/flight-requests/{id}` - Delete draft FRF
+- `POST /api/v1/flight-requests/{id}/submit` - Submit draft FRF
+- `PUT /api/v1/flight-requests/{id}/approvers` - Replace pending FRF approvers
+- `POST /api/v1/flight-requests/{id}/cancel` - Cancel FRF
+- `POST /api/v1/flight-requests/{id}/complete` - Mark issued FRF completed
+- `GET /api/v1/flight-issuances` - Paginated LG list (nik, booking_code, search)
+- `GET /api/v1/flight-issuances/eligible-flight-requests` - FRFs that can receive an LG
+- `GET /api/v1/flight-issuances/lookups` - Vendors, FR letter numbers, passengers, segments
+- `GET /api/v1/flight-issuances/preview-issued-number` - Preview LG issued number
+- `POST /api/v1/flight-issuances` - Create LG for one or more FRFs
+- `GET /api/v1/flight-issuances/{id}` - LG detail with tickets
+- `PUT /api/v1/flight-issuances/{id}` - Update LG header and tickets
+- `DELETE /api/v1/flight-issuances/{id}` - Delete LG and roll FRF back if needed
+
 **Recruitment**:
 
 - `GET/POST/PUT/DELETE /api/v1/recruitment/requests/*` - FPTK management
@@ -1431,5 +1459,5 @@ DB_PASSWORD=
 
 ---
 
-**Last Updated**: 2026-01-09 by AI Agent
+**Last Updated**: 2026-12-28 by AI Agent
 **Next Review**: When major architectural changes are implemented
