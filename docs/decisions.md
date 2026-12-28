@@ -1,5 +1,5 @@
 **Purpose**: Record technical decisions and rationale for future reference
-**Last Updated**: 2026-11-16
+**Last Updated**: 2026-12-28
 
 # Technical Decision Records - ARKA HERO HRMS
 
@@ -29,6 +29,21 @@ Decision: [Title] - [YYYY-MM-DD]
 ---
 
 ## Recent Decisions
+
+### Decision: FRF and LG API uses API key and web status rules - 2026-12-28
+
+**Context**: External clients need complete FRF and LG access. Web uses session + permissions. Current `/api/*` uses `X-API-Key`, not Sanctum.
+
+**Options Considered**:
+
+1. **Sanctum user tokens** — matches old architecture notes, but current API middleware is API key.
+2. **API key + required `requested_by` / `issued_by`** — matches live API auth; actor ids satisfy NOT NULL user FKs.
+
+**Decision**: Option 2. API is HR-scoped (company via `X-Company-Id`). Approval decisions stay on Approval Request. Contract in `docs/FLIGHT_API.md`.
+
+**Implementation**: `FlightRequestApiController`, `FlightIssuanceApiController`, `routes/api.php`.
+
+**Review Date**: When API auth moves to per-user tokens.
 
 ### Decision: Inventories — ikat UUID Hero, Hero read-only - 2026-11-16
 

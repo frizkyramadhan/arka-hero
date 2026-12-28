@@ -1,5 +1,5 @@
 **Purpose**: Track current work and immediate priorities for ARKA HERO HRMS
-**Last Updated**: 2026-12-22
+**Last Updated**: 2026-12-28
 
 ## Task Management Guidelines
 
@@ -55,6 +55,8 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Search gabungan FRF+LG by NIK dan booking_code dengan ringkasan data penting [GET /api/v1/flight-search, FlightSearchApiController] (completed: 2026-12-28)`
+-   `[done] P1: API FRF dan LG lengkap (list, lookup, CRUD, submit/cancel/complete, approvers, create/update/delete LG) [FlightRequestApiController, FlightIssuanceApiController, routes/api.php, docs/FLIGHT_API.md; Postman sync blocked — API key MCP invalid] (completed: 2026-12-28)`
 -   `[done] P2: List Request Aging & SLA dibuat sedikit lebih compact [aging.blade.php] (completed: 2026-12-23)`
 -   `[done] P1: Export Excel Request Aging & SLA menampilkan Hold Days 0 dan membungkus tiap langkah Approval Timeline [RecruitmentReportController::exportAging] (completed: 2026-12-22)`
 -   `[done] P1: Request Aging & SLA menyamakan lebar header dan baris setelah scrollX meng-clone header [aging.blade.php lockAgingColumnWidths] (completed: 2026-12-22)`

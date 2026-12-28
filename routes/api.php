@@ -13,6 +13,9 @@ use App\Http\Controllers\Api\V1\LetterSubjectController;
 use App\Http\Controllers\Api\V1\OfficialtravelApiController;
 use App\Http\Controllers\Api\V1\PositionController;
 use App\Http\Controllers\Api\V1\ProjectController;
+use App\Http\Controllers\Api\V1\FlightIssuanceApiController;
+use App\Http\Controllers\Api\V1\FlightRequestApiController;
+use App\Http\Controllers\Api\V1\FlightSearchApiController;
 use App\Http\Controllers\Api\V1\FuelBotApiController;
 use App\Http\Controllers\Api\V1\FuelClaimApiController;
 use App\Http\Controllers\Api\V1\VehicleApiController;
@@ -177,6 +180,58 @@ Route::prefix('v1')->group(function () {
         ->name('api.v1.fuel-claims.sent');
     Route::put('fuel-claims/{fuelClaim}/realized', [FuelClaimApiController::class, 'markRealized'])
         ->name('api.v1.fuel-claims.realized');
+
+    // Combined FRF + LG search (NIK / booking code)
+    Route::get('flight-search', [FlightSearchApiController::class, 'search'])
+        ->name('api.v1.flight-search');
+
+    // Flight Request Form (FRF)
+    Route::get('flight-requests/meta', [FlightRequestApiController::class, 'meta'])
+        ->name('api.v1.flight-requests.meta');
+    Route::get('flight-requests/lookups/employees', [FlightRequestApiController::class, 'lookupEmployees'])
+        ->name('api.v1.flight-requests.lookups.employees');
+    Route::get('flight-requests/lookups/followers', [FlightRequestApiController::class, 'lookupFollowers'])
+        ->name('api.v1.flight-requests.lookups.followers');
+    Route::get('flight-requests/lookups/leave-requests', [FlightRequestApiController::class, 'lookupLeaveRequests'])
+        ->name('api.v1.flight-requests.lookups.leave-requests');
+    Route::get('flight-requests/lookups/official-travels', [FlightRequestApiController::class, 'lookupOfficialTravels'])
+        ->name('api.v1.flight-requests.lookups.official-travels');
+    Route::get('flight-requests', [FlightRequestApiController::class, 'index'])
+        ->name('api.v1.flight-requests.index');
+    Route::post('flight-requests', [FlightRequestApiController::class, 'store'])
+        ->name('api.v1.flight-requests.store');
+    Route::get('flight-requests/{flightRequest}', [FlightRequestApiController::class, 'show'])
+        ->name('api.v1.flight-requests.show');
+    Route::put('flight-requests/{flightRequest}', [FlightRequestApiController::class, 'update'])
+        ->name('api.v1.flight-requests.update');
+    Route::delete('flight-requests/{flightRequest}', [FlightRequestApiController::class, 'destroy'])
+        ->name('api.v1.flight-requests.destroy');
+    Route::post('flight-requests/{flightRequest}/submit', [FlightRequestApiController::class, 'submit'])
+        ->name('api.v1.flight-requests.submit');
+    Route::put('flight-requests/{flightRequest}/approvers', [FlightRequestApiController::class, 'updateApprovers'])
+        ->name('api.v1.flight-requests.approvers');
+    Route::post('flight-requests/{flightRequest}/cancel', [FlightRequestApiController::class, 'cancel'])
+        ->name('api.v1.flight-requests.cancel');
+    Route::post('flight-requests/{flightRequest}/complete', [FlightRequestApiController::class, 'complete'])
+        ->name('api.v1.flight-requests.complete');
+
+    // Letter of Guarantee (LG / Flight Issuance)
+    Route::get('flight-issuances/eligible-flight-requests', [FlightIssuanceApiController::class, 'eligibleFlightRequests'])
+        ->name('api.v1.flight-issuances.eligible-flight-requests');
+    Route::get('flight-issuances/lookups', [FlightIssuanceApiController::class, 'lookups'])
+        ->name('api.v1.flight-issuances.lookups');
+    Route::get('flight-issuances/preview-issued-number', [FlightIssuanceApiController::class, 'previewIssuedNumber'])
+        ->name('api.v1.flight-issuances.preview-issued-number');
+    Route::get('flight-issuances', [FlightIssuanceApiController::class, 'index'])
+        ->name('api.v1.flight-issuances.index');
+    Route::post('flight-issuances', [FlightIssuanceApiController::class, 'store'])
+        ->name('api.v1.flight-issuances.store');
+    Route::get('flight-issuances/{flightIssuance}', [FlightIssuanceApiController::class, 'show'])
+        ->name('api.v1.flight-issuances.show');
+    Route::put('flight-issuances/{flightIssuance}', [FlightIssuanceApiController::class, 'update'])
+        ->name('api.v1.flight-issuances.update');
+    Route::delete('flight-issuances/{flightIssuance}', [FlightIssuanceApiController::class, 'destroy'])
+        ->name('api.v1.flight-issuances.destroy');
 
     // Fuel Telegram bot — whitelist + ingest API (X-API-Key); webhook uses secret_token
     Route::get('fuel-bot/whitelist/{telegramUserId}', [FuelBotApiController::class, 'whitelistShow'])

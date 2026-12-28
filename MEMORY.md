@@ -1,5 +1,21 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-23
+**Last Updated**: 2026-12-28
+
+### [103] Combined FRF+LG search by NIK and booking code (2026-12-28)
+
+**Issue**: List FRF bisa filter NIK pemohon, tetapi booking code tidak bisa dicari, dan hasil FRF/LG tidak dikembalikan sebagai satu keterangan.
+
+**Fix**: `GET /api/v1/flight-search?nik=` / `?booking_code=` / `?q=` mengembalikan ringkasan data penting per baris `{ frf, lg: [] }`. Detail lengkap tetap di endpoint show masing-masing. NIK dicocokkan ke pemohon, follower FRF, follower LOT, dan penumpang tiket. Daftar FRF/LG juga menerima `nik` dan `booking_code`.
+
+**Files**: `FlightSearchApiController`, `FlightRequestApiController`, `FlightIssuanceApiController`, `routes/api.php`
+
+### [102] FRF and LG API mirrors web workflow (2026-12-28)
+
+**Issue**: Flight Request Form and Letter of Guarantee only had web/DataTables JSON. External apps could not list, create, or issue tickets through `/api`.
+
+**Fix**: Versioned endpoints under `/api/v1/flight-requests` and `/api/v1/flight-issuances`. Same status rules as web: draft-only delete, HR edit on draft/approved/issued, submit creates `flight_request` approval plans, LG create sets FRF to `issued`, LG delete rolls FRF back to `approved` when no LG remains. `requested_by` / `issued_by` are required because those columns are NOT NULL. Approve/reject stays on Approval Request. Detail contract: `docs/FLIGHT_API.md`.
+
+**Files**: `app/Http/Controllers/Api/V1/FlightRequestApiController.php`, `FlightIssuanceApiController.php`, `routes/api.php`
 
 ### [101] Aging report list is slightly more compact (2026-12-23)
 
