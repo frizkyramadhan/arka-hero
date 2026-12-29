@@ -1,6 +1,10 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
 **Last Updated**: 2026-12-29
 
+### [107] FOA list project + Vehicle Management report (2026-12-29)
+
+FOA admin list shows Project (letter project, fallback origin project) and filters by it. Vehicle Management Reports sits at the bottom of the sidebar and opens `/vehicle-reports` (same hub pattern as other modules). FOA report is at `/vehicle-reports/foa` (filters, KM start/end/distance, Excel). Permission reuses `vehicle-assignments.show`.
+
 ### [106] Three remaining flight reports are live (2026-12-29)
 
 **Issue**: Flight Reports still showed FR Status Monitoring, LG Summary by Vendor / Period, and Flight by Site / Project as Coming Soon.

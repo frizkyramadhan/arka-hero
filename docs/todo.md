@@ -55,6 +55,8 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Vehicle Management Reports hub at bottom of menu, same layout as other modules [VehicleReportController, /vehicle-reports] (completed: 2026-12-29)`
+-   `[done] P1: FOA list Project column/filter and Vehicle Management FOA report [VehicleAssignmentController, VehicleReportController, /vehicle-reports/foa] (completed: 2026-12-29)`
 -   `[done] P1: Report flight FR Status, LG per vendor, dan tiket per site/project [FlightReportController, /flight/reports] (completed: 2026-12-29)`
 -   `[done] P1: Report tiket menghitung Target dari tanggal FR full approve [FlightReportController] (completed: 2026-12-29)`
 -   `[done] P1: Penanda invoice LG dan API update invoice untuk aplikasi lain [invoice_number, PUT /api/v1/flight-issuances/{id}/invoice] (completed: 2026-12-29)`

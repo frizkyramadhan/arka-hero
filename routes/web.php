@@ -80,6 +80,7 @@ use App\Http\Controllers\TerminationController;
 use App\Http\Controllers\TransportationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VehicleAssignmentController;
+use App\Http\Controllers\VehicleReportController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\VehicleDocumentController;
 use App\Http\Controllers\FuelBotLogController;
@@ -296,6 +297,13 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('meeting-rooms/data', [MeetingRoomController::class, 'data'])->name('meeting-rooms.data');
     Route::get('meeting-rooms/by-project', [MeetingRoomController::class, 'byProject'])->name('meeting-rooms.by-project');
     Route::resource('meeting-rooms', MeetingRoomController::class)->except(['show', 'create', 'edit']);
+
+    Route::prefix('vehicle-reports')->name('vehicle-reports.')->group(function () {
+        Route::get('/', [VehicleReportController::class, 'index'])->name('index');
+        Route::get('foa', [VehicleReportController::class, 'foa'])->name('foa');
+        Route::get('foa/data', [VehicleReportController::class, 'foaData'])->name('foa.data');
+        Route::get('foa/export', [VehicleReportController::class, 'exportFoa'])->name('foa.export');
+    });
 
     // GAMMA SECTION - Form of Assignment (FOA)
     Route::prefix('vehicle-assignments')->name('vehicle-assignments.')->group(function () {

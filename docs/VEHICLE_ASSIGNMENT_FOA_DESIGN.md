@@ -84,7 +84,9 @@ Seeder: `VehicleAssignmentPermissionSeeder` (manual).
 
 ## Routes (web)
 
-- `/vehicle-assignments` — admin CRUD / issue / print / cancel / adjust destinations / close at origin
+- `/vehicle-assignments` — admin CRUD / issue / print / cancel / adjust destinations / close at origin. List shows Project (letter project) and filters by it.
+- `/vehicle-reports` — Vehicle Management Reports hub (menu at the bottom of Vehicle Management)
+- `/vehicle-reports/foa` — FOA report (project, vehicle, status, date; Excel export; KM from trip legs)
 - `/vehicle-assignments/my-trips*` — driver portal (start, trip log, adjust destinations, close)
 - Shared UI: `partials/assignment-info-card` (admin show + my-show left column), `partials/issued-destinations-adjust-form`, `partials/close-at-origin-form` (admin show + my-show right column)
 
