@@ -1,6 +1,14 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
 **Last Updated**: 2026-12-29
 
+### [108] Ticket report FR Approved Date follows each FRF (2026-12-29)
+
+**Issue**: Report Flight Management menampilkan FR Approved Date yang tidak sama dengan FRF. Satu LG bisa memuat beberapa FRF, dan query report menempelkan FRF yang paling awal ke setiap tiket. Tanggal juga bisa jatuh ke `requested_at` jika `approved_at` kosong.
+
+**Fix**: Setiap tiket memakai FRF-nya sendiri: tautan segmen, lalu penumpang/follower, lalu satu-satunya FRF di LG. FR Approved Date dan Target memakai tanggal full approve FRF itu, yaitu keputusan approver terakhir (`decisionAt()`), sama seperti kartu approval FRF. `requested_at` tidak dipakai lagi.
+
+**Files**: `FlightReportController`, `tests/Feature/FlightReportTargetTest.php`
+
 ### [107] FOA list project + Vehicle Management report (2026-12-29)
 
 FOA admin list shows Project (letter project, fallback origin project) and filters by it. Vehicle Management Reports sits at the bottom of the sidebar and opens `/vehicle-reports` (same hub pattern as other modules). FOA report is at `/vehicle-reports/foa` (filters, KM start/end/distance, Excel). Permission reuses `vehicle-assignments.show`.

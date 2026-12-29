@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/FlightReportController.php": {
-    "mtime": 1798507117.5793505,
-    "seen": 1798507255.6938553,
-    "ast_hash": "eb29e82b5a9ee63de4aa8a9416464557",
+    "mtime": 1798523772.8168743,
+    "seen": 1798523915.2400568,
+    "ast_hash": "cf3f971740fd659232c0686cf82c92cd",
     "semantic_hash": ""
   },
   "app/Http/Controllers/FlightRequestController.php": {
@@ -846,9 +846,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/VehicleAssignmentController.php": {
-    "mtime": 1792548773.6251836,
-    "seen": 1792993668.2181501,
-    "ast_hash": "b0c257dec5e624b08a8a5bb2358ab0a2",
+    "mtime": 1798511059.2954745,
+    "seen": 1798523915.2400568,
+    "ast_hash": "5d0d7c5563979ebd808330318e0c3c92",
     "semantic_hash": ""
   },
   "app/Http/Controllers/VehicleController.php": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "app/Models/VehicleAssignment.php": {
-    "mtime": 1797208962.1557896,
-    "seen": 1797210786.2307951,
-    "ast_hash": "ba9b329361fccb08ba2216e20beca22e",
+    "mtime": 1798511059.2974777,
+    "seen": 1798523915.2400568,
+    "ast_hash": "f29d4f9d967c9a556c48446c28d94ac5",
     "semantic_hash": ""
   },
   "app/Models/VehicleAssignmentPassenger.php": {
@@ -10740,14 +10740,14 @@
     "semantic_hash": ""
   },
   "resources/views/flight-reports/flight-management.blade.php": {
-    "mtime": 1798506539.1448326,
-    "seen": 1798506681.3892856,
+    "mtime": 1798508041.9263897,
+    "seen": 1798510443.118453,
     "ast_hash": "1ac9bed43ab78e89c3371269b819f703",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/index.blade.php": {
-    "mtime": 1798506924.163078,
-    "seen": 1798507255.698855,
+    "mtime": 1798508041.9263897,
+    "seen": 1798510443.118453,
     "ast_hash": "c373426763cdb07fa3eaeee9020f08d3",
     "semantic_hash": ""
   },
@@ -11064,9 +11064,9 @@
     "semantic_hash": ""
   },
   "resources/views/layouts/partials/sidebar.blade.php": {
-    "mtime": 1797208962.183307,
-    "seen": 1797210786.2327952,
-    "ast_hash": "47d11d926d415924d5fda7d87bb51494",
+    "mtime": 1798511059.3014748,
+    "seen": 1798523915.2430565,
+    "ast_hash": "226ae803f295606cf342e71ebdc14c23",
     "semantic_hash": ""
   },
   "resources/views/leave-entitlements/calculation-details.blade.php": {
@@ -12378,9 +12378,9 @@
     "semantic_hash": ""
   },
   "resources/views/vehicle-assignments/index.blade.php": {
-    "mtime": 1789521914.3085392,
-    "seen": 1789612428.6184967,
-    "ast_hash": "419a75339825109d1ef06a114fc99b6c",
+    "mtime": 1798511059.3014748,
+    "seen": 1798523915.2430565,
+    "ast_hash": "ec4b42ca82c7a23c0a520d962469c977",
     "semantic_hash": ""
   },
   "resources/views/vehicle-assignments/my-show.blade.php": {
@@ -12540,9 +12540,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1798506917.099226,
-    "seen": 1798507255.698855,
-    "ast_hash": "c4e0a7eee408e19cd676166285f9c8c6",
+    "mtime": 1798511059.3044932,
+    "seen": 1798523915.2430565,
+    "ast_hash": "4fe83b3bb0a35b5af8fcac26bd58069c",
     "semantic_hash": ""
   },
   "scripts/check-supply-stock-io-excel.php": {
@@ -12666,9 +12666,9 @@
     "semantic_hash": ""
   },
   "MEMORY.md": {
-    "mtime": 1798507148.6242175,
-    "seen": 1798507255.698855,
-    "ast_hash": "bdba9ad2ca566cfdc9739e73a5d2c338",
+    "mtime": 1798523805.2226067,
+    "seen": 1798523915.2430565,
+    "ast_hash": "ed3f5a727828def27e46aa1c083c45c8",
     "semantic_hash": ""
   },
   "README.md": {
@@ -12732,9 +12732,9 @@
     "semantic_hash": ""
   },
   "docs/VEHICLE_ASSIGNMENT_FOA_DESIGN.md": {
-    "mtime": 1792548773.62747,
-    "seen": 1792993668.2211556,
-    "ast_hash": "0b063297d2e95f40f7c2c50d0130a91f",
+    "mtime": 1798511059.298477,
+    "seen": 1798523915.2430565,
+    "ast_hash": "835ea7d2a0c76929eb7d2cf501da34ca",
     "semantic_hash": ""
   },
   "docs/adr/0001-leave-period-date-fence.md": {
@@ -12822,9 +12822,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1798507147.4538736,
-    "seen": 1798507255.699855,
-    "ast_hash": "16635584821b32a3b119dd990b28a3c8",
+    "mtime": 1798523806.4106588,
+    "seen": 1798523915.2430565,
+    "ast_hash": "8b104f6fee32246f503403b669f309e1",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -12834,9 +12834,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.md": {
-    "mtime": 1798507150.5344863,
-    "seen": 1798507255.699855,
-    "ast_hash": "1a5cb1ee785aa630cbffb3a16ebd6403",
+    "mtime": 1798523807.439494,
+    "seen": 1798523915.2430565,
+    "ast_hash": "7e1e367c81b32b610d0a61b826b0d0b3",
     "semantic_hash": ""
   },
   "docs/docker-reference.md": {
@@ -12858,9 +12858,9 @@
     "semantic_hash": ""
   },
   "docs/todo.md": {
-    "mtime": 1798507149.194808,
-    "seen": 1798507255.699855,
-    "ast_hash": "acf5d5f04df42acab1dd63ef6b8b55e3",
+    "mtime": 1798523805.7114072,
+    "seen": 1798523915.2430565,
+    "ast_hash": "4f3cafec1ce24e5d1c7d91e7d74db940",
     "semantic_hash": ""
   },
   "docs/user-manual/01-cover.md": {
@@ -18888,39 +18888,57 @@
     "semantic_hash": ""
   },
   "tests/Feature/FlightReportTargetTest.php": {
-    "mtime": 1798506563.869594,
-    "seen": 1798506681.3892856,
-    "ast_hash": "2b49b4a065a6fec71326e05d96c6d656",
+    "mtime": 1798523779.4731917,
+    "seen": 1798523915.2430565,
+    "ast_hash": "a54a449d9114efabbe0f638f11f0f5b9",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/fr-status.blade.php": {
-    "mtime": 1798506962.48283,
-    "seen": 1798507255.698855,
+    "mtime": 1798508041.9263897,
+    "seen": 1798510443.118453,
     "ast_hash": "70b07954e8ed31431eb6f829f74ff93f",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/partials/report-style.blade.php": {
-    "mtime": 1798506954.7195332,
-    "seen": 1798507255.698855,
+    "mtime": 1798508041.9278724,
+    "seen": 1798510443.118453,
     "ast_hash": "4d61f359574428a9708b5909751e6279",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/site-usage.blade.php": {
-    "mtime": 1798507732.961232,
-    "seen": 1798507843.9796283,
+    "mtime": 1798508041.9278724,
+    "seen": 1798510443.118453,
     "ast_hash": "a8b08728987180d3614f298ce6ad0000",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/vendor-summary.blade.php": {
-    "mtime": 1798506968.449496,
-    "seen": 1798507255.698855,
+    "mtime": 1798508041.9292808,
+    "seen": 1798510443.118453,
     "ast_hash": "03e4174ef8da96e3c83ac5b93d80b6ed",
     "semantic_hash": ""
   },
   "tests/Feature/FlightComingSoonReportsTest.php": {
-    "mtime": 1798507118.1288202,
-    "seen": 1798507255.698855,
+    "mtime": 1798508041.9303021,
+    "seen": 1798510443.118453,
     "ast_hash": "e5ec726a55f71a804809a3192a708723",
+    "semantic_hash": ""
+  },
+  "app/Http/Controllers/VehicleReportController.php": {
+    "mtime": 1798511059.2964764,
+    "seen": 1798523915.2400568,
+    "ast_hash": "6685f16dea7201f9006b5353100b9d0f",
+    "semantic_hash": ""
+  },
+  "resources/views/vehicle-reports/foa.blade.php": {
+    "mtime": 1798511059.3024764,
+    "seen": 1798523915.2430565,
+    "ast_hash": "50fe5378ed80336e8054320583593d54",
+    "semantic_hash": ""
+  },
+  "resources/views/vehicle-reports/index.blade.php": {
+    "mtime": 1798511059.3034744,
+    "seen": 1798523915.2430565,
+    "ast_hash": "1ec07e0011fd5372f0e296dc5b1f1727",
     "semantic_hash": ""
   }
 }

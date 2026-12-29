@@ -61,39 +61,15 @@ class FlightReportController extends Controller
             ]);
         }
 
-        $query = FlightRequestIssuanceDetail::query()
-            ->with(['issuance.businessPartner', 'employee.activeAdministration.project', 'flightRequestDetail'])
-            ->join('flight_request_issuances', 'flight_request_issuance_details.flight_request_issuance_id', '=', 'flight_request_issuances.id')
-            ->join('flight_request_issuance', 'flight_request_issuances.id', '=', 'flight_request_issuance.flight_request_issuance_id')
-            ->join('flight_requests', 'flight_request_issuance.flight_request_id', '=', 'flight_requests.id')
-            ->orderBy('flight_request_issuances.issued_number', 'asc')
-            ->orderBy('flight_request_issuance_details.ticket_order', 'asc')
-            ->orderBy('flight_requests.requested_at', 'asc')
-            ->select('flight_request_issuance_details.*', 'flight_requests.id as flight_request_id');
-
-        if ($request->filled('date_from')) {
-            $query->where('flight_request_issuances.issued_date', '>=', $request->date_from);
-        }
-        if ($request->filled('date_to')) {
-            $query->where('flight_request_issuances.issued_date', '<=', $request->date_to);
-        }
-        if ($request->filled('business_partner_id') && $request->business_partner_id !== 'all') {
-            $query->where('flight_request_issuances.business_partner_id', $request->business_partner_id);
-        }
-        if ($request->filled('issued_number')) {
-            $query->where('flight_request_issuances.issued_number', 'like', '%'.$request->issued_number.'%');
-        }
-
+        $query = $this->flightManagementDetailsQuery($request);
         $filteredRecords = $query->count();
 
         $start = (int) $request->input('start', 0);
         $length = (int) $request->input('length', 10);
         $length = min(max($length, 1), 500);
 
-        $details = $query->skip($start)->take($length)->get()->unique('id')->values();
-        $frIds = $details->pluck('flight_request_id')->unique()->filter()->values()->all();
-        $flightRequests = FlightRequest::with('details')->whereIn('id', $frIds)->get()->keyBy('id');
-        $rows = $this->buildReportRows($details, $flightRequests, $start);
+        $details = $query->skip($start)->take($length)->get();
+        $rows = $this->buildReportRows($details, $start);
 
         $data = array_map(function ($row) {
             return [
@@ -139,33 +115,8 @@ class FlightReportController extends Controller
                 ->with('toast_error', 'Please apply at least one filter before exporting.');
         }
 
-        $query = FlightRequestIssuanceDetail::query()
-            ->with(['issuance.businessPartner', 'employee.activeAdministration.project', 'flightRequestDetail'])
-            ->join('flight_request_issuances', 'flight_request_issuance_details.flight_request_issuance_id', '=', 'flight_request_issuances.id')
-            ->join('flight_request_issuance', 'flight_request_issuances.id', '=', 'flight_request_issuance.flight_request_issuance_id')
-            ->join('flight_requests', 'flight_request_issuance.flight_request_id', '=', 'flight_requests.id')
-            ->orderBy('flight_request_issuances.issued_number', 'asc')
-            ->orderBy('flight_request_issuance_details.ticket_order', 'asc')
-            ->orderBy('flight_requests.requested_at', 'asc')
-            ->select('flight_request_issuance_details.*', 'flight_requests.id as flight_request_id');
-
-        if ($request->filled('date_from')) {
-            $query->where('flight_request_issuances.issued_date', '>=', $request->date_from);
-        }
-        if ($request->filled('date_to')) {
-            $query->where('flight_request_issuances.issued_date', '<=', $request->date_to);
-        }
-        if ($request->filled('business_partner_id') && $request->business_partner_id !== 'all') {
-            $query->where('flight_request_issuances.business_partner_id', $request->business_partner_id);
-        }
-        if ($request->filled('issued_number')) {
-            $query->where('flight_request_issuances.issued_number', 'like', '%'.$request->issued_number.'%');
-        }
-
-        $details = $query->get()->unique('id')->values();
-        $frIds = $details->pluck('flight_request_id')->unique()->filter()->values()->all();
-        $flightRequests = FlightRequest::with('details')->whereIn('id', $frIds)->get()->keyBy('id');
-        $rows = $this->buildReportRows($details, $flightRequests, 0);
+        $details = $this->flightManagementDetailsQuery($request)->get();
+        $rows = $this->buildReportRows($details, 0);
 
         $exportData = collect($rows)->map(function ($row) {
             return [
@@ -215,7 +166,41 @@ class FlightReportController extends Controller
         }, 'flight_management_report.xlsx');
     }
 
-    private function buildReportRows($details, $flightRequests, int $startIndex = 0): array
+    private function flightManagementDetailsQuery(Request $request)
+    {
+        $query = FlightRequestIssuanceDetail::query()
+            ->with([
+                'issuance.businessPartner',
+                'issuance.flightRequests.details',
+                'issuance.flightRequests.followers.employee',
+                'issuance.flightRequests.approvalPlans',
+                'employee.activeAdministration.project',
+                'flightRequestDetail.flightRequest.details',
+                'flightRequestDetail.flightRequest.followers.employee',
+                'flightRequestDetail.flightRequest.approvalPlans',
+            ])
+            ->join('flight_request_issuances', 'flight_request_issuance_details.flight_request_issuance_id', '=', 'flight_request_issuances.id')
+            ->orderBy('flight_request_issuances.issued_number', 'asc')
+            ->orderBy('flight_request_issuance_details.ticket_order', 'asc')
+            ->select('flight_request_issuance_details.*');
+
+        if ($request->filled('date_from')) {
+            $query->where('flight_request_issuances.issued_date', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->where('flight_request_issuances.issued_date', '<=', $request->date_to);
+        }
+        if ($request->filled('business_partner_id') && $request->business_partner_id !== 'all') {
+            $query->where('flight_request_issuances.business_partner_id', $request->business_partner_id);
+        }
+        if ($request->filled('issued_number')) {
+            $query->where('flight_request_issuances.issued_number', 'like', '%'.$request->issued_number.'%');
+        }
+
+        return $query;
+    }
+
+    private function buildReportRows($details, int $startIndex = 0): array
     {
         $rows = [];
         $index = 0;
@@ -223,7 +208,7 @@ class FlightReportController extends Controller
             $index++;
             $no = $startIndex + $index;
             $issuance = $detail->issuance;
-            $fr = isset($detail->flight_request_id) ? ($flightRequests[$detail->flight_request_id] ?? null) : null;
+            $fr = $this->flightRequestForTicket($detail);
             $fallbackSegments = $fr ? $fr->details : collect();
             $segment = $detail->resolveFlightSegment($fallbackSegments);
 
@@ -236,8 +221,8 @@ class FlightReportController extends Controller
                 $flightDateDisplay = $segment->flight_date ? $segment->flight_date->format('j-M-y') : '-';
             }
 
-            // Target starts when the FR is fully approved, because ticketing begins after approval.
-            $frReadyAt = $fr?->approved_at ?? $fr?->requested_at;
+            // Target starts when this ticket's own FRF is fully approved.
+            $frReadyAt = $this->frFullyApprovedAt($fr);
             $tanggalFrMasuk = $frReadyAt ? $frReadyAt->format('d/m/Y') : '-';
             $tanggalIssued = $issuance->issued_date ? $issuance->issued_date->format('d/m/Y') : '-';
 
@@ -295,6 +280,79 @@ class FlightReportController extends Controller
         }
 
         return $rows;
+    }
+
+    private function flightRequestForTicket(FlightRequestIssuanceDetail $detail): ?FlightRequest
+    {
+        $linked = $detail->flightRequestDetail?->flightRequest;
+        if ($linked) {
+            return $linked;
+        }
+
+        $candidates = $detail->issuance?->flightRequests ?? collect();
+        if ($candidates->isEmpty()) {
+            return null;
+        }
+
+        if ($detail->employee_id) {
+            $byEmployee = $candidates->filter(function (FlightRequest $fr) use ($detail) {
+                return $fr->employee_id === $detail->employee_id
+                    || $fr->followers->contains(fn ($follower) => $follower->employee_id === $detail->employee_id);
+            })->values();
+            if ($byEmployee->count() === 1) {
+                return $byEmployee->first();
+            }
+        }
+
+        $passenger = mb_strtolower(trim((string) ($detail->resolved_passenger_name ?? '')));
+        if ($passenger !== '') {
+            $byName = $candidates->filter(function (FlightRequest $fr) use ($passenger) {
+                if (mb_strtolower(trim((string) $fr->employee_name)) === $passenger) {
+                    return true;
+                }
+
+                return $fr->followers->contains(function ($follower) use ($passenger) {
+                    $names = [
+                        $follower->follower_name,
+                        $follower->employee?->fullname,
+                    ];
+
+                    foreach ($names as $name) {
+                        if ($name && mb_strtolower(trim((string) $name)) === $passenger) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                });
+            })->values();
+            if ($byName->count() === 1) {
+                return $byName->first();
+            }
+        }
+
+        return $candidates->count() === 1 ? $candidates->first() : null;
+    }
+
+    private function frFullyApprovedAt(?FlightRequest $fr): ?\Illuminate\Support\Carbon
+    {
+        if (! $fr) {
+            return null;
+        }
+
+        $plans = $fr->approvalPlans;
+        if ($plans->isNotEmpty() && $plans->every(fn ($plan) => (int) $plan->status === 1)) {
+            $lastDecision = $plans
+                ->map(fn ($plan) => $plan->decisionAt())
+                ->filter()
+                ->sortBy(fn ($at) => $at->getTimestamp())
+                ->last();
+            if ($lastDecision) {
+                return $lastDecision;
+            }
+        }
+
+        return $fr->approved_at;
     }
 
     public function frStatus(Request $request)
