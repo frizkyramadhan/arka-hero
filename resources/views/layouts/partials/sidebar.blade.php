@@ -765,9 +765,10 @@
                 $isVehicleDashboard = Request::is('dashboard/vehicles');
                 $isVehicleList = Request::is('vehicles*') && !Request::is('fuel-*') && !Request::is('vehicle-assignments*');
                 $isFoaList = Request::is('vehicle-assignments*') && !Request::is('vehicle-assignments/my-trips*');
+                $isVehicleReports = Request::is('vehicle-reports*');
                 $isFuelRecords = Request::is('fuel-records*') && !Request::is('fuel-records/my-requests*') && !Request::is('fuel-records/pending*');
                 $isFuelClaims = Request::is('fuel-claims*');
-                $isVehicleMenuOpen = $isVehicleDashboard || $isVehicleList || $isFoaList || $isFuelRecords || $isFuelClaims;
+                $isVehicleMenuOpen = $isVehicleDashboard || $isVehicleList || $isFoaList || $isVehicleReports || $isFuelRecords || $isFuelClaims;
                 @endphp
                 <li class="nav-item {{ $isVehicleMenuOpen ? 'menu-open' : '' }}">
                     <a href="#" class="nav-link {{ $isVehicleMenuOpen ? 'active' : '' }}">
@@ -818,6 +819,15 @@
                                 class="nav-link {{ $isFuelClaims ? 'active' : '' }}">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Fuel Claims</p>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('vehicle-assignments.show')
+                        <li class="nav-item">
+                            <a href="{{ route('vehicle-reports.index') }}"
+                                class="nav-link {{ $isVehicleReports ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Reports</p>
                             </a>
                         </li>
                         @endcan

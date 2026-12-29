@@ -54,14 +54,25 @@
                                 <div id="collapseFilter" class="collapse" data-parent="#accordion">
                                     <div class="card-body">
                                         <div class="row">
-                                            <div class="col-md-3">
+                                            <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Search</label>
                                                     <input type="text" id="filter_search" class="form-control"
                                                         placeholder="No / driver / plate…" autocomplete="off">
                                                 </div>
                                             </div>
-                                            <div class="col-md-3">
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>Project</label>
+                                                    <select id="filter_project" class="form-control select2bs4">
+                                                        <option value="">- All -</option>
+                                                        @foreach ($projects as $p)
+                                                        <option value="{{ $p->id }}">{{ $p->project_code }} — {{ $p->project_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
                                                 <div class="form-group">
                                                     <label>Vehicle</label>
                                                     <select id="filter_vehicle" class="form-control select2bs4">
@@ -118,6 +129,7 @@
                                             <th class="text-center" width="5%">No</th>
                                             <th>No.</th>
                                             <th>Date</th>
+                                            <th>Project</th>
                                             <th>Driver</th>
                                             <th>Vehicle</th>
                                             <th>Destinations</th>
@@ -157,6 +169,7 @@
                 url: "{{ route('vehicle-assignments.data') }}",
                 data: function(d) {
                     d.search = $('#filter_search').val();
+                    d.project_id = $('#filter_project').val();
                     d.vehicle_id = $('#filter_vehicle').val();
                     d.status = $('#filter_status').val();
                     d.from = $('#filter_from').val();
@@ -175,6 +188,10 @@
                 {
                     data: 'date_fmt',
                     name: 'assignment_date'
+                },
+                {
+                    data: 'project_label',
+                    orderable: false
                 },
                 {
                     data: 'driver_name'
@@ -205,7 +222,7 @@
         });
 
         var filterTextTimer;
-        $('#filter_vehicle, #filter_status, #filter_from, #filter_to').on('change', function() {
+        $('#filter_project, #filter_vehicle, #filter_status, #filter_from, #filter_to').on('change', function() {
             table.ajax.reload();
         });
         $('#filter_search').on('keyup change', function() {
@@ -215,7 +232,7 @@
             }, 450);
         });
         $('#btn-reset-filter').on('click', function() {
-            $('#filter_vehicle, #filter_status').val('').trigger('change');
+            $('#filter_project, #filter_vehicle, #filter_status').val('').trigger('change');
             $('#filter_search, #filter_from, #filter_to').val('');
             table.ajax.reload();
         });

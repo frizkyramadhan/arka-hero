@@ -10,6 +10,7 @@ use App\Models\Vehicle;
 use App\Models\VehicleAssignment;
 use App\Models\VehicleAssignmentPassenger;
 use App\Models\VehicleAssignmentStop;
+use App\Support\UserProject;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -43,13 +44,14 @@ class VehicleAssignmentController extends Controller
             'title' => 'Form of Assignment',
             'subtitle' => 'Vehicle trip assignments (FOA)',
             'vehicles' => Vehicle::orderBy('kode')->get(['id', 'kode', 'license_plate']),
+            'projects' => UserProject::projectsForSelect(),
         ]);
     }
 
     public function data(Request $request)
     {
         $query = VehicleAssignment::query()
-            ->with(['vehicle', 'driver', 'requestor'])
+            ->with(['vehicle', 'driver', 'requestor', 'project', 'letterNumber.project'])
             ->withCount(['stops', 'passengers'])
             ->orderByDesc('assignment_date')
             ->orderByDesc('form_number');
@@ -59,6 +61,15 @@ class VehicleAssignmentController extends Controller
         }
         if ($request->filled('vehicle_id')) {
             $query->where('vehicle_id', $request->vehicle_id);
+        }
+        if ($request->filled('project_id')) {
+            $projectId = (int) $request->project_id;
+            $query->where(function ($q) use ($projectId) {
+                $q->whereHas('letterNumber', fn ($letter) => $letter->where('project_id', $projectId))
+                    ->orWhere(function ($fallback) use ($projectId) {
+                        $fallback->whereNull('letter_number_id')->where('project_id', $projectId);
+                    });
+            });
         }
         if ($request->filled('from')) {
             $query->whereDate('assignment_date', '>=', $request->from);
@@ -74,13 +85,18 @@ class VehicleAssignmentController extends Controller
                     ->orWhere('license_plate', 'like', "%{$s}%")
                     ->orWhere('vehicle_kode', 'like', "%{$s}%")
                     ->orWhere('origin_destination', 'like', "%{$s}%")
-                    ->orWhere('remarks', 'like', "%{$s}%");
+                    ->orWhere('remarks', 'like', "%{$s}%")
+                    ->orWhereHas('letterNumber.project', function ($project) use ($s) {
+                        $project->where('project_code', 'like', "%{$s}%")
+                            ->orWhere('project_name', 'like', "%{$s}%");
+                    });
             });
         }
 
         return datatables()->of($query)
             ->addIndexColumn()
             ->addColumn('date_fmt', fn (VehicleAssignment $row) => optional($row->assignment_date)->format('d M Y'))
+            ->addColumn('project_label', fn (VehicleAssignment $row) => display_text($row->projectLabel()))
             ->addColumn('vehicle_label', fn (VehicleAssignment $row) => display_text($row->vehicle_kode.' — '.$row->license_plate))
             ->addColumn('destinations', function (VehicleAssignment $row) {
                 $row->loadMissing('stops');
@@ -93,7 +109,7 @@ class VehicleAssignmentController extends Controller
             ->addColumn('action', function (VehicleAssignment $row) {
                 return view('vehicle-assignments.partials.action', ['model' => $row])->render();
             })
-            ->rawColumns(['vehicle_label', 'status_badge', 'action', 'destinations'])
+            ->rawColumns(['project_label', 'vehicle_label', 'status_badge', 'action', 'destinations'])
             ->toJson();
     }
 

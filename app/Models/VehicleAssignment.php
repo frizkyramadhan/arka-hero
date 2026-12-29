@@ -162,6 +162,33 @@ class VehicleAssignment extends Model
         return $labels->isEmpty() ? '—' : $labels->implode(' → ');
     }
 
+    /** Letter project (same project as FOA No); falls back to origin project. */
+    public function reportProject(): ?Project
+    {
+        return $this->letterNumber?->project ?? $this->project;
+    }
+
+    public function projectLabel(): string
+    {
+        $project = $this->reportProject();
+        if (! $project) {
+            return $this->origin_destination ?: '—';
+        }
+
+        return trim($project->project_code.' - '.$project->project_name);
+    }
+
+    /** @return array{start: ?int, end: ?int, distance: ?int} */
+    public function tripKm(): array
+    {
+        $legs = $this->tripLegs();
+        $start = $legs->first()?->depart_km;
+        $end = $legs->last()?->arrive_km;
+        $distance = ($start !== null && $end !== null && $end >= $start) ? $end - $start : null;
+
+        return ['start' => $start, 'end' => $end, 'distance' => $distance];
+    }
+
     public function isHeaderEditable(): bool
     {
         return $this->status === self::STATUS_DRAFT;
