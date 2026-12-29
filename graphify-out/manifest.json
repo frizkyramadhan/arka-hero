@@ -534,9 +534,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/FlightReportController.php": {
-    "mtime": 1789462842.347312,
-    "seen": 1789520393.7857497,
-    "ast_hash": "93f0b237dc1cd946ce97b43e3411ff81",
+    "mtime": 1798507117.5793505,
+    "seen": 1798507255.6938553,
+    "ast_hash": "eb29e82b5a9ee63de4aa8a9416464557",
     "semantic_hash": ""
   },
   "app/Http/Controllers/FlightRequestController.php": {
@@ -546,8 +546,8 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/FlightRequestIssuanceController.php": {
-    "mtime": 1798505627.7092338,
-    "seen": 1798505727.0000405,
+    "mtime": 1798505888.867411,
+    "seen": 1798506681.3872838,
     "ast_hash": "5d33929a9d85691daecbbad3c39f7da9",
     "semantic_hash": ""
   },
@@ -1380,8 +1380,8 @@
     "semantic_hash": ""
   },
   "app/Models/FlightRequestIssuance.php": {
-    "mtime": 1798504281.76737,
-    "seen": 1798504442.7950149,
+    "mtime": 1798505888.8684108,
+    "seen": 1798506681.3872838,
     "ast_hash": "5f6f76c507c5c72785ef7499645a4c28",
     "semantic_hash": ""
   },
@@ -10698,20 +10698,20 @@
     "semantic_hash": ""
   },
   "resources/views/flight-issuances/create.blade.php": {
-    "mtime": 1798505440.4042425,
-    "seen": 1798505542.218672,
+    "mtime": 1798505889.000951,
+    "seen": 1798506681.3892856,
     "ast_hash": "2bb39eabe54bfe5cb34121ccbc962cb4",
     "semantic_hash": ""
   },
   "resources/views/flight-issuances/edit.blade.php": {
-    "mtime": 1798505440.7398417,
-    "seen": 1798505542.218672,
+    "mtime": 1798505889.001983,
+    "seen": 1798506681.3892856,
     "ast_hash": "d9a98eae07f6d7bf055924c334e19360",
     "semantic_hash": ""
   },
   "resources/views/flight-issuances/index.blade.php": {
-    "mtime": 1798504996.5089655,
-    "seen": 1798505115.7726007,
+    "mtime": 1798505889.001983,
+    "seen": 1798506681.3892856,
     "ast_hash": "094dbf5661423842531b74c1e2b19109",
     "semantic_hash": ""
   },
@@ -10734,21 +10734,21 @@
     "semantic_hash": ""
   },
   "resources/views/flight-issuances/show.blade.php": {
-    "mtime": 1798505440.160082,
-    "seen": 1798505542.218672,
+    "mtime": 1798505889.003492,
+    "seen": 1798506681.3892856,
     "ast_hash": "c10ce7406a17a38f5ea2ee0da9d66273",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/flight-management.blade.php": {
-    "mtime": 1789521914.2656236,
-    "seen": 1789612428.617496,
-    "ast_hash": "5eccec8b47d0f6594e2ca41a38debc51",
+    "mtime": 1798506539.1448326,
+    "seen": 1798506681.3892856,
+    "ast_hash": "1ac9bed43ab78e89c3371269b819f703",
     "semantic_hash": ""
   },
   "resources/views/flight-reports/index.blade.php": {
-    "mtime": 1788318459.6441147,
-    "seen": 1789110626.9761524,
-    "ast_hash": "167ca561e78fc5d6a2a51ad22a7a8815",
+    "mtime": 1798506924.163078,
+    "seen": 1798507255.698855,
+    "ast_hash": "c373426763cdb07fa3eaeee9020f08d3",
     "semantic_hash": ""
   },
   "resources/views/flight-requests/create.blade.php": {
@@ -12522,8 +12522,8 @@
     "semantic_hash": ""
   },
   "routes/api.php": {
-    "mtime": 1798504287.3603535,
-    "seen": 1798504442.7981083,
+    "mtime": 1798505889.0045023,
+    "seen": 1798506681.3892856,
     "ast_hash": "8ea330ed5cff2c7ef0024a79296d9802",
     "semantic_hash": ""
   },
@@ -12540,9 +12540,9 @@
     "semantic_hash": ""
   },
   "routes/web.php": {
-    "mtime": 1797495731.6104367,
-    "seen": 1797926752.2694159,
-    "ast_hash": "41116eecbac165fff118f6e7585495a7",
+    "mtime": 1798506917.099226,
+    "seen": 1798507255.698855,
+    "ast_hash": "c4e0a7eee408e19cd676166285f9c8c6",
     "semantic_hash": ""
   },
   "scripts/check-supply-stock-io-excel.php": {
@@ -12666,9 +12666,9 @@
     "semantic_hash": ""
   },
   "MEMORY.md": {
-    "mtime": 1798504322.6888282,
-    "seen": 1798504442.7981083,
-    "ast_hash": "1710ed8d74a40f0d9ba4b75734ee120b",
+    "mtime": 1798507148.6242175,
+    "seen": 1798507255.698855,
+    "ast_hash": "bdba9ad2ca566cfdc9739e73a5d2c338",
     "semantic_hash": ""
   },
   "README.md": {
@@ -12822,9 +12822,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1798504321.4590607,
-    "seen": 1798504442.7981083,
-    "ast_hash": "f481da3e195c14a47ca9ea365e882eda",
+    "mtime": 1798507147.4538736,
+    "seen": 1798507255.699855,
+    "ast_hash": "16635584821b32a3b119dd990b28a3c8",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -12834,9 +12834,9 @@
     "semantic_hash": ""
   },
   "docs/decisions.md": {
-    "mtime": 1798504324.6963513,
-    "seen": 1798504442.7981083,
-    "ast_hash": "5fcfc751498a640697918bc18f94b310",
+    "mtime": 1798507150.5344863,
+    "seen": 1798507255.699855,
+    "ast_hash": "1a5cb1ee785aa630cbffb3a16ebd6403",
     "semantic_hash": ""
   },
   "docs/docker-reference.md": {
@@ -12858,9 +12858,9 @@
     "semantic_hash": ""
   },
   "docs/todo.md": {
-    "mtime": 1798504324.9131029,
-    "seen": 1798504442.7981083,
-    "ast_hash": "2fc9607a51fcfd7b5b85c1a375ec5d77",
+    "mtime": 1798507149.194808,
+    "seen": 1798507255.699855,
+    "ast_hash": "acf5d5f04df42acab1dd63ef6b8b55e3",
     "semantic_hash": ""
   },
   "docs/user-manual/01-cover.md": {
@@ -18852,39 +18852,75 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/V1/FlightIssuanceApiController.php": {
-    "mtime": 1798504293.012841,
-    "seen": 1798504442.7950149,
+    "mtime": 1798505888.8644085,
+    "seen": 1798506681.3872838,
     "ast_hash": "13eb6a5972f42352cb252f48cc2a50ed",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/V1/FlightRequestApiController.php": {
-    "mtime": 1798504286.59012,
-    "seen": 1798504442.7950149,
+    "mtime": 1798505888.8654115,
+    "seen": 1798506681.3872838,
     "ast_hash": "16069fbdab1f4aaf8a7efca08a81e67c",
     "semantic_hash": ""
   },
   "tests/Feature/FlightRequestApiTest.php": {
-    "mtime": 1798504318.231866,
-    "seen": 1798504442.7981083,
+    "mtime": 1798505889.0045023,
+    "seen": 1798506681.3892856,
     "ast_hash": "56652d9556ffb83bb5aa7a79f0362150",
     "semantic_hash": ""
   },
   "docs/FLIGHT_API.md": {
-    "mtime": 1798504320.9126394,
-    "seen": 1798504442.7981083,
+    "mtime": 1798505888.8704085,
+    "seen": 1798506681.3892856,
     "ast_hash": "50173d3948fac23dcc5f28e5fc97a799",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Api/V1/FlightSearchApiController.php": {
-    "mtime": 1798504286.142656,
-    "seen": 1798504442.7950149,
+    "mtime": 1798505888.8664083,
+    "seen": 1798506681.3872838,
     "ast_hash": "337454f3ed6b936728a91bb362cc769c",
     "semantic_hash": ""
   },
   "database/migrations/2026_12_29_083118_add_invoice_to_flight_request_issuances_table.php": {
-    "mtime": 1798504280.632926,
-    "seen": 1798504442.7950149,
-    "ast_hash": "e1acdfc463dffbfbb05fa5ecdfb1a838",
+    "mtime": 1798505888.8694108,
+    "seen": 1798506681.3882885,
+    "ast_hash": "1955fc2335048c273ca8f40836bbcd61",
+    "semantic_hash": ""
+  },
+  "tests/Feature/FlightReportTargetTest.php": {
+    "mtime": 1798506563.869594,
+    "seen": 1798506681.3892856,
+    "ast_hash": "2b49b4a065a6fec71326e05d96c6d656",
+    "semantic_hash": ""
+  },
+  "resources/views/flight-reports/fr-status.blade.php": {
+    "mtime": 1798506962.48283,
+    "seen": 1798507255.698855,
+    "ast_hash": "70b07954e8ed31431eb6f829f74ff93f",
+    "semantic_hash": ""
+  },
+  "resources/views/flight-reports/partials/report-style.blade.php": {
+    "mtime": 1798506954.7195332,
+    "seen": 1798507255.698855,
+    "ast_hash": "4d61f359574428a9708b5909751e6279",
+    "semantic_hash": ""
+  },
+  "resources/views/flight-reports/site-usage.blade.php": {
+    "mtime": 1798507732.961232,
+    "seen": 1798507843.9796283,
+    "ast_hash": "a8b08728987180d3614f298ce6ad0000",
+    "semantic_hash": ""
+  },
+  "resources/views/flight-reports/vendor-summary.blade.php": {
+    "mtime": 1798506968.449496,
+    "seen": 1798507255.698855,
+    "ast_hash": "03e4174ef8da96e3c83ac5b93d80b6ed",
+    "semantic_hash": ""
+  },
+  "tests/Feature/FlightComingSoonReportsTest.php": {
+    "mtime": 1798507118.1288202,
+    "seen": 1798507255.698855,
+    "ast_hash": "e5ec726a55f71a804809a3192a708723",
     "semantic_hash": ""
   }
 }

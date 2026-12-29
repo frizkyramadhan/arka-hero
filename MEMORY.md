@@ -1,6 +1,22 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
 **Last Updated**: 2026-12-29
 
+### [106] Three remaining flight reports are live (2026-12-29)
+
+**Issue**: Flight Reports still showed FR Status Monitoring, LG Summary by Vendor / Period, and Flight by Site / Project as Coming Soon.
+
+**Fix**: `FlightReportController` now serves those three reports with the same filter-then-load and Excel export pattern as the ticket report. Site is the passenger active-administration project, falling back to the FR project name. Top route uses the linked segment, or the FR segment by ticket order when the ticket has no segment link.
+
+**Files**: `FlightReportController`, `routes/web.php`, `resources/views/flight-reports/*`
+
+### [105] Ticket report target starts at full FR approval (2026-12-29)
+
+**Issue**: Report Flight Management menghitung Target dari tanggal FR diajukan. Proses tiket baru mulai setelah FR full approve, jadi Target terlihat terlalu lama.
+
+**Fix**: Kolom laporan memakai `approved_at` (fallback `requested_at` jika kosong). Target = selisih hari dari tanggal full approve ke issued date. Header kolom: `FR Approved Date`.
+
+**Files**: `FlightReportController`, `flight-reports/flight-management.blade.php`
+
 ### [104] LG invoice flag and external update (2026-12-29)
 
 **Issue**: LG tidak punya penanda invoice, dan aplikasi lain tidak bisa mencatat invoice tanpa mengubah tiket.

@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\BusinessPartner;
 use App\Models\FlightRequest;
+use App\Models\FlightRequestIssuance;
 use App\Models\FlightRequestIssuanceDetail;
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -14,7 +16,7 @@ class FlightReportController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('permission:flight-issuances.show')->only('index', 'flightManagement', 'flightManagementData', 'exportFlightManagement');
+        $this->middleware('permission:flight-issuances.show');
     }
 
     /**
@@ -177,7 +179,7 @@ class FlightReportController extends Controller
                 'Flight Date' => $row['flight_date'],
                 '151 (Advance)' => $row['advance_display'] !== '-' ? 'Rp '.$row['advance_display'] : '-',
                 '622 (Company)' => $row['company_amount'] !== '-' ? 'Rp '.$row['company_amount'] : '-',
-                'FR Request Date' => $row['tanggal_fr_masuk'],
+                'FR Approved Date' => $row['tanggal_fr_masuk'],
                 'Issued Date' => $row['tanggal_issued'],
                 'Target' => $row['target'],
                 'No. LG' => $row['no_lg'],
@@ -206,7 +208,7 @@ class FlightReportController extends Controller
             {
                 return [
                     'No', 'Name', 'NIK', 'Site', 'Route', 'Booking Code', 'Flight Segment', 'Flight Date',
-                    '151 (Advance)', '622 (Company)', 'FR Request Date', 'Issued Date', 'Target',
+                    '151 (Advance)', '622 (Company)', 'FR Approved Date', 'Issued Date', 'Target',
                     'No. LG', 'Vendor', 'Price', 'Service Charge', 'Total',
                 ];
             }
@@ -234,12 +236,14 @@ class FlightReportController extends Controller
                 $flightDateDisplay = $segment->flight_date ? $segment->flight_date->format('j-M-y') : '-';
             }
 
-            $tanggalFrMasuk = $fr && $fr->requested_at ? $fr->requested_at->format('d/m/Y') : '-';
+            // Target starts when the FR is fully approved, because ticketing begins after approval.
+            $frReadyAt = $fr?->approved_at ?? $fr?->requested_at;
+            $tanggalFrMasuk = $frReadyAt ? $frReadyAt->format('d/m/Y') : '-';
             $tanggalIssued = $issuance->issued_date ? $issuance->issued_date->format('d/m/Y') : '-';
 
             $target = '-';
-            if ($issuance->issued_date && $fr && $fr->requested_at) {
-                $target = (int) $fr->requested_at->startOfDay()->diffInDays($issuance->issued_date->startOfDay(), false);
+            if ($issuance->issued_date && $frReadyAt) {
+                $target = (int) $frReadyAt->copy()->startOfDay()->diffInDays($issuance->issued_date->copy()->startOfDay(), false);
             }
 
             $companyAmount = $detail->company_amount !== null && $detail->company_amount !== '' ? (float) $detail->company_amount : null;
@@ -291,5 +295,366 @@ class FlightReportController extends Controller
         }
 
         return $rows;
+    }
+
+    public function frStatus(Request $request)
+    {
+        return view('flight-reports.fr-status', [
+            'title' => 'FR Status Monitoring',
+            'projects' => Project::active()->orderBy('project_name')->get(),
+            'statuses' => FlightRequest::getStatusOptions(),
+            'filters' => $request->only(['status', 'project_id', 'date_from', 'date_to']),
+        ]);
+    }
+
+    public function frStatusData(Request $request)
+    {
+        if (! $this->hasAnyFilter($request, ['status', 'project_id', 'date_from', 'date_to'])) {
+            return $this->emptyTable($request);
+        }
+
+        $query = $this->frStatusQuery($request);
+        $total = $query->count();
+        $start = (int) $request->input('start', 0);
+        $length = min(max((int) $request->input('length', 10), 1), 500);
+        $rows = $query->skip($start)->take($length)->get()
+            ->values()
+            ->map(fn (FlightRequest $fr, int $i) => $this->frStatusRow($fr, $start + $i + 1));
+
+        return response()->json([
+            'draw' => (int) $request->input('draw'),
+            'recordsTotal' => $total,
+            'recordsFiltered' => $total,
+            'data' => $rows,
+        ]);
+    }
+
+    public function exportFrStatus(Request $request)
+    {
+        if (! $this->hasAnyFilter($request, ['status', 'project_id', 'date_from', 'date_to'])) {
+            return redirect()->route('flight.reports.fr-status')->with('toast_error', 'Please apply at least one filter before exporting.');
+        }
+
+        $rows = $this->frStatusQuery($request)->get()->values()->map(function (FlightRequest $fr, int $i) {
+            $row = $this->frStatusRow($fr, $i + 1);
+
+            return [
+                'No' => $row['no'],
+                'Form Number' => $row['form_number'],
+                'Employee' => $row['employee'],
+                'NIK' => $row['nik'],
+                'Project' => $row['project'],
+                'Type' => $row['type'],
+                'Status' => $row['status_label'],
+                'Requested' => $row['requested'],
+                'Approved' => $row['approved'],
+                'Approval' => $row['approval'],
+                'Pending Approver' => $row['pending_approver'],
+            ];
+        });
+
+        return $this->excel($rows, ['No', 'Form Number', 'Employee', 'NIK', 'Project', 'Type', 'Status', 'Requested', 'Approved', 'Approval', 'Pending Approver'], 'fr_status_report.xlsx');
+    }
+
+    public function vendorSummary(Request $request)
+    {
+        return view('flight-reports.vendor-summary', [
+            'title' => 'LG Summary by Vendor / Period',
+            'businessPartners' => BusinessPartner::active()->get(),
+            'filters' => $request->only(['business_partner_id', 'date_from', 'date_to']),
+        ]);
+    }
+
+    public function vendorSummaryData(Request $request)
+    {
+        return $this->groupedTable($request, $this->vendorSummaryRows($request), ['business_partner_id', 'date_from', 'date_to']);
+    }
+
+    public function exportVendorSummary(Request $request)
+    {
+        if (! $this->hasAnyFilter($request, ['business_partner_id', 'date_from', 'date_to'])) {
+            return redirect()->route('flight.reports.vendor-summary')->with('toast_error', 'Please apply at least one filter before exporting.');
+        }
+
+        $rows = collect($this->vendorSummaryRows($request))->map(fn ($row) => [
+            'No' => $row['no'],
+            'Vendor' => $row['vendor'],
+            'LG Count' => $row['lg_count'],
+            'Tickets' => $row['tickets'],
+            'Company Amount' => $row['company_amount'],
+            'Advance Amount' => $row['advance_amount'],
+            'Total' => $row['total'],
+        ]);
+
+        return $this->excel($rows, ['No', 'Vendor', 'LG Count', 'Tickets', 'Company Amount', 'Advance Amount', 'Total'], 'lg_vendor_summary.xlsx');
+    }
+
+    public function siteUsage(Request $request)
+    {
+        return view('flight-reports.site-usage', [
+            'title' => 'Flight by Site / Project',
+            'projects' => Project::active()->orderBy('project_name')->get(),
+            'filters' => $request->only(['project_id', 'date_from', 'date_to']),
+        ]);
+    }
+
+    public function siteUsageData(Request $request)
+    {
+        return $this->groupedTable($request, $this->siteUsageRows($request), ['project_id', 'date_from', 'date_to']);
+    }
+
+    public function exportSiteUsage(Request $request)
+    {
+        if (! $this->hasAnyFilter($request, ['project_id', 'date_from', 'date_to'])) {
+            return redirect()->route('flight.reports.site-usage')->with('toast_error', 'Please apply at least one filter before exporting.');
+        }
+
+        $rows = collect($this->siteUsageRows($request))->map(fn ($row) => [
+            'No' => $row['no'],
+            'Site / Project' => $row['site'],
+            'Tickets' => $row['tickets'],
+            'Passengers' => $row['passengers'],
+            'Top Route' => $row['top_route'],
+            'Total' => $row['total'],
+            'Trend' => $row['trend'],
+        ]);
+
+        return $this->excel($rows, ['No', 'Site / Project', 'Tickets', 'Passengers', 'Top Route', 'Total', 'Trend'], 'flight_site_usage.xlsx');
+    }
+
+    private function frStatusQuery(Request $request)
+    {
+        $query = FlightRequest::query()
+            ->with(['approvalPlans.approver'])
+            ->orderByDesc('requested_at');
+
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', $request->status);
+        }
+        if ($request->filled('project_id') && $request->project_id !== 'all') {
+            $project = Project::find($request->project_id);
+            if ($project) {
+                $query->where(function ($q) use ($project) {
+                    $q->where('project', $project->project_name)
+                        ->orWhereHas('administration', fn ($a) => $a->where('project_id', $project->id));
+                });
+            }
+        }
+        if ($request->filled('date_from')) {
+            $query->whereDate('requested_at', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('requested_at', '<=', $request->date_to);
+        }
+
+        return $query;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function frStatusRow(FlightRequest $fr, int $no): array
+    {
+        $plans = $fr->approvalPlans->sortBy('approval_order')->values();
+        $approved = $plans->where('status', 1)->count();
+        $pending = $plans->first(fn ($plan) => (int) $plan->status === 0);
+
+        return [
+            'no' => $no,
+            'form_number' => $fr->form_number,
+            'employee' => $fr->employee_name ?: '-',
+            'nik' => $fr->nik ?: '-',
+            'project' => $fr->project ?: '-',
+            'type' => FlightRequest::getRequestTypeOptions()[$fr->request_type] ?? $fr->request_type,
+            'status' => $fr->status,
+            'status_label' => FlightRequest::getStatusOptions()[$fr->status] ?? $fr->status,
+            'requested' => $fr->requested_at?->format('d/m/Y') ?? '-',
+            'approved' => $fr->approved_at?->format('d/m/Y') ?? '-',
+            'approval' => $plans->isEmpty() ? '-' : $approved.'/'.$plans->count(),
+            'pending_approver' => $pending?->approver?->name ?? '-',
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function vendorSummaryRows(Request $request): array
+    {
+        if (! $this->hasAnyFilter($request, ['business_partner_id', 'date_from', 'date_to'])) {
+            return [];
+        }
+
+        $query = FlightRequestIssuance::query()->with(['businessPartner', 'issuanceDetails']);
+        if ($request->filled('date_from')) {
+            $query->whereDate('issued_date', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('issued_date', '<=', $request->date_to);
+        }
+        if ($request->filled('business_partner_id') && $request->business_partner_id !== 'all') {
+            $query->where('business_partner_id', $request->business_partner_id);
+        }
+
+        return $query->get()
+            ->groupBy(fn (FlightRequestIssuance $lg) => $lg->business_partner_id ?: 'none')
+            ->values()
+            ->map(function ($group, int $i) {
+                $tickets = $group->flatMap->issuanceDetails;
+
+                return [
+                    'no' => $i + 1,
+                    'vendor' => $group->first()->businessPartner?->bp_name ?? '-',
+                    'lg_count' => $group->count(),
+                    'tickets' => $tickets->count(),
+                    'company_amount' => $this->money($tickets->sum('company_amount')),
+                    'advance_amount' => $this->money($tickets->sum('advance_amount')),
+                    'total' => $this->money($tickets->sum('ticket_price')),
+                ];
+            })
+            ->all();
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function siteUsageRows(Request $request): array
+    {
+        if (! $this->hasAnyFilter($request, ['project_id', 'date_from', 'date_to'])) {
+            return [];
+        }
+
+        $query = FlightRequestIssuanceDetail::query()
+            ->with([
+                'issuance.flightRequests.details',
+                'employee.activeAdministration.project',
+                'flightRequestDetail.flightRequest.details',
+            ])
+            ->whereHas('issuance', function ($q) use ($request) {
+                if ($request->filled('date_from')) {
+                    $q->whereDate('issued_date', '>=', $request->date_from);
+                }
+                if ($request->filled('date_to')) {
+                    $q->whereDate('issued_date', '<=', $request->date_to);
+                }
+            });
+
+        $project = $request->filled('project_id') && $request->project_id !== 'all'
+            ? Project::find($request->project_id)
+            : null;
+        $projectsByName = Project::query()->get(['id', 'project_code', 'project_name'])->keyBy('project_name');
+
+        return $query->get()->groupBy(function (FlightRequestIssuanceDetail $detail) use ($projectsByName) {
+            return $this->ticketSite($detail, $projectsByName);
+        })->filter(function ($group, $site) use ($project) {
+            return ! $project || $site === $project->lotDestinationLabel();
+        })->values()->map(function ($group, int $i) use ($projectsByName) {
+            $routes = $group->map(function (FlightRequestIssuanceDetail $detail) {
+                $fallback = $detail->flightRequestDetail?->flightRequest?->details
+                    ?: $detail->issuance?->flightRequests->first(fn ($fr) => $fr->details->isNotEmpty())?->details;
+                $segment = $detail->resolveFlightSegment($fallback);
+
+                return $segment
+                    ? trim(($segment->departure_city ?? '').' → '.($segment->arrival_city ?? ''))
+                    : '-';
+            })->filter(fn ($route) => $route !== '' && $route !== '→' && $route !== '-');
+            $top = $routes->countBy()->sortDesc()->keys()->first() ?? '-';
+            $trend = $group->sortBy(fn ($detail) => optional($detail->issuance?->issued_date)->format('Y-m') ?: '9999-99')
+                ->groupBy(fn ($detail) => optional($detail->issuance?->issued_date)->format('M Y') ?: '-')
+                ->map(fn ($items, $month) => $month.' ('.$items->count().')')
+                ->implode(', ');
+
+            return [
+                'no' => $i + 1,
+                'site' => $group->first() ? $this->ticketSite($group->first(), $projectsByName) : '-',
+                'tickets' => $group->count(),
+                'passengers' => $group->map(fn ($detail) => $detail->employee_id ?: $detail->passenger_name)->filter()->unique()->count(),
+                'top_route' => $top,
+                'total' => $this->money($group->sum('ticket_price')),
+                'trend' => $trend ?: '-',
+            ];
+        })->all();
+    }
+
+    private function ticketSite(FlightRequestIssuanceDetail $detail, $projectsByName): string
+    {
+        $project = $detail->employee?->activeAdministration?->project;
+        if ($project) {
+            return $project->lotDestinationLabel();
+        }
+
+        $name = $detail->flightRequestDetail?->flightRequest?->project
+            ?: $detail->issuance?->flightRequests->first()?->project;
+        $matched = $name ? $projectsByName->get($name) : null;
+
+        return $matched?->lotDestinationLabel() ?: ($name ?: '-');
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $rows
+     * @param  array<int, string>  $keys
+     */
+    private function groupedTable(Request $request, array $rows, array $keys)
+    {
+        if (! $this->hasAnyFilter($request, $keys)) {
+            return $this->emptyTable($request);
+        }
+
+        $start = (int) $request->input('start', 0);
+        $length = min(max((int) $request->input('length', 10), 1), 500);
+        $page = array_slice($rows, $start, $length);
+
+        return response()->json([
+            'draw' => (int) $request->input('draw'),
+            'recordsTotal' => count($rows),
+            'recordsFiltered' => count($rows),
+            'data' => $page,
+        ]);
+    }
+
+    /**
+     * @param  array<int, string>  $keys
+     */
+    private function hasAnyFilter(Request $request, array $keys): bool
+    {
+        foreach ($keys as $key) {
+            if ($request->filled($key)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function emptyTable(Request $request)
+    {
+        return response()->json([
+            'draw' => (int) $request->input('draw'),
+            'recordsTotal' => 0,
+            'recordsFiltered' => 0,
+            'data' => [],
+        ]);
+    }
+
+    private function money($value): string
+    {
+        return number_format((float) $value, 0, ',', '.');
+    }
+
+    private function excel($rows, array $headings, string $filename)
+    {
+        return Excel::download(new class($rows, $headings) implements FromCollection, WithHeadings
+        {
+            public function __construct(private $rows, private array $headings) {}
+
+            public function collection()
+            {
+                return $this->rows;
+            }
+
+            public function headings(): array
+            {
+                return $this->headings;
+            }
+        }, $filename);
     }
 }

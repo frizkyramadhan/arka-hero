@@ -1,5 +1,5 @@
 Purpose: Technical reference for understanding system design and development patterns
-**Last Updated**: 2026-11-16
+**Last Updated**: 2026-12-29
 
 ## Architecture Documentation Guidelines
 
@@ -544,6 +544,21 @@ flowchart TD
   spOnly --> save
   cron[disciplinary:expire] --> expired[active to expired]
 ```
+
+### 8d. Flight Management
+
+**Controllers**: `FlightRequestController`, `FlightRequestIssuanceController`, `FlightReportController`  
+**Models**: `FlightRequest`, `FlightRequestDetail`, `FlightRequestIssuance`, `FlightRequestIssuanceDetail`  
+**Permission**: `flight-issuances.show` for reports
+
+**Web reports** (`/flight/reports`, names `flight.reports.*`):
+
+- Flight Management: ticket rows per LG. Target is days from FR full approval (`approved_at`, fallback `requested_at`) to LG `issued_date`.
+- FR Status Monitoring: FR status, requested/approved dates, approval progress (`approved/total`), and the pending approver. Filters: status, project, requested date.
+- LG Summary by Vendor / Period: LG count, ticket count, company amount, advance amount, and ticket total per vendor. Filters: vendor, issued date.
+- Flight by Site / Project: tickets grouped by the passenger's active administration project (fallback: FR project name). Shows top route and a monthly issued-date trend. Filters: project, issued date.
+
+Each report stays empty until at least one filter is applied, then loads through DataTables and can export Excel. API contract for FRF/LG is in `docs/FLIGHT_API.md`.
 
 ## Database Schema Overview
 

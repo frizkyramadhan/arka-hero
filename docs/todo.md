@@ -55,6 +55,8 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Report flight FR Status, LG per vendor, dan tiket per site/project [FlightReportController, /flight/reports] (completed: 2026-12-29)`
+-   `[done] P1: Report tiket menghitung Target dari tanggal FR full approve [FlightReportController] (completed: 2026-12-29)`
 -   `[done] P1: Penanda invoice LG dan API update invoice untuk aplikasi lain [invoice_number, PUT /api/v1/flight-issuances/{id}/invoice] (completed: 2026-12-29)`
 -   `[done] P1: Search gabungan FRF+LG by NIK dan booking_code dengan ringkasan data penting [GET /api/v1/flight-search, FlightSearchApiController] (completed: 2026-12-28)`
 -   `[done] P1: API FRF dan LG lengkap (list, lookup, CRUD, submit/cancel/complete, approvers, create/update/delete LG) [FlightRequestApiController, FlightIssuanceApiController, routes/api.php, docs/FLIGHT_API.md; Postman sync blocked — API key MCP invalid] (completed: 2026-12-28)`

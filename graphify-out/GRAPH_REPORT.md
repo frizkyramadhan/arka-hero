@@ -1,42 +1,42 @@
 # Graph Report - arka-hero  (2026-12-29)
 
 ## Corpus Check
-- 2260 files · ~5,116,149 words
+- 2266 files · ~5,119,252 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 22178 nodes · 45457 edges · 2346 communities (657 shown, 313 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 2330 edges (avg confidence: 0.85)
+- 22215 nodes · 45605 edges · 2349 communities (660 shown, 312 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 2378 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `becae5d6`
+- Built from commit: `d6b87a01`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - pdfmake.js
 - pdfmake.min.js
-- Maatwebsite\Excel\Concerns\WithHeadingRow
+- Maatwebsite\Excel\Concerns\Importable
 - main.js
 - Illuminate\Database\Eloquent\Model
-- Illuminate\Support\ServiceProvider
+- Company
 - UserProject
 - EmployeeBond
 - Officialtravel
 - User
 - FlightRequest
-- CourseImport
+- LetterSubject
 - LetterNumber
 - Chart.bundle.js
 - main.min.js
-- JobExperienceImport
-- Administration
+- LetterCategory
+- Roster
 - .emit
 - .push
 - CalendarApi
 - summernote-lite.js
-- RecruitmentRequest
+- RecruitmentRequestHold
 - elt
 - summernote.js
 - summernote-bs4.js
@@ -75,7 +75,7 @@
 - umd/popper.js
 - registerEventHandlers
 - RecruitmentSession
-- VehicleAssignmentController
+- Vehicle
 - jquery.dataTables.min.js
 - PHPMailer
 - SearchPane
@@ -96,7 +96,7 @@
 - Chart.bundle.min.js
 - call
 - uPlot.iife.js
-- uPlot
+- updateCursor
 - getLine
 - indexOf
 - merge.js
@@ -106,7 +106,7 @@
 - memoize
 - c
 - popper/popper-utils.js
-- Employee
+- LeaveEntitlementController
 - esm/popper-utils.js
 - umd/popper-utils.js
 - xe
@@ -114,8 +114,8 @@
 - haxe.js
 - jquery-ui.js
 - innerDeepEqual
-- Illuminate\Database\Schema\Blueprint
-- Vehicle
+- Illuminate\Support\Facades\Schema
+- FuelRecord
 - OpenRouterReceiptParser
 - cmp
 - isValid
@@ -127,12 +127,12 @@
 - sweetalert2.all.js
 - SMTP
 - FeaturefulElementDragging
-- LetterSubject
+- BaseDocumentController
 - LeaveEntitlementImport
 - Recruitment Management
 - dropzone.js
 - dropzone-amd-module.js
-- EmergencycallImport
+- OfficialtravelController
 - bootstrap-colorpicker.js
 - deflate
 - select2.js
@@ -162,11 +162,11 @@
 - from
 - Results
 - Fl
-- Xe
+- OvertimeRequestController
 - TestCase
 - inputmask.min.js
 - .get
-- EmployeeDisciplinaryImport
+- PHPUnit\Framework\TestCase
 - Flight Request Form (FRF) - Technical Design
 - bootstrap.bundle.js
 - getParsingFlags
@@ -234,7 +234,7 @@
 - Recruitment Management
 - 3. Untuk HR — Requests
 - createLocalOrUTC
-- RecruitmentRequestHold
+- MeetingRoom
 - erlang.js
 - RecruitmentOffering
 - .trigger
@@ -244,7 +244,7 @@
 - init
 - buildSegTimeText
 - .trigger
-- AdministrationImport
+- OfficialtravelStop
 - Recent Decisions
 - Langkah kerja di Arka Hero
 - jquery-ui.min.js
@@ -254,15 +254,15 @@
 - Exception
 - sweetalert.all.js
 - RecruitmentNotificationService
-- OpenRouterReceiptNumberParseTest
+- Kernel
 - **Files**: `DocumentApprovalNotification`, `DocumentNotificationService`, `DocumentNotificationSend`, `RemindPendingApprovalsCommand`, `LogDocumentNotificationSent`/`Failed`, `DebugEmailNotificationController`, `ActivityLogController`, `config/document_notifications.php`, `emails/documents/approval.blade.php`, `emails/documents/approval-text.blade.php`, `public/images/logo_2.jpg`, migrations `jobs` + `document_notification_sends`, `docs/docker-reference.md`
 - getLocale
 - lint.js
 - search.js
 - SegHierarchy
-- RecruitmentPsikotes
+- OfficialTravelReportController
 - .get
-- RecruitmentWorkflowService
+- RecruitmentLetterNumberService
 - devDependencies
 - Docker Reference Manual
 - Quick Notes
@@ -280,7 +280,7 @@
 - xml.js
 - xquery.js
 - init
-- ifNull
+- OvertimeReportController
 - BaseSelection
 - roundDec
 - roundDec
@@ -298,7 +298,7 @@
 - Editor
 - PHPMailer - A full-featured email creation and transfer class for PHP
 - FOA Letter Number Fix - Manual Verification Guide
-- tinf_uncompress
+- LeaveRequestController
 - 2025_08_07_150013_migrate_recruitment_assessment_data.php
 - jquery.bootstrap-duallistbox.js
 - hasOwnProp
@@ -307,7 +307,7 @@
 - init
 - initTouchNavigation
 - Editor
-- closestIdx
+- getPos
 - closestIdx
 - ifNull
 - Project
@@ -337,10 +337,10 @@
 - isEditable
 - isEditable
 - splitNode
-- drawAxesGrid
+- uPlot
 - TaxExport
-- InsuranceImport
-- Bank
+- RoomConsumptionReportController
+- EmployeeRegistrationToken
 - jquery.bootstrap-duallistbox.min.js
 - runmode-standalone.js
 - Inflate
@@ -397,7 +397,7 @@
 - l
 - matcherFromTokens
 - ArrayReader
-- addClass
+- commit
 - assign
 - addClass
 - assign
@@ -467,21 +467,21 @@
 - contains
 - contains
 - contains
-- Maatwebsite\Excel\Concerns\Importable
+- RecruitmentDocument
 - Handler.php
 - README.md
 - leave-requests/create.blade.php
 - leave-requests/edit.blade.php
 - leave-requests/my-create.blade.php
 - markdown-pdf-export-test.js
-- DocumentAuditLogger
-- FamilyImport
-- off
+- LeaveEntitlement
+- LeaveType
+- LotOriginPosting
 - AdditionaldataExport
 - FamilyExport
-- OperableunitExport
-- LicenseImport
-- EmployeeDisciplinary
+- Splitter
+- updateCursor
+- Employee
 - require-dev
 - DebugEmailNotificationController
 - Security Implementation
@@ -504,7 +504,7 @@
 - last
 - last
 - last
-- addClass
+- commit
 - leave-requests/my-edit.blade.php
 - psr-4
 - 10. Workforce — profil & aktivitas karyawan
@@ -548,7 +548,7 @@
 - locales/de.js
 - locales/de-at.js
 - refreshScrollbarsAutoHide
-- EducationImport
+- LeaveDirectorApproval
 - detectEncoding
 - slowToString
 - Controller
@@ -617,7 +617,7 @@
 - Stock In and Stock Out are multi-line documents
 - Cutover seed loads GA workbooks into catalog and stock documents
 - 9. Leave
-- Performance Considerations
+- EmailController
 - Technology Stack
 - Known Patterns & Conventions
 - Helper Functions & Utilities
@@ -721,52 +721,62 @@
 - approvals-request/show.blade.php
 - autoload-dev
 - keywords
-- PersonalImport
-- RecruitmentDocument
-- HealthInsuranceExport
+- FuelClaim
+- EducationExport
 - ArkFleetClient
+- RecruitmentTesTeori
 - 2026_12_09_150000_add_companies.php
+- a
+- tinf_uncompress
 - LicenseExport
-- LotOriginPosting
-- OperableunitImport
-- Splitter
-- Maatwebsite\Excel\Concerns\WithHeadings
+- ManagesLetterNumberForm
+- Illuminate\Database\Eloquent\Builder
 - FlightRequestApiTest
-- Illuminate\Support\Facades\Schema
+- Illuminate\Database\Schema\Blueprint
 - ifNull
-- checkIntBI
 - gi
 - RoleController
 - AdministrationExport
 - CourseExport
 - EmergencycallExport
+- OfficialTravelLotNumberNormalizer
+- format_date_with_weekday
 - DBCSCodec
-- RoomConsumptionReportController
-- BankImport
+- getGlyph
 - ATK_STOCK_2026_aaf5f4b0.md
-- RecruitmentInterview
+- PositionExport
 - CONSUMABLE_STOCK_HO_2026_4a269922.md
-- EmailController
-- RecruitmentTesTeori
-- EducationExport
+- LeaveEntitlementExport
+- Illuminate\Support\ServiceProvider
+- RecruitmentMcu
 - JobExperienceExport
 - 10.5 Tutorial Postman (Workforce)
+- he
 - LoadEnvironmentVariables.php
 - 2025_03_19_005509_create_permission_tables.php
 - PersonalExport
-- parseStyleSheet
-- RouteServiceProvider.php
+- .valToPos
+- nr
 - AraimInventoriesClient
-- AdministrationAssignmentInput
+- .formatOfficialTravelNumber
 - DisciplinaryCriteriaSeeder
-- EmployeeDisciplinaryExport
-- HealthInsuranceImport
-- UserProjectTest
+- Quick Reference
+- Integration Points
+- InternalDecoderCesu8
 - ReceiptAiDriverConfigTest
 - 0014-hcl-leave-acknowledge.md
-- PositionImport
-- ComposerAutoloaderInit2399b49ce68e44614d9ae9465010509c
-- TerminationImport
+- checkIEEE754
+- _objectSpread2
+- saslprep
+- OpenRouterReceiptNumberParseTest
+- RecruitmentOnboarding
+- Utf16Encoder
+- FuelReceiptDuplicateChecker
+- fr-status.blade.php
+- site-usage.blade.php
+- RosterLeaveService
+- vendor-summary.blade.php
+- me
 - ARKA HERO
 - Riwayat versi (Versioning)
 - console.php
@@ -966,7 +976,6 @@
 - employee.partials.administration-assignments
 - my-profile.blade.php
 - sessions/show.blade.php
-- TaxImport
 - Company sits above Project
 - Letter numbers stay per project, with a company mark outside ARKA
 - A session works in one Active Company
@@ -976,27 +985,20 @@
 - Placement stays inside one Company, and a new Company starts empty
 - A NIK is read together with its Company
 - Opening a document switches to its Company when access already exists
-- InternalDecoderCesu8
-- R
-- Utf16Encoder
-- RecruitmentReportController.php
+- Maatwebsite\Excel\Concerns\WithHeadings
 - 2026_12_10_151000_company_address_and_fuel_company.php
-- CubicBezierAtTime
-- CubicBezierAtTime
-- Animation
-- Animation
 
 ## God Nodes (most connected - your core abstractions)
 1. `UserProject` - 403 edges
 2. `Employee` - 244 edges
 3. `RecruitmentSession` - 174 edges
 4. `LeaveRequest` - 162 edges
-5. `User` - 158 edges
+5. `User` - 160 edges
 6. `RecruitmentRequest` - 156 edges
 7. `Administration` - 152 edges
 8. `LetterNumber` - 136 edges
 9. `Officialtravel` - 136 edges
-10. `Controller` - 130 edges
+10. `FlightRequest` - 131 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `up()` --calls--> `Exception`  [INFERRED]
@@ -1005,15 +1007,15 @@
   database/migrations/2025_03_19_005509_create_permission_tables.php → public/PHPMailer/vendor/phpmailer/phpmailer/src/Exception.php
 - `up()` --calls--> `LetterCategory`  [EXTRACTED]
   database/migrations/2026_12_09_150000_add_companies.php → app/Models/LetterCategory.php
-- `up()` --calls--> `LetterNumber`  [EXTRACTED]
-  database/migrations/2026_09_21_145000_backfill_vehicle_assignment_form_numbers.php → app/Models/LetterNumber.php
-- `E()` --indirect_call--> `Pi()`  [INFERRED]
-  public/assets/plugins/fullcalendar/main.min.js → public/assets/plugins/chart.js/Chart.min.js
+- `up()` --calls--> `VehicleAssignment`  [EXTRACTED]
+  database/migrations/2026_09_21_145000_backfill_vehicle_assignment_form_numbers.php → app/Models/VehicleAssignment.php
+- `AdministrationYearsOfServiceCalculatorTest` --references--> `AdministrationYearsOfServiceCalculator`  [EXTRACTED]
+  tests/Unit/AdministrationYearsOfServiceCalculatorTest.php → app/Services/AdministrationYearsOfServiceCalculator.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (2346 total, 313 thin omitted)
+## Communities (2349 total, 312 thin omitted)
 
 ### Community 0 - "pdfmake.js"
 Cohesion: 0.01
@@ -1021,51 +1023,51 @@ Nodes (214): RFC-2152, RFC-3454, RFC-3501, AATLayoutEngine(), AATLookupTable(), 
 
 ### Community 1 - "pdfmake.min.js"
 Cohesion: 0.01
-Nodes (41): arrayClone(), checkIEEE754(), checkWidth(), Data(), decodeTriplet(), _defineProperty(), drawDecoration(), getBottomPosition() (+33 more)
+Nodes (35): arrayClone(), checkWidth(), Data(), decodeTriplet(), drawDecoration(), getBottomPosition(), getItemHeight(), getOneWord() (+27 more)
 
-### Community 2 - "Maatwebsite\Excel\Concerns\WithHeadingRow"
-Cohesion: 0.22
-Nodes (16): DepartmentImport, EmployeeImport, ProjectImport, Maatwebsite\Excel\Concerns\SkipsErrors, Maatwebsite\Excel\Concerns\SkipsFailures, Maatwebsite\Excel\Concerns\SkipsOnError, Maatwebsite\Excel\Concerns\SkipsOnFailure, Maatwebsite\Excel\Concerns\ToModel (+8 more)
+### Community 2 - "Maatwebsite\Excel\Concerns\Importable"
+Cohesion: 0.02
+Nodes (46): AdditionaldataImport, AdministrationImport, BankImport, CourseImport, DepartmentImport, EducationImport, EmergencycallImport, EmployeeDisciplinaryImport (+38 more)
 
 ### Community 3 - "main.js"
 Cohesion: 0.01
 Nodes (224): a$1(), addEvent(), addSources(), arrayToHash(), b$1(), buildAbsoluteTopHash(), buildEventRefiners(), buildEventSourceMeta() (+216 more)
 
 ### Community 4 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.02
-Nodes (37): SupplyItemCategoryController, SupplyStockInController, SupplyStockOutController, AdministrationAssignment, AllocatesSupplyDocumentNumber, BelongsToCompany, DocumentNotificationSend, DocumentTemplate (+29 more)
+Cohesion: 0.01
+Nodes (44): NotifiableDocument, FuelBotSubscriberController, SupplyItemCategoryController, SupplyItemController, SupplyStockInController, SupplyStockOutController, AdministrationAssignment, AllocatesSupplyDocumentNumber (+36 more)
 
-### Community 5 - "Illuminate\Support\ServiceProvider"
-Cohesion: 0.40
-Nodes (3): BroadcastServiceProvider, Illuminate\Support\Facades\Broadcast, Illuminate\Support\ServiceProvider
+### Community 5 - "Company"
+Cohesion: 0.05
+Nodes (14): CompanyController, CompanySwitchController, Company, self, CompanyBuilder, AppServiceProvider, CompanyBrand, CompanyContext (+6 more)
 
 ### Community 6 - "UserProject"
 Cohesion: 0.02
-Nodes (38): AdditionaldataController, CourseController, EducationController, EmployeebankController, EmployeeController, EmrgcallController, FamilieController, GradeController (+30 more)
+Nodes (42): MultipleSheetExport, AdditionaldataController, BankController, CourseController, EducationController, EmployeebankController, EmployeeController, EmrgcallController (+34 more)
 
 ### Community 7 - "EmployeeBond"
-Cohesion: 0.04
-Nodes (13): AutoApproveLeaveRequest, AutoConvertLeaveRequest, AutoMarkLetterNumbersUsed, CloseExpiredRecruitmentRequests, ExpireEmployeeDisciplinariesCommand, RemindPendingApprovalsCommand, UpdateExpiredEmployeeBonds, BondViolationController (+5 more)
+Cohesion: 0.06
+Nodes (4): BondViolationController, EmployeeBondController, BondViolation, EmployeeBond
 
 ### Community 8 - "Officialtravel"
-Cohesion: 0.02
-Nodes (22): format_date_with_weekday(), format_datetime_with_weekday(), formatRequestReason(), Collection, DateTimeInterface, user_accessible_projects(), AccommodationController, Builder (+14 more)
+Cohesion: 0.07
+Nodes (4): Officialtravel, Collection, Attribute, Illuminate\Database\Eloquent\Casts\Attribute
 
 ### Community 9 - "User"
-Cohesion: 0.02
-Nodes (27): TestApprovalSystem, NotifiableDocument, ApprovalPlanController, ApprovalRequestController, ApprovalStageController, CompanySwitchController, UserController, ApprovalPlan (+19 more)
+Cohesion: 0.01
+Nodes (46): AutoApproveLeaveRequest, AutoGenerateLeaveEntitlements, AutoMarkLetterNumbersUsed, CloseExpiredRecruitmentRequests, ExpireEmployeeDisciplinariesCommand, RemindPendingApprovalsCommand, TestApprovalSystem, UpdateExpiredEmployeeBonds (+38 more)
 
 ### Community 10 - "FlightRequest"
 Cohesion: 0.02
-Nodes (15): FlightIssuanceApiController, Carbon, FlightRequestApiController, FlightSearchApiController, BusinessPartnerController, FlightReportController, FlightRequestController, FlightRequestIssuanceController (+7 more)
+Nodes (13): FlightIssuanceApiController, Carbon, FlightRequestApiController, FlightSearchApiController, BusinessPartnerController, FlightRequestController, FlightRequestIssuanceController, BusinessPartner (+5 more)
 
-### Community 11 - "CourseImport"
-Cohesion: 0.06
-Nodes (5): AdditionaldataImport, CourseImport, MultipleSheetImport, Maatwebsite\Excel\Concerns\SkipsUnknownSheets, Maatwebsite\Excel\Concerns\WithMultipleSheets
+### Community 11 - "LetterSubject"
+Cohesion: 0.07
+Nodes (3): LetterSubjectController, LetterSubjectController, LetterSubject
 
 ### Community 12 - "LetterNumber"
-Cohesion: 0.03
-Nodes (8): LetterNumberController, ManagesLetterNumberForm, LetterCategoryController, LetterNumberController, LetterCategory, LetterNumber, FoaLetterCategorySeeder, LetterCategorySeeder
+Cohesion: 0.05
+Nodes (3): LetterNumberController, LetterNumber, up()
 
 ### Community 13 - "Chart.bundle.js"
 Cohesion: 0.02
@@ -1073,11 +1075,15 @@ Nodes (69): buildGraph(), buildLayoutBoxes(), calculateSpacing(), clipArc(), com
 
 ### Community 14 - "main.min.js"
 Cohesion: 0.02
-Nodes (179): e(), t(), d(), A(), Ai(), Al(), An(), Ao() (+171 more)
+Nodes (176): e(), t(), d(), A(), Ai(), Al(), An(), Ao() (+168 more)
 
-### Community 16 - "Administration"
-Cohesion: 0.02
-Nodes (19): AdministrationController, EmployeeApiController, BulkLeaveRequestController, RosterController, TerminationController, AdministrationResource, RosterImport, Administration (+11 more)
+### Community 15 - "LetterCategory"
+Cohesion: 0.07
+Nodes (3): LetterCategoryController, LetterNumberController, LetterCategory
+
+### Community 16 - "Roster"
+Cohesion: 0.05
+Nodes (5): BulkLeaveRequestController, RosterController, RosterImport, Roster, RosterDetail
 
 ### Community 17 - ".emit"
 Cohesion: 0.03
@@ -1095,9 +1101,9 @@ Nodes (53): allConstraintsPass(), allowSelection(), anyRangesContainRange(), app
 Cohesion: 0.02
 Nodes (84): AirPopover(), AirPopover_classCallCheck(), AirPopover_createClass(), AirPopover_defineProperties(), AutoLink(), AutoLink_classCallCheck(), AutoLink_createClass(), AutoLink_defineProperties() (+76 more)
 
-### Community 21 - "RecruitmentRequest"
-Cohesion: 0.02
-Nodes (10): RecruitmentCandidateController, RecruitmentCandidate, Carbon, self, RecruitmentRequest, RecruitmentLetterNumberService, Illuminate\Foundation\Testing\DatabaseTransactions, Illuminate\Support\Facades\URL (+2 more)
+### Community 21 - "RecruitmentRequestHold"
+Cohesion: 0.16
+Nodes (3): RecruitmentRequestHold, FptkAutoCloseHoldTest, RecruitmentAgingApprovalTimelineTest
 
 ### Community 22 - "elt"
 Cohesion: 0.09
@@ -1137,7 +1143,7 @@ Nodes (100): afterExport(), afterImport(), afterprop(), afterType(), arrayLitera
 
 ### Community 31 - "uPlot.cjs.js"
 Cohesion: 0.03
-Nodes (82): addGap(), allMults, arcH(), arcV(), asinhAxisSplits(), autoRangePart, bezierCurveToH(), bezierCurveToV() (+74 more)
+Nodes (82): addGap(), allMults, arcH(), arcV(), autoRangePart, bars(), bezierCurveToH(), bezierCurveToV() (+74 more)
 
 ### Community 32 - "uPlot.esm.js"
 Cohesion: 0.03
@@ -1161,7 +1167,7 @@ Nodes (92): a(), ae(), b(), be(), c(), ce(), d(), de() (+84 more)
 
 ### Community 37 - "K"
 Cohesion: 0.08
-Nodes (87): ir(), Mn(), V(), b(), E(), g(), H(), i() (+79 more)
+Nodes (85): Mn(), V(), b(), E(), g(), H(), i(), K() (+77 more)
 
 ### Community 38 - "HitDragging"
 Cohesion: 0.04
@@ -1192,20 +1198,20 @@ Cohesion: 0.06
 Nodes (68): applyStyle(), applyStyleOnLoad(), arrow(), attachToScrollParents(), BEHAVIORS, clockwise(), computeAutoPlacement(), computeStyle() (+60 more)
 
 ### Community 45 - "z"
-Cohesion: 0.09
-Nodes (73): In(), St(), Er(), e(), S(), x(), z(), a() (+65 more)
+Cohesion: 0.08
+Nodes (78): In(), Ln(), On(), ir(), un(), Er(), gr(), wr() (+70 more)
 
 ### Community 46 - "Illuminate\Http\Request"
 Cohesion: 0.02
-Nodes (24): display_text(), AuthController, DashboardController, DisciplinaryCriterionController, MeetingRoomController, PermissionController, ProfileController, SupplyItemController (+16 more)
+Nodes (36): display_text(), AccommodationController, ActivityLogController, LeaveReportController, LengthAwarePaginator, AuthController, DashboardController, DisciplinaryCriterionController (+28 more)
 
 ### Community 47 - "Maatwebsite\Excel\Concerns\ShouldAutoSize"
-Cohesion: 0.36
-Nodes (12): ExportForEmployeeIds, Maatwebsite\Excel\Concerns\FromQuery, Maatwebsite\Excel\Concerns\ShouldAutoSize, Maatwebsite\Excel\Concerns\WithColumnFormatting, Maatwebsite\Excel\Concerns\WithCustomValueBinder, Maatwebsite\Excel\Concerns\WithStyles, Maatwebsite\Excel\Concerns\WithTitle, PhpOffice\PhpSpreadsheet\Cell\Cell (+4 more)
+Cohesion: 0.21
+Nodes (14): ExportForEmployeeIds, OperableunitExport, TerminationExport, Maatwebsite\Excel\Concerns\FromQuery, Maatwebsite\Excel\Concerns\ShouldAutoSize, Maatwebsite\Excel\Concerns\WithColumnFormatting, Maatwebsite\Excel\Concerns\WithCustomValueBinder, Maatwebsite\Excel\Concerns\WithStyles (+6 more)
 
 ### Community 48 - "moment.min.js"
 Cohesion: 0.07
-Nodes (63): a(), Ae(), at(), b(), bt(), c(), ce(), cn() (+55 more)
+Nodes (58): a(), Ae(), at(), b(), bt(), c(), ce(), cn() (+50 more)
 
 ### Community 49 - "BrotliDecompress"
 Cohesion: 0.05
@@ -1225,11 +1231,11 @@ Nodes (72): addRegexToken(), calendar(), calendar$1(), clone(), cloneWithOffset(
 
 ### Community 54 - "moment-with-locales.min.js"
 Cohesion: 0.04
-Nodes (44): za(), A(), Ae(), as(), at(), b(), cn(), cr() (+36 more)
+Nodes (39): za(), A(), Ae(), as(), at(), cn(), cr(), da() (+31 more)
 
 ### Community 55 - "call"
 Cohesion: 0.04
-Nodes (55): AFMFont(), _applyDecoratedDescriptor(), cache(), call(), CFFEncodingVersion(), CFFPointer(), CFFSubset(), _classCallCheck() (+47 more)
+Nodes (71): AFMFont(), _applyDecoratedDescriptor(), AssertionError(), _assertThisInitialized(), cache(), call(), CFFEncodingVersion(), CFFPointer() (+63 more)
 
 ### Community 56 - "esm/popper.js"
 Cohesion: 0.07
@@ -1242,6 +1248,10 @@ Nodes (65): applyStyle(), applyStyleOnLoad(), arrow(), attachToScrollParents(), 
 ### Community 58 - "registerEventHandlers"
 Cohesion: 0.06
 Nodes (54): addClass(), addModifierNames(), clearDragCursor(), clickInGutter(), CodeMirror(), contextMenuInGutter(), copyableRanges(), delayBlurEvent() (+46 more)
+
+### Community 60 - "Vehicle"
+Cohesion: 0.07
+Nodes (6): VehicleApiController, VehicleController, VehicleDocumentController, Vehicle, VehicleDocument, FuelBotIngestService
 
 ### Community 61 - "jquery.dataTables.min.js"
 Cohesion: 0.08
@@ -1268,8 +1278,8 @@ Cohesion: 0.07
 Nodes (16): arrayIndexOf(), bidirectionalIndexOf(), Buffer(), checkIEEE754(), checkInt(), checkOffset(), computeNewHighWaterMark(), fromList() (+8 more)
 
 ### Community 68 - "uPlot"
-Cohesion: 0.08
-Nodes (57): dataIdx(), elColor(), elSize(), invalidateRects(), off(), on(), retEq(), retTrue() (+49 more)
+Cohesion: 0.07
+Nodes (53): incrRound(), invalidateRects(), off(), on(), pxRoundGen(), retEq(), retTrue(), setPxRatio() (+45 more)
 
 ### Community 69 - "uPlot"
 Cohesion: 0.08
@@ -1305,19 +1315,19 @@ Nodes (23): at(), C(), ct(), E(), et(), F(), H(), it() (+15 more)
 
 ### Community 78 - "Chart.bundle.min.js"
 Cohesion: 0.06
-Nodes (32): a(), ai(), At(), bt(), de(), gn(), he(), ie() (+24 more)
+Nodes (36): ai(), an(), At(), Be(), bt(), k(), Ft(), gt() (+28 more)
 
 ### Community 79 - "call"
 Cohesion: 0.04
 Nodes (60): AFMFont(), afterTransform(), assign(), AsyncIterator(), enqueue(), callInvokeWithMethodAndArg(), invoke(), cache() (+52 more)
 
 ### Community 80 - "uPlot.iife.js"
-Cohesion: 0.05
-Nodes (38): asinhAxisSplits(), fixIncr(), genIncrs(), genTimeStuffs(), timeAxisSplits(), guessDec(), incrRoundDn(), incrRoundUp() (+30 more)
+Cohesion: 0.06
+Nodes (33): asinhAxisSplits(), fixIncr(), genIncrs(), genTimeStuffs(), timeAxisSplits(), guessDec(), incrRoundDn(), incrRoundUp() (+25 more)
 
-### Community 81 - "uPlot"
-Cohesion: 0.09
-Nodes (52): closestIdx(), cursorPointShow(), dataIdx(), elColor(), elSize(), findIncr(), invalidateRects(), numIntDigits() (+44 more)
+### Community 81 - "updateCursor"
+Cohesion: 0.11
+Nodes (30): closestIdx(), dataIdx(), elColor(), elSize(), findIncr(), invalidateRects(), numIntDigits(), autoScaleX() (+22 more)
 
 ### Community 82 - "getLine"
 Cohesion: 0.09
@@ -1332,7 +1342,7 @@ Cohesion: 0.08
 Nodes (48): addClass(), alignableFor(), alignChunks(), alignLines(), attrs(), buildGap(), chunkBoundariesAround(), clear() (+40 more)
 
 ### Community 85 - "SupplyOrder"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (3): SupplyOrderController, self, SupplyOrder
 
 ### Community 86 - "filterizr.min.js"
@@ -1354,10 +1364,6 @@ Nodes (3): c(), d(), m()
 ### Community 90 - "popper/popper-utils.js"
 Cohesion: 0.09
 Nodes (43): attachToScrollParents(), computeAutoPlacement(), find(), findCommonOffsetParent(), findIndex(), getArea(), getBordersSize(), getBoundaries() (+35 more)
-
-### Community 91 - "Employee"
-Cohesion: 0.03
-Nodes (12): AutoGenerateLeaveEntitlements, LeaveTypeController, LeaveEntitlementController, Carbon, LeaveTypeController, Employee, LeaveEntitlement, self (+4 more)
 
 ### Community 92 - "esm/popper-utils.js"
 Cohesion: 0.10
@@ -1382,10 +1388,6 @@ Nodes (22): TODO: determine which cases actually cause this to happen, TODO: Unw
 ### Community 98 - "innerDeepEqual"
 Cohesion: 0.04
 Nodes (73): areEqualArrayBuffers(), areSimilarFloatArrays(), areSimilarRegExps(), areSimilarTypedArrays(), AssertionError(), _assertThisInitialized(), checkBoxedPrimitive(), compareExceptionKey() (+65 more)
-
-### Community 100 - "Vehicle"
-Cohesion: 0.03
-Nodes (13): FuelClaimApiController, VehicleApiController, FuelClaimController, FuelRecordController, VehicleController, VehicleDocumentController, FuelClaim, FuelRecord (+5 more)
 
 ### Community 102 - "cmp"
 Cohesion: 0.10
@@ -1423,12 +1425,8 @@ Nodes (19): close(), _destroy(), disableButtons(), disableInput(), enableButtons
 Cohesion: 0.07
 Nodes (15): addToHash(), allowContextMenu(), applyStyle(), DateClicking(), DateComponent(), DateSelecting(), ElementMirror(), ExternalDraggable() (+7 more)
 
-### Community 112 - "LetterSubject"
-Cohesion: 0.06
-Nodes (4): LetterSubjectController, BaseDocumentController, LetterSubjectController, LetterSubject
-
 ### Community 113 - "LeaveEntitlementImport"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (3): LeaveEntitlementImport, Carbon, Throwable
 
 ### Community 114 - "Recruitment Management"
@@ -1468,16 +1466,16 @@ Cohesion: 0.07
 Nodes (19): a(), Be(), E(), ga(), ge(), ha(), He(), Ie() (+11 more)
 
 ### Community 125 - "raphael.js"
-Cohesion: 0.10
-Nodes (14): base3(), bezlen(), cacher(), newf(), getTatLen(), inter(), interCount(), interHelper() (+6 more)
+Cohesion: 0.07
+Nodes (22): Animation(), base3(), bezlen(), cacher(), newf(), CubicBezierAtTime(), sampleCurveX(), solve() (+14 more)
 
 ### Community 126 - "raphael.no-deps.js"
-Cohesion: 0.10
-Nodes (14): base3(), bezlen(), cacher(), newf(), getTatLen(), inter(), interCount(), interHelper() (+6 more)
+Cohesion: 0.07
+Nodes (22): Animation(), base3(), bezlen(), cacher(), newf(), CubicBezierAtTime(), sampleCurveX(), solve() (+14 more)
 
 ### Community 127 - "fe"
 Cohesion: 0.12
-Nodes (36): ae(), b(), c(), ce(), cn(), ct(), d(), dt() (+28 more)
+Nodes (38): ae(), b(), ce(), cn(), ct(), dt(), e(), ee() (+30 more)
 
 ### Community 128 - "slim.js"
 Cohesion: 0.12
@@ -1496,8 +1494,8 @@ Cohesion: 0.13
 Nodes (34): applyChanges(), atInterestingExpression(), buildRequest(), closeArgHints(), dialog(), docValue(), elt(), fadeOut() (+26 more)
 
 ### Community 132 - "innerDeepEqual"
-Cohesion: 0.07
-Nodes (44): AssertionError(), _assertThisInitialized(), checkIsPromise(), compare(), compareExceptionKey(), _construct(), copyError(), _createClass() (+36 more)
+Cohesion: 0.14
+Nodes (21): checkIsPromise(), compare(), compareExceptionKey(), expectedException(), expectsError(), expectsNoError(), findLooseMatchingPrimitives(), getEnumerables() (+13 more)
 
 ### Community 133 - "Room & Consumption Management"
 Cohesion: 0.06
@@ -1519,13 +1517,9 @@ Nodes (32): OverlayScrollbarsInstance(), addRemoveClass(), bodyMinSizeChanged(),
 Cohesion: 0.05
 Nodes (51): addChunk(), _addListener(), afterTransform(), afterWrite(), read(), callFinal(), checkListener(), clearBuffer() (+43 more)
 
-### Community 138 - "OvertimeRequest"
-Cohesion: 0.06
-Nodes (4): OvertimeReportController, OvertimeRequestController, OvertimeRequest, self
-
 ### Community 139 - "ba"
-Cohesion: 0.14
-Nodes (31): n(), ba(), c(), d(), E(), e(), s(), Ee() (+23 more)
+Cohesion: 0.12
+Nodes (35): n(), x(), b(), ba(), c(), d(), E(), e() (+27 more)
 
 ### Community 140 - "inputmask.js"
 Cohesion: 0.16
@@ -1553,15 +1547,11 @@ Nodes (3): MultipleSelection(), Results(), SingleSelection()
 
 ### Community 146 - "Fl"
 Cohesion: 0.06
-Nodes (94): Bl(), cl(), rl(), Vl(), a(), At(), be(), c() (+86 more)
-
-### Community 147 - "Xe"
-Cohesion: 0.13
-Nodes (23): an(), Be(), k(), Ft(), gt(), It(), je(), jt() (+15 more)
+Nodes (94): Bl(), cl(), Vl(), a(), At(), be(), c(), Ce() (+86 more)
 
 ### Community 148 - "TestCase"
-Cohesion: 0.07
-Nodes (13): ClearApprovalCache, Illuminate\Foundation\Testing\RefreshDatabase, Illuminate\Foundation\Testing\TestCase, Illuminate\Support\Facades\Cache, Illuminate\Support\Facades\Http, ExampleTest, ImportPerformanceTest, TestCase (+5 more)
+Cohesion: 0.08
+Nodes (12): Illuminate\Foundation\Testing\RefreshDatabase, Illuminate\Foundation\Testing\TestCase, Illuminate\Support\Facades\Http, Mockery, ExampleTest, ImportPerformanceTest, TestCase, AraimInventoriesClientTest (+4 more)
 
 ### Community 149 - "inputmask.min.js"
 Cohesion: 0.17
@@ -1571,9 +1561,9 @@ Nodes (31): a(), b(), c(), d(), E(), P(), y(), l() (+23 more)
 Cohesion: 0.12
 Nodes (5): ArrayAdapter(), BaseAdapter(), SelectAdapter(), Tags(), Tokenizer()
 
-### Community 151 - "EmployeeDisciplinaryImport"
-Cohesion: 0.15
-Nodes (3): EmployeeDisciplinaryImport, LetterAdministrationImport, Maatwebsite\Excel\Concerns\SkipsEmptyRows
+### Community 151 - "PHPUnit\Framework\TestCase"
+Cohesion: 0.12
+Nodes (5): AdministrationAssignmentInput, PHPUnit\Framework\TestCase, AdministrationAssignmentInputTest, AdministrationYearsOfServiceCalculatorTest, HclLeaveAcknowledgeTest
 
 ### Community 152 - "Flight Request Form (FRF) - Technical Design"
 Cohesion: 0.06
@@ -1604,8 +1594,8 @@ Cohesion: 0.15
 Nodes (5): EmployeeMutationController, EmployeeMutation, EmployeeMutationLeaveAnchor, Carbon, EmployeeMutationLeaveAnchorTest
 
 ### Community 159 - "LeaveRequest"
-Cohesion: 0.02
-Nodes (13): LeaveReportController, LengthAwarePaginator, LeaveReportController, LengthAwarePaginator, LeaveRequestController, NationalHolidayController, LeaveRequest, self (+5 more)
+Cohesion: 0.04
+Nodes (4): AutoConvertLeaveRequest, LeaveRequest, self, LeaveRequestBalanceChargeTest
 
 ### Community 160 - "getParsingFlags"
 Cohesion: 0.11
@@ -1685,7 +1675,7 @@ Nodes (24): attrib(), beginWhiteSpace(), charAt(), checkBufferLength(), closeTag
 
 ### Community 179 - "Illuminate\Database\Seeder"
 Cohesion: 0.03
-Nodes (36): LevelController, Level, App\Models\RosterTemplate, RosterCycleDateCalculator, Carbon\CarbonInterface, ActivityLogPermissionSeeder, BankSeeder, DatabaseSeeder (+28 more)
+Nodes (39): GradeController, LevelController, Grade, Level, App\Models\RosterTemplate, RosterCycleDateCalculator, Carbon\CarbonInterface, ActivityLogPermissionSeeder (+31 more)
 
 ### Community 180 - "TelegramClient"
 Cohesion: 0.11
@@ -1708,8 +1698,8 @@ Cohesion: 0.09
 Nodes (29): absRound(), addSubtract(), clone$1(), compareArrays(), createDuration(), createInvalid$1(), daysInMonth(), daysInYear() (+21 more)
 
 ### Community 185 - "i"
-Cohesion: 0.08
-Nodes (28): AsyncIterator(), callInvokeWithMethodAndArg(), binarySearch(), callbackifyOnRejected(), checkBoxedPrimitive(), Context(), createIterResult(), decodeEntities() (+20 more)
+Cohesion: 0.06
+Nodes (38): AsyncIterator(), callInvokeWithMethodAndArg(), binarySearch(), boundsError(), callbackifyOnRejected(), checkBoxedPrimitive(), checkIntBI(), Context() (+30 more)
 
 ### Community 187 - "nodeLength"
 Cohesion: 0.11
@@ -1724,8 +1714,8 @@ Cohesion: 0.11
 Nodes (29): deepestChildIsEmpty(), dom_isEmpty(), getNextTextNode(), hasChildren(), isCharPoint(), isEdgePoint(), isLeftEdgeOf(), isLeftEdgePoint() (+21 more)
 
 ### Community 190 - "ClassLoader"
-Cohesion: 0.08
-Nodes (4): InvalidArgumentException, ComposerStaticInit2399b49ce68e44614d9ae9465010509c, ClassLoader, includeFile()
+Cohesion: 0.07
+Nodes (5): InvalidArgumentException, ComposerAutoloaderInit2399b49ce68e44614d9ae9465010509c, ComposerStaticInit2399b49ce68e44614d9ae9465010509c, ClassLoader, includeFile()
 
 ### Community 194 - "4. Leave Data (Leave Types, National Holidays)"
 Cohesion: 0.07
@@ -1748,8 +1738,8 @@ Cohesion: 0.15
 Nodes (21): accumulate(), all(), allResolver(), resolveFromAll(), checkEntryCRC32(), concat(), decode(), INTERNAL() (+13 more)
 
 ### Community 199 - "_createForOfIteratorHelperLoose"
-Cohesion: 0.08
-Nodes (29): mo(), _arrayLikeToArray(), CFFDict(), clearSubstitutionFlags(), CmapProcessor(), consonantPosition(), _createForOfIteratorHelper(), _createForOfIteratorHelperLoose() (+21 more)
+Cohesion: 0.09
+Nodes (28): _arrayLikeToArray(), CFFDict(), clearSubstitutionFlags(), CmapProcessor(), consonantPosition(), _createForOfIteratorHelper(), _createForOfIteratorHelperLoose(), DFont() (+20 more)
 
 ### Community 200 - "select2.full.js"
 Cohesion: 0.09
@@ -1819,10 +1809,6 @@ Nodes (25): 1. Ringkasan Menu, 2. Untuk HR — Dashboard, 3.1 Daftar & filter, 3
 Cohesion: 0.09
 Nodes (25): addListener(), addResizeListener(), boundingRects(), createDiv(), createEvent(), createLocalOrUTC(), createResizer(), fromNativeEvent() (+17 more)
 
-### Community 219 - "RecruitmentRequestHold"
-Cohesion: 0.16
-Nodes (3): RecruitmentRequestHold, FptkAutoCloseHoldTest, RecruitmentAgingApprovalTimelineTest
-
 ### Community 220 - "erlang.js"
 Cohesion: 0.20
 Nodes (24): aToken(), d(), defaultToken(), doubleQuote(), fakeToken(), getToken(), getTokenIndex(), greedy() (+16 more)
@@ -1852,8 +1838,8 @@ Cohesion: 0.11
 Nodes (15): buildSegTimeText(), compileSegs(), createAriaClickAttrs(), createAriaKeyboardAttrs(), EventRoot(), getSegAnchorAttrs(), handleEventStore(), hasListItemDisplay() (+7 more)
 
 ### Community 231 - "Recent Decisions"
-Cohesion: 0.07
-Nodes (29): Decision: AdminLTE 3 for UI Framework - 2025-XX-XX, Decision: Cancelled FOA does not hold the letter - 2026-10-21, Decision: Centralized Letter Numbering System - 2025-06-XX, Decision: Disciplinary import deferred documents - 2026-08-10, Decision: Employee mutation anchors annual leave - 2026-09-08, Decision: FOA form_number not globally unique - 2026-09-11, Decision: FOA No = FOA-{project_code}-{sequence} - 2026-09-21, Decision: Form of Assignment (FOA) requestor → driver trip log - 2026-08-11 (+21 more)
+Cohesion: 0.06
+Nodes (30): Decision: AdminLTE 3 for UI Framework - 2025-XX-XX, Decision: Cancelled FOA does not hold the letter - 2026-10-21, Decision: Centralized Letter Numbering System - 2025-06-XX, Decision: Disciplinary import deferred documents - 2026-08-10, Decision: Employee mutation anchors annual leave - 2026-09-08, Decision: Flight site report groups by passenger project - 2026-12-29, Decision: FOA form_number not globally unique - 2026-09-11, Decision: FOA No = FOA-{project_code}-{sequence} - 2026-09-21 (+22 more)
 
 ### Community 232 - "Langkah kerja di Arka Hero"
 Cohesion: 0.08
@@ -1879,9 +1865,9 @@ Nodes (5): dn, dt(), e, pt, Qt()
 Cohesion: 0.13
 Nodes (5): dt, e, Gt(), un, ut()
 
-### Community 240 - "OpenRouterReceiptNumberParseTest"
-Cohesion: 0.11
-Nodes (8): Kernel, Illuminate\Console\Scheduling\Schedule, Illuminate\Contracts\Console\Kernel, Illuminate\Foundation\Console\Kernel, ReflectionMethod, CreatesApplication, AutoGenerateLeaveEntitlementsScheduleTest, OpenRouterReceiptNumberParseTest
+### Community 240 - "Kernel"
+Cohesion: 0.40
+Nodes (3): Kernel, Illuminate\Console\Scheduling\Schedule, Illuminate\Foundation\Console\Kernel
 
 ### Community 241 - "**Files**: `DocumentApprovalNotification`, `DocumentNotificationService`, `DocumentNotificationSend`, `RemindPendingApprovalsCommand`, `LogDocumentNotificationSent`/`Failed`, `DebugEmailNotificationController`, `ActivityLogController`, `config/document_notifications.php`, `emails/documents/approval.blade.php`, `emails/documents/approval-text.blade.php`, `public/images/logo_2.jpg`, migrations `jobs` + `document_notification_sends`, `docs/docker-reference.md`"
 Cohesion: 0.09
@@ -1967,13 +1953,9 @@ Nodes (17): chain(), isEQNameAhead(), isIn(), isInString(), isInXmlAttributeBloc
 Cohesion: 0.25
 Nodes (19): init(), bindEvents(), doTriggerClickHoverEvent(), drawBarHighlight(), drawOverlay(), drawPointHighlight(), generatePlothoverEvent(), highlight() (+11 more)
 
-### Community 266 - "ifNull"
-Cohesion: 0.28
-Nodes (9): bars(), hasData(), ifNull(), rect(), doFill(), doStroke(), drawPath(), fillStroke() (+1 more)
-
 ### Community 268 - "roundDec"
-Cohesion: 0.13
-Nodes (20): fixIncr(), genIncrs(), genTimeStuffs(), timeAxisSplits(), guessDec(), incrRoundDn(), incrRoundUp(), isObj() (+12 more)
+Cohesion: 0.14
+Nodes (17): asinhAxisSplits(), fixIncr(), genIncrs(), genTimeStuffs(), timeAxisSplits(), guessDec(), incrRoundDn(), incrRoundUp() (+9 more)
 
 ### Community 269 - "roundDec"
 Cohesion: 0.13
@@ -1985,7 +1967,7 @@ Nodes (8): LazyArray(), LookupList(), Optional(), Pointer(), StateTable(), State
 
 ### Community 271 - "MEMORY.md"
 Cohesion: 0.03
-Nodes (64): [042] Leave Requests DataTables 403 (2026-08-03) ✅ FIXED, [043] Driver Fuel: Photo + OpenRouter → Verify → Claim (2026-08-04) ✅ COMPLETE, [044] Telegram Fuel Bot (off-network) (2026-08-05) ✅ COMPLETE, [045] Pembinaan & Surat Peringatan (SP) (2026-08-07) ✅ COMPLETE, [046] Leave Period date fence vs accounting window (2026-08-19) ✅ COMPLETE, [047] Paid leave store/update silent fail (2026-08-19) ✅ FIXED, [048] Leave submit glitch (backdated annual + inactive administration) (2026-08-19) ✅ FIXED, [049] LSL cash-out-only blocked by leave date validation (2026-08-27) ✅ FIXED (+56 more)
+Nodes (66): [042] Leave Requests DataTables 403 (2026-08-03) ✅ FIXED, [043] Driver Fuel: Photo + OpenRouter → Verify → Claim (2026-08-04) ✅ COMPLETE, [044] Telegram Fuel Bot (off-network) (2026-08-05) ✅ COMPLETE, [045] Pembinaan & Surat Peringatan (SP) (2026-08-07) ✅ COMPLETE, [046] Leave Period date fence vs accounting window (2026-08-19) ✅ COMPLETE, [047] Paid leave store/update silent fail (2026-08-19) ✅ FIXED, [048] Leave submit glitch (backdated annual + inactive administration) (2026-08-19) ✅ FIXED, [049] LSL cash-out-only blocked by leave date validation (2026-08-27) ✅ FIXED (+58 more)
 
 ### Community 273 - "jquery.flot.touchNavigate.js"
 Cohesion: 0.23
@@ -2023,10 +2005,6 @@ Nodes (18): A Simple Example, Changelog, Class Features, Contributing, Documenta
 Cohesion: 0.11
 Nodes (18): Database Verification Queries, Expected Results, Expected Results, Expected Results, FOA Letter Number Fix - Manual Verification Guide, Issue Fixed, Notes, Prerequisites (+10 more)
 
-### Community 284 - "tinf_uncompress"
-Cohesion: 0.36
-Nodes (8): tinf_build_tree(), tinf_decode_symbol(), tinf_decode_trees(), tinf_getbit(), tinf_inflate_block_data(), tinf_inflate_uncompressed_block(), tinf_read_bits(), tinf_uncompress()
-
 ### Community 285 - "2025_08_07_150013_migrate_recruitment_assessment_data.php"
 Cohesion: 0.21
 Nodes (16): determineCvDecision(), determineInterviewResult(), determineMcuResult(), determineOfferingResult(), determinePsikotesResult(), determineTesTeoriResult(), migrateAssessment(), migrateCvReview() (+8 more)
@@ -2059,21 +2037,21 @@ Nodes (11): init(), initTouchNavigation(), bindEvents(), distance(), executeActi
 Cohesion: 0.12
 Nodes (18): AutoSync(), AutoSync_classCallCheck(), Bullet(), Bullet_classCallCheck(), createText(), Editor(), Editor_classCallCheck(), History() (+10 more)
 
-### Community 293 - "closestIdx"
-Cohesion: 0.12
-Nodes (15): asinh(), clamp(), closestIdx(), findIncr(), logAxisValsFilt(), numIntDigits(), seriesPointsShow(), sinh() (+7 more)
+### Community 293 - "getPos"
+Cohesion: 0.18
+Nodes (10): asinh(), clamp(), logAxisValsFilt(), seriesPointsShow(), getHPos(), getOuterIdxs(), getPos(), getValPct() (+2 more)
 
 ### Community 294 - "closestIdx"
 Cohesion: 0.12
 Nodes (15): asinh(), clamp(), closestIdx(), findIncr(), logAxisValsFilt(), numIntDigits(), seriesPointsShow(), sinh() (+7 more)
 
 ### Community 295 - "ifNull"
-Cohesion: 0.20
-Nodes (18): addGap(), bars(), clipBandLine(), clipGaps(), hasData(), ifNull(), linear(), monotoneCubic() (+10 more)
+Cohesion: 0.29
+Nodes (13): addGap(), bars(), clipBandLine(), clipGaps(), hasData(), ifNull(), linear(), monotoneCubic() (+5 more)
 
 ### Community 296 - "Project"
-Cohesion: 0.02
-Nodes (37): LeaveEntitlementExport, Worksheet, DepartmentController, ProjectController, SupplyStockInImport, SupplyStockOutImport, Department, Project (+29 more)
+Cohesion: 0.03
+Nodes (24): ProjectController, SupplyStockInImport, SupplyStockOutImport, Project, App\Notifications\RecruitmentNotification, AdministrationYearsOfServiceCalculator, Carbon, Illuminate\Database\QueryException (+16 more)
 
 ### Community 297 - "configFromArray"
 Cohesion: 0.18
@@ -2096,7 +2074,7 @@ Cohesion: 0.15
 Nodes (15): Deflate(), deflateEnd(), deflateInit(), deflateInit2(), deflateReset(), deflateResetKeep(), deflateSetDictionary(), deflateSetHeader() (+7 more)
 
 ### Community 302 - "DocumentApprovalNotification"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (4): DocumentApprovalNotification, Illuminate\Notifications\Messages\MailMessage, Illuminate\Notifications\Notification, MailMessage
 
 ### Community 303 - ".extend"
@@ -2108,24 +2086,28 @@ Cohesion: 0.22
 Nodes (3): AttachBody(), CloseOnSelect(), EventRelay()
 
 ### Community 305 - "initSeries"
-Cohesion: 0.15
-Nodes (17): cursorPointSize(), fmtDate(), fnOrSelf(), incrRound(), isStr(), ptDia(), pxRatioFont(), pxRoundGen() (+9 more)
+Cohesion: 0.18
+Nodes (15): cursorPointSize(), fmtDate(), fnOrSelf(), isStr(), ptDia(), pxRatioFont(), timeAxisStamps(), timeAxisVal() (+7 more)
 
 ### Community 306 - "initSeries"
 Cohesion: 0.15
 Nodes (17): cursorPointSize(), fmtDate(), fnOrSelf(), incrRound(), isStr(), ptDia(), pxRatioFont(), pxRoundGen() (+9 more)
 
 ### Community 307 - "initSeries"
-Cohesion: 0.15
-Nodes (17): cursorPointSize(), fmtDate(), fnOrSelf(), incrRound(), isStr(), ptDia(), pxRatioFont(), pxRoundGen() (+9 more)
+Cohesion: 0.18
+Nodes (15): cursorPointSize(), fmtDate(), fnOrSelf(), isStr(), ptDia(), pxRatioFont(), timeAxisStamps(), timeAxisVal() (+7 more)
+
+### Community 308 - "VehicleAssignment"
+Cohesion: 0.07
+Nodes (3): Throwable, VehicleAssignmentController, VehicleAssignment
 
 ### Community 309 - "require"
 Cohesion: 0.12
 Nodes (16): require, cviebrock/eloquent-sluggable, doctrine/dbal, guzzlehttp/guzzle, itsgoingd/clockwork, laravel/framework, laravel/sanctum, laravel/tinker (+8 more)
 
 ### Community 310 - "ARKA HERO - HR Management System Architecture"
-Cohesion: 0.12
-Nodes (16): ARKA HERO - HR Management System Architecture, Common Artisan Commands, Core Tables (140 migrations), Current Test Coverage, Database Schema Overview, Environment Variables, External Systems, Integration Points (+8 more)
+Cohesion: 0.14
+Nodes (14): ARKA HERO - HR Management System Architecture, Asset Optimization, Caching Strategy, Code Optimization, Core Tables (140 migrations), Current Test Coverage, Database Optimization, Database Schema Overview (+6 more)
 
 ### Community 311 - "ARKA HERO - General Affair (GA) Modules Analysis"
 Cohesion: 0.12
@@ -2175,13 +2157,13 @@ Nodes (16): ancestor(), commonAncestor(), eq(), isBodyContainer(), isBodyInline(
 Cohesion: 0.17
 Nodes (16): appendChildNodes(), create(), from(), html(), insertAfter(), isEdgePoint(), isLeftEdgeOf(), isLeftEdgePoint() (+8 more)
 
-### Community 323 - "drawAxesGrid"
-Cohesion: 0.14
-Nodes (13): clamp(), logAxisValsFilt(), seriesPointsShow(), drawAxesGrid(), drawOrthoLines(), getHPos(), getOuterIdxs(), getPos() (+5 more)
+### Community 323 - "uPlot"
+Cohesion: 0.09
+Nodes (37): clamp(), incrRound(), off(), on(), pxRoundGen(), setPxRatio(), syncFontSize(), uPlot() (+29 more)
 
-### Community 326 - "Bank"
-Cohesion: 0.04
-Nodes (10): BankController, EmployeeRegistrationAdminController, EmployeeRegistrationController, ReligionController, Bank, EmployeeRegistration, EmployeeRegistrationToken, Religion (+2 more)
+### Community 326 - "EmployeeRegistrationToken"
+Cohesion: 0.07
+Nodes (5): EmployeeRegistrationAdminController, EmployeeRegistrationController, EmployeeRegistration, EmployeeRegistrationToken, EmployeeRegistrationService
 
 ### Community 328 - "jquery.bootstrap-duallistbox.min.js"
 Cohesion: 0.36
@@ -2200,8 +2182,8 @@ Cohesion: 0.19
 Nodes (15): BrotliDecompress(), BrotliDecompressedSize(), DecodeBlockType(), DecodeContextMap(), DecodeMetaBlockLength(), DecodeVarLenUint8(), DecodeWindowBits(), HuffmanTreeGroup() (+7 more)
 
 ### Community 334 - "Core Modules"
-Cohesion: 0.14
-Nodes (14): 10. Pembinaan (Coaching/Counseling) & Surat Peringatan (SP), 1. Employee Management, 2. Official Travel Management, 3. Recruitment Management, 4. Leave Management, 5. Letter Numbering & Administration, 6. Dashboard & Analytics, 7. User & Permission Management (+6 more)
+Cohesion: 0.13
+Nodes (15): 10. Pembinaan (Coaching/Counseling) & Surat Peringatan (SP), 1. Employee Management, 2. Official Travel Management, 3. Recruitment Management, 4. Leave Management, 5. Letter Numbering & Administration, 6. Dashboard & Analytics, 7. User & Permission Management (+7 more)
 
 ### Community 335 - "Official Travel (LOT): Destination, Stamp Checkpoint, dan Rute Dinamis"
 Cohesion: 0.14
@@ -2308,8 +2290,8 @@ Cohesion: 0.15
 Nodes (12): employee.modal-additional, employee.modal-administration, employee.modal-bank, employee.modal-course, employee.modal-education, employee.modal-emergency, employee.modal-employee, employee.modal-family (+4 more)
 
 ### Community 366 - "EventServiceProvider.php"
-Cohesion: 0.18
-Nodes (7): LogDocumentNotificationFailed, EventServiceProvider, Illuminate\Auth\Events\Registered, Illuminate\Auth\Listeners\SendEmailVerificationNotification, Illuminate\Foundation\Support\Providers\EventServiceProvider, Illuminate\Notifications\Events\NotificationFailed, Illuminate\Support\Facades\Event
+Cohesion: 0.14
+Nodes (9): LogDocumentNotificationFailed, LogDocumentNotificationSent, EventServiceProvider, Illuminate\Auth\Events\Registered, Illuminate\Auth\Listeners\SendEmailVerificationNotification, Illuminate\Foundation\Support\Providers\EventServiceProvider, Illuminate\Notifications\Events\NotificationFailed, Illuminate\Notifications\Events\NotificationSent (+1 more)
 
 ### Community 367 - "ARKA HERO — Referensi API HTTP"
 Cohesion: 0.17
@@ -2395,13 +2377,13 @@ Nodes (12): addCombinator(), condense(), createPositionalPseudo(), elementMatche
 Cohesion: 0.17
 Nodes (3): ArrayReader(), StringReader(), Uint8ArrayReader()
 
-### Community 390 - "addClass"
-Cohesion: 0.24
-Nodes (12): addClass(), cursorPointShow(), elTrans(), placeDiv(), placeTag(), remClass(), setStylePx(), initCursorPt() (+4 more)
+### Community 390 - "commit"
+Cohesion: 0.19
+Nodes (17): addClass(), cursorPointShow(), elTrans(), placeDiv(), placeTag(), remClass(), setStylePx(), batch() (+9 more)
 
 ### Community 391 - "assign"
-Cohesion: 0.18
-Nodes (12): assign(), copy(), fastIsObj(), getMinMax(), getMinMaxLog(), setDefault(), setDefaults(), setDefaults2() (+4 more)
+Cohesion: 0.14
+Nodes (18): assign(), copy(), fastIsObj(), getMinMax(), getMinMaxLog(), hasData(), ifNull(), isObj() (+10 more)
 
 ### Community 392 - "addClass"
 Cohesion: 0.24
@@ -2412,8 +2394,8 @@ Cohesion: 0.18
 Nodes (12): assign(), copy(), fastIsObj(), getMinMax(), getMinMaxLog(), setDefault(), setDefaults(), setDefaults2() (+4 more)
 
 ### Community 394 - "assign"
-Cohesion: 0.18
-Nodes (12): assign(), copy(), fastIsObj(), getMinMax(), getMinMaxLog(), setDefault(), setDefaults(), setDefaults2() (+4 more)
+Cohesion: 0.15
+Nodes (16): assign(), copy(), fastIsObj(), getMinMax(), getMinMaxLog(), isObj(), rangeNum(), setDefault() (+8 more)
 
 ### Community 396 - "Module 3: Property Management System (PMS)"
 Cohesion: 0.18
@@ -2482,10 +2464,6 @@ Nodes (10): author, description, keywords, license, main, name, scripts, test (+
 ### Community 413 - "Illuminate\Database\Migrations\Migration"
 Cohesion: 0.04
 Nodes (4): CreateActivityLogTable, AddEventColumnToActivityLogTable, AddBatchUuidColumnToActivityLogTable, Illuminate\Database\Migrations\Migration
-
-### Community 414 - "RecruitmentSessionService"
-Cohesion: 0.05
-Nodes (3): RecruitmentCvReview, RecruitmentMcu, RecruitmentSessionService
 
 ### Community 417 - "composer.json"
 Cohesion: 0.20
@@ -2651,10 +2629,6 @@ Nodes (9): contains(), ImagePopover(), ImagePopover_classCallCheck(), isCustomSt
 Cohesion: 0.22
 Nodes (9): contains(), ImagePopover(), ImagePopover_classCallCheck(), isCustomStyleTag(), LinkPopover(), LinkPopover_classCallCheck(), TablePopover(), TablePopover_classCallCheck() (+1 more)
 
-### Community 466 - "Maatwebsite\Excel\Concerns\Importable"
-Cohesion: 0.18
-Nodes (5): SupplyItemImport, VehicleImport, Maatwebsite\Excel\Concerns\Importable, Maatwebsite\Excel\Concerns\OnEachRow, Maatwebsite\Excel\Row
-
 ### Community 467 - "Handler.php"
 Cohesion: 0.22
 Nodes (7): Handler, Illuminate\Database\Eloquent\ModelNotFoundException, Illuminate\Foundation\Exceptions\Handler, Illuminate\Session\TokenMismatchException, Spatie\Permission\Exceptions\UnauthorizedException, Symfony\Component\HttpKernel\Exception\NotFoundHttpException, Throwable
@@ -2679,17 +2653,25 @@ Nodes (8): components.approval-status-card, components.manual-approver-selector,
 Cohesion: 0.25
 Nodes (8): assert, fs, OUTPUT, path, run(), SOURCE, vscode, waitForFile()
 
-### Community 474 - "DocumentAuditLogger"
-Cohesion: 0.26
-Nodes (3): LogDocumentNotificationSent, DocumentAuditLogger, Illuminate\Notifications\Events\NotificationSent
+### Community 474 - "LeaveEntitlement"
+Cohesion: 0.08
+Nodes (4): LeaveEntitlement, self, LeaveEntitlementLSLPeriodNormalizer, LeaveEntitlementOverlapPickTest
 
-### Community 477 - "off"
-Cohesion: 0.33
-Nodes (6): off(), on(), setPxRatio(), delSeries(), offMouse(), onMouse()
+### Community 476 - "LeaveType"
+Cohesion: 0.06
+Nodes (5): LeaveTypeController, LeaveTypeController, LeaveType, LeaveEntitlementCarryOverService, LeaveEntitlementCarryOverServiceTest
 
-### Community 484 - "EmployeeDisciplinary"
-Cohesion: 0.10
-Nodes (5): EmployeeDisciplinaryController, EmployeeDisciplinary, DisciplinaryService, Carbon, Collection
+### Community 481 - "Splitter"
+Cohesion: 0.23
+Nodes (3): AllDaySplitter(), hasBgRendering(), Splitter()
+
+### Community 482 - "updateCursor"
+Cohesion: 0.18
+Nodes (12): closestIdx(), dataIdx(), elColor(), elSize(), findIncr(), numIntDigits(), sinh(), closestIdxFromXpos() (+4 more)
+
+### Community 484 - "Employee"
+Cohesion: 0.03
+Nodes (13): AdministrationController, EmployeeApiController, EmployeeDisciplinaryController, TerminationController, AdministrationResource, Administration, Employee, EmployeeDisciplinary (+5 more)
 
 ### Community 486 - "require-dev"
 Cohesion: 0.25
@@ -2767,9 +2749,9 @@ Nodes (8): clusterBy(), head(), last(), lastAncestor(), listPrev(), not(), point
 Cohesion: 0.29
 Nodes (8): clusterBy(), head(), last(), lastAncestor(), listPrev(), not(), pointToTextRange(), tail()
 
-### Community 510 - "addClass"
-Cohesion: 0.43
-Nodes (8): addClass(), elTrans(), placeDiv(), placeTag(), remClass(), initCursorPt(), initLegendRow(), toggleDOM()
+### Community 510 - "commit"
+Cohesion: 0.19
+Nodes (17): addClass(), cursorPointShow(), elTrans(), placeDiv(), placeTag(), remClass(), setStylePx(), batch() (+9 more)
 
 ### Community 511 - "leave-requests/my-edit.blade.php"
 Cohesion: 0.25
@@ -2931,10 +2913,6 @@ Nodes (4): affix(), next(), prev(), today()
 Cohesion: 0.38
 Nodes (7): hostOnMouseEnter(), hostOnMouseLeave(), hostOnMouseMove(), refreshScrollbarsAutoHide(), setupHostMouseTouchEvents(), onTrackMouseTouchEnter(), onTrackMouseTouchLeave()
 
-### Community 557 - "EducationImport"
-Cohesion: 0.08
-Nodes (3): EducationImport, EmployeeInActiveCompany, Illuminate\Contracts\Validation\Rule
-
 ### Community 558 - "detectEncoding"
 Cohesion: 0.38
 Nodes (3): detectEncoding(), Utf16Decoder(), Utf32AutoDecoder()
@@ -2944,8 +2922,8 @@ Cohesion: 0.29
 Nodes (7): asciiSlice(), base64Slice(), hexSlice(), latin1Slice(), slowToString(), utf16leSlice(), utf8Slice()
 
 ### Community 560 - "Controller"
-Cohesion: 0.02
-Nodes (41): ClaimStatus, ActivityLogController, CompanyController, DepartmentController, EmployeeWorkforceApiController, Carbon, FuelBotApiController, ItWoZoomCallbackController (+33 more)
+Cohesion: 0.03
+Nodes (38): ClaimStatus, CompanyController, DepartmentController, EmployeeWorkforceApiController, Carbon, FuelBotApiController, ItWoZoomCallbackController, LetterNumberApiController (+30 more)
 
 ### Community 562 - "summernote-ext-specialchars.js"
 Cohesion: 0.57
@@ -2980,7 +2958,7 @@ Cohesion: 0.33
 Nodes (6): BASE_URL, __dirname, login(), main(), outDir, root
 
 ### Community 570 - "FuelBotSubmission"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (3): FuelBotLogController, FuelBotSubmission, TelegramFuelBotHandler
 
 ### Community 572 - "export-2025-09-24_ac51a828.md"
@@ -3166,10 +3144,6 @@ Nodes (4): Consequences, Context, Cutover seed loads GA workbooks into catalog a
 ### Community 629 - "9. Leave"
 Cohesion: 0.40
 Nodes (5): 9.1 `GET /api/leave/types`, 9.2 `GET /api/leave/types/{leaveType}`, 9.3 `GET /api/leave/types/{leaveType}/statistics`, 9.4 `GET /api/leave/employees/{employee}/balance`, 9. Leave
-
-### Community 630 - "Performance Considerations"
-Cohesion: 0.40
-Nodes (5): Asset Optimization, Caching Strategy, Code Optimization, Database Optimization, Performance Considerations
 
 ### Community 631 - "Technology Stack"
 Cohesion: 0.40
@@ -3479,29 +3453,45 @@ Nodes (3): autoload-dev, psr-4, Tests\\
 Cohesion: 0.67
 Nodes (3): keywords, framework, laravel
 
+### Community 755 - "FuelClaim"
+Cohesion: 0.13
+Nodes (4): FuelClaimApiController, FuelClaimController, FuelClaim, RuntimeException
+
+### Community 765 - "ArkFleetClient"
+Cohesion: 0.20
+Nodes (3): ClearApprovalCache, ArkFleetClient, Illuminate\Support\Facades\Cache
+
 ### Community 770 - "2026_12_09_150000_add_companies.php"
 Cohesion: 0.53
 Nodes (4): dropUniqueIfExists(), ensureUnique(), forceCompanyIdNotNull(), up()
 
-### Community 776 - "Splitter"
-Cohesion: 0.23
-Nodes (3): AllDaySplitter(), hasBgRendering(), Splitter()
+### Community 771 - "a"
+Cohesion: 0.28
+Nodes (9): a(), c(), d(), h(), li(), pt(), ui(), v() (+1 more)
 
-### Community 777 - "Maatwebsite\Excel\Concerns\WithHeadings"
-Cohesion: 0.07
-Nodes (11): LetterAdministrationExport, MultipleSheetExport, PositionExport, SupplyItemExport, SupplyStockInExport, SupplyStockOutExport, VehicleExport, Maatwebsite\Excel\Concerns\Exportable (+3 more)
+### Community 772 - "tinf_uncompress"
+Cohesion: 0.36
+Nodes (8): tinf_build_tree(), tinf_decode_symbol(), tinf_decode_trees(), tinf_getbit(), tinf_inflate_block_data(), tinf_inflate_uncompressed_block(), tinf_read_bits(), tinf_uncompress()
+
+### Community 777 - "Illuminate\Database\Eloquent\Builder"
+Cohesion: 0.10
+Nodes (8): EmployeeDisciplinaryExport, LetterAdministrationExport, SupplyItemExport, VehicleExport, Illuminate\Database\Eloquent\Builder, Maatwebsite\Excel\Concerns\Exportable, Maatwebsite\Excel\Concerns\WithMapping, Maatwebsite\Excel\Concerns\WithStrictNullComparison
 
 ### Community 796 - "ifNull"
 Cohesion: 0.28
 Nodes (9): bars(), hasData(), ifNull(), rect(), doFill(), doStroke(), drawPath(), fillStroke() (+1 more)
 
-### Community 797 - "checkIntBI"
-Cohesion: 0.22
-Nodes (10): boundsError(), checkIntBI(), isEqual(), isNotEqual(), solveEquation(), textOnPath(), validateMatrix(), validateNumber() (+2 more)
-
 ### Community 798 - "gi"
 Cohesion: 0.20
 Nodes (12): Aa(), bn(), Cn(), gi(), La(), mi(), Oa(), Ua() (+4 more)
+
+### Community 815 - "format_date_with_weekday"
+Cohesion: 0.15
+Nodes (7): format_date_with_weekday(), format_datetime_with_weekday(), formatRequestReason(), Collection, DateTimeInterface, user_accessible_projects(), self
+
+### Community 826 - "getGlyph"
+Cohesion: 0.33
+Nodes (7): compose(), decompose(), EmbeddedFont(), getGlyph(), getType(), insertDottedCircle(), reorderToneMark()
 
 ### Community 827 - "ATK_STOCK_2026_aaf5f4b0.md"
 Cohesion: 0.50
@@ -3511,21 +3501,57 @@ Nodes (3): Sheet: Katalog, Sheet: Keluar, Sheet: Masuk
 Cohesion: 0.50
 Nodes (3): Sheet: Katalog, Sheet: Keluar, Sheet: Masuk
 
+### Community 831 - "Illuminate\Support\ServiceProvider"
+Cohesion: 0.40
+Nodes (3): BroadcastServiceProvider, Illuminate\Support\Facades\Broadcast, Illuminate\Support\ServiceProvider
+
 ### Community 841 - "10.5 Tutorial Postman (Workforce)"
 Cohesion: 0.29
 Nodes (7): 10.5 Tutorial Postman (Workforce), Contoh request (`GET`), Contoh request mentah, Header untuk request Workforce, Koleksi Postman (opsional), Siapkan environment, Troubleshooting cepat
+
+### Community 850 - "he"
+Cohesion: 0.40
+Nodes (6): de(), he(), j(), mn(), We(), z()
 
 ### Community 854 - "LoadEnvironmentVariables.php"
 Cohesion: 0.29
 Nodes (5): LoadEnvironmentVariables, Dotenv\Dotenv, Dotenv\Repository\Adapter\PutenvAdapter, Dotenv\Repository\RepositoryBuilder, Illuminate\Foundation\Bootstrap\LoadEnvironmentVariables
 
-### Community 863 - "parseStyleSheet"
-Cohesion: 0.67
-Nodes (3): parseSelector(), parseStyleAttr(), parseStyleSheet()
-
-### Community 865 - "RouteServiceProvider.php"
+### Community 863 - ".valToPos"
 Cohesion: 0.33
-Nodes (4): RouteServiceProvider, Illuminate\Cache\RateLimiting\Limit, Illuminate\Foundation\Support\Providers\RouteServiceProvider, Illuminate\Support\Facades\RateLimiter
+Nodes (3): logAxisValsFilt(), seriesPointsShow(), self
+
+### Community 865 - "nr"
+Cohesion: 0.40
+Nodes (5): Ge(), nr(), qe(), tr(), Ye()
+
+### Community 871 - "Quick Reference"
+Cohesion: 0.50
+Nodes (4): Common Artisan Commands, Environment Variables, Key File Locations, Quick Reference
+
+### Community 872 - "Integration Points"
+Cohesion: 0.67
+Nodes (3): External Systems, Integration Points, Internal Integrations
+
+### Community 877 - "checkIEEE754"
+Cohesion: 0.67
+Nodes (3): checkIEEE754(), writeDouble(), writeFloat()
+
+### Community 878 - "_objectSpread2"
+Cohesion: 0.67
+Nodes (3): _defineProperty(), _objectSpread2(), ownKeys()
+
+### Community 880 - "saslprep"
+Cohesion: 0.67
+Nodes (3): processPasswordR5(), saslprep(), toCodePoints()
+
+### Community 885 - "OpenRouterReceiptNumberParseTest"
+Cohesion: 0.14
+Nodes (5): Illuminate\Contracts\Console\Kernel, ReflectionMethod, CreatesApplication, AutoGenerateLeaveEntitlementsScheduleTest, OpenRouterReceiptNumberParseTest
+
+### Community 903 - "me"
+Cohesion: 0.40
+Nodes (5): He(), hn(), me(), Qe(), e()
 
 ### Community 912 - "clipArc"
 Cohesion: 1.00
@@ -3627,41 +3653,29 @@ Nodes (3): officialtravels.partials.employee-option-data, officialtravels.partia
 Cohesion: 0.50
 Nodes (3): officialtravels.partials.employee-option-data, officialtravels.partials.lot-origin-posting-script, officialtravels.partials.stop-destinations-fields
 
-### Community 2328 - "R"
-Cohesion: 0.22
-Nodes (3): nu(), R(), R()
-
-### Community 2332 - "RecruitmentReportController.php"
-Cohesion: 0.09
-Nodes (8): RosterExport, RecruitmentOnboarding, Maatwebsite\Excel\Concerns\FromCollection, Maatwebsite\Excel\Concerns\WithCustomStartCell, Maatwebsite\Excel\Events\AfterSheet, PhpOffice\PhpSpreadsheet\Style\Alignment, PhpOffice\PhpSpreadsheet\Style\Border, PhpOffice\PhpSpreadsheet\Style\Fill
-
-### Community 2348 - "CubicBezierAtTime"
-Cohesion: 0.47
-Nodes (6): CubicBezierAtTime(), sampleCurveX(), solve(), solveCurveX(), Matrix(), runAnimation()
-
-### Community 2349 - "CubicBezierAtTime"
-Cohesion: 0.47
-Nodes (6): CubicBezierAtTime(), sampleCurveX(), solve(), solveCurveX(), Matrix(), runAnimation()
+### Community 2332 - "Maatwebsite\Excel\Concerns\WithHeadings"
+Cohesion: 0.08
+Nodes (10): RosterExport, SupplyStockInExport, SupplyStockOutExport, Maatwebsite\Excel\Concerns\FromCollection, Maatwebsite\Excel\Concerns\WithCustomStartCell, Maatwebsite\Excel\Concerns\WithHeadings, Maatwebsite\Excel\Events\AfterSheet, PhpOffice\PhpSpreadsheet\Style\Alignment (+2 more)
 
 ## Knowledge Gaps
-- **1754 isolated node(s):** `name`, `type`, `description`, `framework`, `laravel` (+1749 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7637 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **313 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1761 isolated node(s):** `name`, `type`, `description`, `framework`, `laravel` (+1756 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7649 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **312 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `UserProject` connect `UserProject` to `Maatwebsite\Excel\Concerns\WithHeadingRow`, `Illuminate\Database\Eloquent\Model`, `EmployeeBond`, `Officialtravel`, `User`, `FlightRequest`, `OvertimeRequest`, `Administration`, `RecruitmentRequest`, `EmployeeDisciplinaryImport`, `RecruitmentReportController.php`, `EmployeeMutation`, `LeaveRequest`, `Project`, `Illuminate\Http\Request`, `Maatwebsite\Excel\Concerns\ShouldAutoSize`, `RoomConsumptionReportController`, `RecruitmentReportController`, `SupplyOrder`, `Employee`, `RoomConsumptionRequestController`, `EmployeeDisciplinary`, `UserProjectTest`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **Why does `ar()` connect `main.min.js` to `DocMeasure`, `z`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Why does `__isArray()` connect `DocMeasure` to `pdfmake.js`, `main.min.js`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `f()` connect `main.min.js` to `main.js`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **What connects `name`, `type`, `description` to the rest of the system?**
-  _1754 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1761 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `pdfmake.js` be split into smaller, more focused modules?**
   _Cohesion score 0.006952053500585635 - nodes in this community are weakly interconnected._
 - **Should `pdfmake.min.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.006547719554980206 - nodes in this community are weakly interconnected._
-- **Should `main.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.012033594933223186 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.006600467289719626 - nodes in this community are weakly interconnected._
+- **Should `Maatwebsite\Excel\Concerns\Importable` be split into smaller, more focused modules?**
+  _Cohesion score 0.017869264864433174 - nodes in this community are weakly interconnected._
