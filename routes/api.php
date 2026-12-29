@@ -228,6 +228,10 @@ Route::prefix('v1')->group(function () {
         ->name('api.v1.flight-issuances.store');
     Route::get('flight-issuances/{flightIssuance}', [FlightIssuanceApiController::class, 'show'])
         ->name('api.v1.flight-issuances.show');
+    Route::put('flight-issuances/invoice', [FlightIssuanceApiController::class, 'updateInvoiceByNumber'])
+        ->name('api.v1.flight-issuances.invoice-by-number');
+    Route::put('flight-issuances/{flightIssuance}/invoice', [FlightIssuanceApiController::class, 'updateInvoice'])
+        ->name('api.v1.flight-issuances.invoice');
     Route::put('flight-issuances/{flightIssuance}', [FlightIssuanceApiController::class, 'update'])
         ->name('api.v1.flight-issuances.update');
     Route::delete('flight-issuances/{flightIssuance}', [FlightIssuanceApiController::class, 'destroy'])

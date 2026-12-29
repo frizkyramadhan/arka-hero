@@ -1,5 +1,5 @@
 **Purpose**: Track current work and immediate priorities for ARKA HERO HRMS
-**Last Updated**: 2026-12-28
+**Last Updated**: 2026-12-29
 
 ## Task Management Guidelines
 
@@ -55,6 +55,7 @@ Include relevant context in brackets to help with future AI-assisted coding:
 
 ## Recently Completed
 
+-   `[done] P1: Penanda invoice LG dan API update invoice untuk aplikasi lain [invoice_number, PUT /api/v1/flight-issuances/{id}/invoice] (completed: 2026-12-29)`
 -   `[done] P1: Search gabungan FRF+LG by NIK dan booking_code dengan ringkasan data penting [GET /api/v1/flight-search, FlightSearchApiController] (completed: 2026-12-28)`
 -   `[done] P1: API FRF dan LG lengkap (list, lookup, CRUD, submit/cancel/complete, approvers, create/update/delete LG) [FlightRequestApiController, FlightIssuanceApiController, routes/api.php, docs/FLIGHT_API.md; Postman sync blocked — API key MCP invalid] (completed: 2026-12-28)`
 -   `[done] P2: List Request Aging & SLA dibuat sedikit lebih compact [aging.blade.php] (completed: 2026-12-23)`

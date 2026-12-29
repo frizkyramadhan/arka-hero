@@ -84,6 +84,24 @@
                                         {{ number_format($issuance->total_ticket_price ?? 0, 0, ',', '.') }}</div>
                                 </div>
                                 <div class="info-row">
+                                    <div class="info-label"><strong>INVOICE:</strong></div>
+                                    <div class="info-value">
+                                        @if ($issuance->has_invoice)
+                                            <span class="badge badge-success">Yes</span>
+                                        @else
+                                            <span class="badge badge-secondary">No</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="info-row">
+                                    <div class="info-label"><strong>INVOICE NUMBER:</strong></div>
+                                    <div class="info-value">{{ $issuance->invoice_number ?: '-' }}</div>
+                                </div>
+                                <div class="info-row">
+                                    <div class="info-label"><strong>INVOICE DATE:</strong></div>
+                                    <div class="info-value">{{ $issuance->invoice_date ? $issuance->invoice_date->format('d/m/Y') : '-' }}</div>
+                                </div>
+                                <div class="info-row">
                                     <div class="info-label"><strong>NOTES:</strong></div>
                                     <div class="info-value">
                                         @if ($issuance->notes)

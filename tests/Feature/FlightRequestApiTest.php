@@ -124,6 +124,35 @@ class FlightRequestApiTest extends TestCase
         $this->getJson('/api/v1/flight-issuances?nik=11829', $headers)
             ->assertOk()
             ->assertJsonPath('success', true);
+
+        $issuanceId = $byBooking->json('data.0.lg.0.id');
+        $issuedNumber = $byBooking->json('data.0.lg.0.issued_number');
+        $this->assertNotEmpty($issuanceId);
+
+        $this->putJson('/api/v1/flight-issuances/'.$issuanceId.'/invoice', [
+            'invoice_number' => 'INV-TEST-001',
+            'invoice_date' => '2026-12-20',
+        ], $headers)
+            ->assertOk()
+            ->assertJsonPath('data.has_invoice', true)
+            ->assertJsonPath('data.invoice_number', 'INV-TEST-001');
+
+        $this->getJson('/api/v1/flight-search?booking_code=HDTYEG', $headers)
+            ->assertOk()
+            ->assertJsonPath('data.0.lg.0.has_invoice', true)
+            ->assertJsonPath('data.0.lg.0.invoice_number', 'INV-TEST-001');
+
+        $this->getJson('/api/v1/flight-issuances?has_invoice=1&issued_number='.urlencode($issuedNumber), $headers)
+            ->assertOk()
+            ->assertJsonPath('data.0.has_invoice', true);
+
+        $this->putJson('/api/v1/flight-issuances/invoice', [
+            'issued_number' => $issuedNumber,
+            'invoice_number' => null,
+        ], $headers)
+            ->assertOk()
+            ->assertJsonPath('data.has_invoice', false)
+            ->assertJsonPath('data.invoice_number', null);
     }
 
     public function test_flight_api_rejects_missing_api_key(): void

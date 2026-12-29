@@ -294,6 +294,7 @@ class FlightSearchApiController extends Controller
             'issued_date' => optional($lg->issued_date)->format('Y-m-d'),
             'status' => $lg->status,
             'business_partner' => $lg->businessPartner?->bp_name,
+            ...$lg->invoiceSummary(),
             'total_ticket_price' => (float) $tickets->sum('ticket_price'),
             'total_company_amount' => (float) $tickets->sum('company_amount'),
             'total_advance_amount' => (float) $tickets->sum('advance_amount'),

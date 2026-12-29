@@ -30,6 +30,14 @@ Decision: [Title] - [YYYY-MM-DD]
 
 ## Recent Decisions
 
+### Decision: LG invoice is stored on the issuance - 2026-12-29
+
+**Context**: Clients need to know whether an LG already has a vendor invoice. Hero has no invoice table linked to LG, and payment-request invoices are not tied to LG numbers.
+
+**Decision**: Store `invoice_number` and `invoice_date` on `flight_request_issuances`. `has_invoice` is derived from a filled invoice number. External apps update invoice through a dedicated endpoint so they do not resubmit tickets.
+
+**Review Date**: If invoices later come from a finance system with a stable LG reference.
+
 ### Decision: FRF and LG API uses API key and web status rules - 2026-12-28
 
 **Context**: External clients need complete FRF and LG access. Web uses session + permissions. Current `/api/*` uses `X-API-Key`, not Sanctum.

@@ -1064,6 +1064,7 @@ class FlightRequestApiController extends Controller
                 'status' => $issuance->status,
                 'letter_number' => $issuance->letter_number,
                 'business_partner' => $issuance->businessPartner?->bp_name,
+                ...$issuance->invoiceSummary(),
                 'issued_by_name' => $issuance->issuedBy?->name,
                 'total_tickets' => $issuance->issuanceDetails->count(),
                 'total_ticket_price' => (float) $issuance->issuanceDetails->sum('ticket_price'),

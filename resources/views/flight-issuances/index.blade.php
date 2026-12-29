@@ -107,6 +107,7 @@
                                                 <th class="align-middle text-center">Total Tickets</th>
                                                 <th class="align-middle text-right">Total Price</th>
                                                 <th class="align-middle">Issued By</th>
+                                                <th class="align-middle text-center">Invoice</th>
                                                 <th class="align-middle text-center" width="12%">Actions</th>
                                             </tr>
                                         </thead>
@@ -207,6 +208,12 @@
                         data: 'issued_by',
                         name: 'issued_by',
                         orderable: false
+                    },
+                    {
+                        data: 'invoice',
+                        name: 'invoice',
+                        orderable: false,
+                        className: 'text-center'
                     },
                     {
                         data: 'actions',

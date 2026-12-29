@@ -85,7 +85,9 @@ class FlightRequestIssuanceController extends Controller
             $frNumber = '-';
             if ($issuance->flightRequests && $issuance->flightRequests->count() > 0) {
                 $frNumbers = $issuance->flightRequests->pluck('form_number')->filter()->unique()->values();
-                $frNumber = $frNumbers->isNotEmpty() ? $frNumbers->join(', ') : '-';
+                $frNumber = $frNumbers->isNotEmpty()
+                    ? $frNumbers->chunk(3)->map(fn ($row) => $row->map(fn ($number) => '<span class="badge badge-info mr-1 mb-1">'.e($number).'</span>')->implode(''))->implode('<br>')
+                    : '-';
             }
 
             return [
@@ -97,6 +99,9 @@ class FlightRequestIssuanceController extends Controller
                 'total_tickets' => $issuance->issuanceDetails->count(),
                 'total_price' => number_format($issuance->total_ticket_price ?? 0, 0, ',', '.'),
                 'issued_by' => $issuance->issuedBy->name ?? '-',
+                'invoice' => $issuance->has_invoice
+                    ? '<span class="badge badge-success" title="'.e($issuance->invoice_number).'">Yes</span>'
+                    : '<span class="badge badge-secondary">No</span>',
                 'actions' => view('flight-issuances.actions', compact('issuance'))->render(),
             ];
         });
@@ -237,6 +242,8 @@ class FlightRequestIssuanceController extends Controller
             'letter_number_id' => 'nullable|exists:letter_numbers,id',
             'business_partner_id' => 'nullable|exists:business_partners,id',
             'notes' => 'nullable|string',
+            'invoice_number' => 'nullable|string|max:100',
+            'invoice_date' => 'nullable|date',
             'manual_approvers' => 'nullable|array',
             'manual_approvers.*' => 'exists:users,id',
             'details' => 'required|array|min:1|max:100',
@@ -253,6 +260,7 @@ class FlightRequestIssuanceController extends Controller
             'details.*.company_amount' => 'nullable|numeric|min:0',
             'details.*.employee_amount' => 'nullable|numeric|min:0',
         ]);
+        $validated = $this->normalizeInvoice($validated);
 
         foreach ($validated['details'] as $i => $d) {
             $manual = ! empty($d['passenger_manual']);
@@ -295,6 +303,8 @@ class FlightRequestIssuanceController extends Controller
                 'issued_by' => Auth::id(),
                 'issued_at' => now(),
                 'notes' => $validated['notes'] ?? null,
+                'invoice_number' => $validated['invoice_number'] ?? null,
+                'invoice_date' => $validated['invoice_date'] ?? null,
                 'manual_approvers' => $validated['manual_approvers'] ?? null,
                 'status' => FlightRequestIssuance::STATUS_PENDING,
             ]);
@@ -411,6 +421,8 @@ class FlightRequestIssuanceController extends Controller
             'letter_number_id' => 'nullable|exists:letter_numbers,id',
             'business_partner_id' => 'nullable|exists:business_partners,id',
             'notes' => 'nullable|string',
+            'invoice_number' => 'nullable|string|max:100',
+            'invoice_date' => 'nullable|date',
             'manual_approvers' => 'nullable|array',
             'manual_approvers.*' => 'exists:users,id',
             'details' => 'required|array|min:1|max:100',
@@ -428,6 +440,7 @@ class FlightRequestIssuanceController extends Controller
             'details.*.company_amount' => 'nullable|numeric|min:0',
             'details.*.employee_amount' => 'nullable|numeric|min:0',
         ]);
+        $validated = $this->normalizeInvoice($validated);
 
         foreach ($validated['details'] as $i => $d) {
             $manual = ! empty($d['passenger_manual']);
@@ -455,6 +468,8 @@ class FlightRequestIssuanceController extends Controller
                 'issued_date' => $validated['issued_date'],
                 'business_partner_id' => $validated['business_partner_id'] ?? null,
                 'notes' => $validated['notes'] ?? null,
+                'invoice_number' => $validated['invoice_number'] ?? null,
+                'invoice_date' => $validated['invoice_date'] ?? null,
                 'manual_approvers' => ! empty($validated['manual_approvers']) ? $validated['manual_approvers'] : null,
             ]);
 
@@ -679,6 +694,19 @@ class FlightRequestIssuanceController extends Controller
                 ]);
             }
         }
+    }
+
+    /**
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
+     */
+    private function normalizeInvoice(array $validated): array
+    {
+        $number = trim((string) ($validated['invoice_number'] ?? ''));
+        $validated['invoice_number'] = $number !== '' ? $number : null;
+        $validated['invoice_date'] = $validated['invoice_number'] ? ($validated['invoice_date'] ?? null) : null;
+
+        return $validated;
     }
 
     /**

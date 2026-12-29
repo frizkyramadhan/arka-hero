@@ -138,6 +138,24 @@
                                             <textarea name="notes" id="notes" class="form-control" rows="2" placeholder="Optional notes">{{ old('notes') }}</textarea>
                                         </div>
                                     </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="invoice_number">Invoice Number</label>
+                                            <input type="text" name="invoice_number" id="invoice_number" class="form-control @error('invoice_number') is-invalid @enderror" value="{{ old('invoice_number') }}" maxlength="100" placeholder="Leave blank if there is no invoice yet">
+                                            @error('invoice_number')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="invoice_date">Invoice Date</label>
+                                            <input type="date" name="invoice_date" id="invoice_date" class="form-control @error('invoice_date') is-invalid @enderror" value="{{ old('invoice_date') }}">
+                                            @error('invoice_date')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
