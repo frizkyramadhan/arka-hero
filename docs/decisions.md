@@ -30,6 +30,14 @@ Decision: [Title] - [YYYY-MM-DD]
 
 ## Recent Decisions
 
+### Decision: Ticket report FR Approved Date follows each FRF - 2026-12-29
+
+**Context**: One LG can cover several FRFs. The ticket report joined that pivot and kept one FRF per ticket, so a later FRF could show an earlier FRF's date. FRF approval cards show each approver's `decisionAt()`.
+
+**Decision**: Resolve each ticket to its own FRF, then use that FRF's last approved `decisionAt()` as FR Approved Date. Fall back to `approved_at` only when approval plans are missing. Do not use `requested_at`.
+
+**Review Date**: If tickets always store `flight_request_detail_id`.
+
 ### Decision: Flight site report groups by passenger project - 2026-12-29
 
 **Context**: The site/project report needs one site per ticket. FR stores a project name snapshot, while the ticket report already reads site from the passenger's active administration.

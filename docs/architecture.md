@@ -553,7 +553,7 @@ flowchart TD
 
 **Web reports** (`/flight/reports`, names `flight.reports.*`):
 
-- Flight Management: ticket rows per LG. Target is days from FR full approval (`approved_at`, fallback `requested_at`) to LG `issued_date`.
+- Flight Management: ticket rows per LG. Each ticket uses its own FRF (segment link, then passenger or follower, then the only FRF on the LG). FR Approved Date is that FRF's full-approval time: the last approver `decisionAt()`, or `approved_at` when approval plans are missing. Target is days from that date to LG `issued_date`.
 - FR Status Monitoring: FR status, requested/approved dates, approval progress (`approved/total`), and the pending approver. Filters: status, project, requested date.
 - LG Summary by Vendor / Period: LG count, ticket count, company amount, advance amount, and ticket total per vendor. Filters: vendor, issued date.
 - Flight by Site / Project: tickets grouped by the passenger's active administration project (fallback: FR project name). Shows top route and a monthly issued-date trend. Filters: project, issued date.
