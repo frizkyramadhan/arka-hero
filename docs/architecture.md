@@ -803,6 +803,8 @@ Auth for these routes is the same as other `/api/*` endpoints: `X-API-Key` (or B
 - `POST /api/v1/flight-issuances` - Create LG for one or more FRFs
 - `GET /api/v1/flight-issuances/{id}` - LG detail with tickets
 - `PUT /api/v1/flight-issuances/{id}` - Update LG header and tickets
+- `PUT /api/v1/flight-issuances/{id}/invoice` - Record or clear LG invoice
+- `PUT /api/v1/flight-issuances/invoice` - Same, lookup by `issued_number`
 - `DELETE /api/v1/flight-issuances/{id}` - Delete LG and roll FRF back if needed
 
 **Recruitment**:

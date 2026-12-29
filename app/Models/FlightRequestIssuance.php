@@ -23,8 +23,26 @@ class FlightRequestIssuance extends Model implements NotifiableDocument
         'issued_date' => 'date',
         'issued_at' => 'datetime',
         'approved_at' => 'datetime',
+        'invoice_date' => 'date',
         'manual_approvers' => 'array',
     ];
+
+    public function getHasInvoiceAttribute(): bool
+    {
+        return filled($this->invoice_number);
+    }
+
+    /**
+     * @return array{has_invoice: bool, invoice_number: ?string, invoice_date: ?string}
+     */
+    public function invoiceSummary(): array
+    {
+        return [
+            'has_invoice' => $this->has_invoice,
+            'invoice_number' => $this->invoice_number,
+            'invoice_date' => optional($this->invoice_date)->format('Y-m-d'),
+        ];
+    }
 
     // Relationships
     public function flightRequests()

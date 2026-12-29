@@ -28,7 +28,7 @@ class FlightIssuanceApiController extends Controller
      * GET /api/v1/flight-issuances
      *
      * Query: per_page, issued_number, fr_number, business_partner_id, status,
-     *        nik, booking_code, date_from, date_to, search
+     *        nik, booking_code, has_invoice, date_from, date_to, search
      */
     public function index(Request $request): JsonResponse
     {
@@ -62,6 +62,12 @@ class FlightIssuanceApiController extends Controller
 
         if ($request->filled('nik')) {
             $this->applyNikFilter($query, (string) $request->nik);
+        }
+
+        if ($request->filled('has_invoice')) {
+            $request->boolean('has_invoice')
+                ? $query->whereNotNull('invoice_number')->where('invoice_number', '!=', '')
+                : $query->where(fn ($q) => $q->whereNull('invoice_number')->orWhere('invoice_number', ''));
         }
 
         if ($request->filled('date_from')) {
@@ -248,7 +254,7 @@ class FlightIssuanceApiController extends Controller
             $request->merge(['flight_request_ids' => $flightRequestIds]);
         }
 
-        $validated = $this->validatePayload($request, true);
+        $validated = $this->normalizeInvoice($this->validatePayload($request, true));
         $this->assertPassengers($validated['details']);
         $this->assertFlightSegmentsBelongToRequests($validated['details'], $validated['flight_request_ids']);
 
@@ -285,6 +291,8 @@ class FlightIssuanceApiController extends Controller
                     'issued_by' => $validated['issued_by'],
                     'issued_at' => now(),
                     'notes' => $validated['notes'] ?? null,
+                    'invoice_number' => $validated['invoice_number'] ?? null,
+                    'invoice_date' => $validated['invoice_date'] ?? null,
                     'manual_approvers' => $validated['manual_approvers'] ?? null,
                     'status' => FlightRequestIssuance::STATUS_PENDING,
                 ]);
@@ -339,7 +347,7 @@ class FlightIssuanceApiController extends Controller
      */
     public function update(Request $request, FlightRequestIssuance $flightIssuance): JsonResponse
     {
-        $validated = $this->validatePayload($request, false, $flightIssuance->id);
+        $validated = $this->normalizeInvoice($this->validatePayload($request, false, $flightIssuance->id));
         $this->assertPassengers($validated['details']);
 
         $linkedFrIds = $flightIssuance->flightRequests()->pluck('flight_requests.id')->all();
@@ -356,6 +364,8 @@ class FlightIssuanceApiController extends Controller
                     'issued_date' => $validated['issued_date'],
                     'business_partner_id' => $validated['business_partner_id'] ?? null,
                     'notes' => $validated['notes'] ?? null,
+                    'invoice_number' => array_key_exists('invoice_number', $validated) ? $validated['invoice_number'] : $flightIssuance->invoice_number,
+                    'invoice_date' => array_key_exists('invoice_date', $validated) ? $validated['invoice_date'] : $flightIssuance->invoice_date,
                     'manual_approvers' => ! empty($validated['manual_approvers']) ? $validated['manual_approvers'] : null,
                 ]);
 
@@ -414,6 +424,78 @@ class FlightIssuanceApiController extends Controller
     }
 
     /**
+     * PUT /api/v1/flight-issuances/{flightIssuance}/invoice
+     */
+    public function updateInvoice(Request $request, FlightRequestIssuance $flightIssuance): JsonResponse
+    {
+        return $this->saveInvoice($request, $flightIssuance);
+    }
+
+    /**
+     * PUT /api/v1/flight-issuances/invoice
+     *
+     * Body: issued_number, invoice_number, invoice_date
+     */
+    public function updateInvoiceByNumber(Request $request): JsonResponse
+    {
+        $issuedNumber = trim((string) $request->input('issued_number', ''));
+        if ($issuedNumber === '') {
+            return $this->fail('issued_number is required.', 422);
+        }
+
+        $issuance = FlightRequestIssuance::where('issued_number', $issuedNumber)->first();
+        if (! $issuance) {
+            return $this->fail('Letter of Guarantee not found.', 404);
+        }
+
+        return $this->saveInvoice($request, $issuance);
+    }
+
+    private function saveInvoice(Request $request, FlightRequestIssuance $issuance): JsonResponse
+    {
+        $validated = $this->normalizeInvoice($request->validate([
+            'invoice_number' => 'nullable|string|max:100',
+            'invoice_date' => 'nullable|date',
+        ]));
+
+        if (! $request->exists('invoice_number')) {
+            return $this->fail('invoice_number is required. Send null to clear the invoice.', 422);
+        }
+
+        $issuance->update([
+            'invoice_number' => $validated['invoice_number'] ?? null,
+            'invoice_date' => $validated['invoice_date'] ?? null,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => $issuance->has_invoice ? 'LG invoice updated.' : 'LG invoice cleared.',
+            'data' => [
+                'id' => $issuance->id,
+                'issued_number' => $issuance->issued_number,
+                ...$issuance->invoiceSummary(),
+            ],
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
+     */
+    private function normalizeInvoice(array $validated): array
+    {
+        if (array_key_exists('invoice_number', $validated)) {
+            $number = trim((string) ($validated['invoice_number'] ?? ''));
+            $validated['invoice_number'] = $number !== '' ? $number : null;
+            if ($validated['invoice_number'] === null) {
+                $validated['invoice_date'] = null;
+            }
+        }
+
+        return $validated;
+    }
+
+    /**
      * DELETE /api/v1/flight-issuances/{flightIssuance}
      */
     public function destroy(FlightRequestIssuance $flightIssuance): JsonResponse
@@ -468,6 +550,8 @@ class FlightIssuanceApiController extends Controller
             'letter_number_id' => 'nullable|exists:letter_numbers,id',
             'business_partner_id' => 'nullable|exists:business_partners,id',
             'notes' => 'nullable|string',
+            'invoice_number' => 'nullable|string|max:100',
+            'invoice_date' => 'nullable|date',
             'manual_approvers' => 'nullable|array',
             'manual_approvers.*' => 'exists:users,id',
             'details' => 'required|array|min:1|max:100',
@@ -639,6 +723,7 @@ class FlightIssuanceApiController extends Controller
             'fr_numbers' => $frNumbers,
             'business_partner_id' => $issuance->business_partner_id,
             'business_partner' => $issuance->businessPartner?->bp_name,
+            ...$issuance->invoiceSummary(),
             'total_tickets' => $issuance->issuanceDetails->count(),
             'total_ticket_price' => (float) $issuance->issuanceDetails->sum('ticket_price'),
             'issued_by' => $issuance->issued_by,
@@ -683,6 +768,7 @@ class FlightIssuanceApiController extends Controller
                 'bp_address' => $issuance->businessPartner->bp_address,
             ] : null,
             'notes' => $issuance->notes,
+            ...$issuance->invoiceSummary(),
             'issued_by' => $issuance->issued_by,
             'issued_by_name' => $issuance->issuedBy?->name,
             'issued_at' => optional($issuance->issued_at)?->toIso8601String(),

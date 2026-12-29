@@ -1,5 +1,13 @@
 **Purpose**: AI's persistent knowledge base for project context and learnings - ARKA HERO HRMS
-**Last Updated**: 2026-12-28
+**Last Updated**: 2026-12-29
+
+### [104] LG invoice flag and external update (2026-12-29)
+
+**Issue**: LG tidak punya penanda invoice, dan aplikasi lain tidak bisa mencatat invoice tanpa mengubah tiket.
+
+**Fix**: Kolom `invoice_number` dan `invoice_date` di `flight_request_issuances`. `has_invoice` true jika nomor terisi. API list/detail/search menampilkan ketiganya. Aplikasi lain update lewat `PUT /api/v1/flight-issuances/{id}/invoice` atau `PUT /api/v1/flight-issuances/invoice` dengan `issued_number`. Form web LG juga bisa mengisi invoice.
+
+**Files**: migration `2026_12_29_083118`, `FlightRequestIssuance`, `FlightIssuanceApiController`, `FlightRequestIssuanceController`, `routes/api.php`
 
 ### [103] Combined FRF+LG search by NIK and booking code (2026-12-28)
 

@@ -59,6 +59,9 @@ Response:
           "issued_date": "2026-05-21",
           "status": "pending",
           "business_partner": "Nama Travel Agent",
+          "has_invoice": false,
+          "invoice_number": null,
+          "invoice_date": null,
           "total_ticket_price": 1200000,
           "total_company_amount": 1200000,
           "total_advance_amount": 0,
@@ -266,7 +269,8 @@ Example: `FR0128/ARKA/LG/VII/2026`
 
 ### GET `/flight-issuances`
 
-Query: `per_page`, `issued_number`, `fr_number`, `business_partner_id`, `status`, `nik`, `booking_code`, `date_from`, `date_to`, `search`.  
+Query: `per_page`, `issued_number`, `fr_number`, `business_partner_id`, `status`, `nik`, `booking_code`, `has_invoice` (`1` sudah ada, `0` belum), `date_from`, `date_to`, `search`.  
+Setiap baris menyertakan `has_invoice`, `invoice_number`, dan `invoice_date`.  
 `search` mencakup nomor LG, nomor surat, vendor, nomor FRF, NIK, nama, booking code, dan nama penumpang.
 
 ### GET `/flight-issuances/eligible-flight-requests`
@@ -299,6 +303,8 @@ Query: `letter_number_id` (required), `issued_date` (optional, default today).
   "issued_number": null,
   "business_partner_id": "uuid-bp",
   "notes": "optional",
+  "invoice_number": null,
+  "invoice_date": null,
   "manual_approvers": [2, 3],
   "details": [
     {
@@ -335,6 +341,31 @@ HTTP 201.
 ### GET `/flight-issuances/{id}`
 
 Header, vendor, letter number, linked FRFs + segments, tickets (resolved passenger + segment), totals, approval plans.
+
+### PUT `/flight-issuances/{id}/invoice`
+
+Aplikasi lain mencatat invoice LG tanpa mengubah tiket.
+
+```json
+{
+  "invoice_number": "INV-PRATA-001",
+  "invoice_date": "2026-12-20"
+}
+```
+
+`invoice_number` wajib dikirim. Kirim `null` untuk menghapus invoice. `has_invoice` menjadi `true` jika nomor invoice terisi.
+
+### PUT `/flight-issuances/invoice`
+
+Sama, tetapi LG dicari dari nomor terbit:
+
+```json
+{
+  "issued_number": "FR0330/ARKA/LG/XII/2026",
+  "invoice_number": "INV-PRATA-001",
+  "invoice_date": "2026-12-20"
+}
+```
 
 ### PUT `/flight-issuances/{id}`
 
