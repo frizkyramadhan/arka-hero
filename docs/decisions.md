@@ -1,5 +1,5 @@
 **Purpose**: Record technical decisions and rationale for future reference
-**Last Updated**: 2026-12-28
+**Last Updated**: 2026-12-29
 
 # Technical Decision Records - ARKA HERO HRMS
 
@@ -29,6 +29,14 @@ Decision: [Title] - [YYYY-MM-DD]
 ---
 
 ## Recent Decisions
+
+### Decision: Flight site report groups by passenger project - 2026-12-29
+
+**Context**: The site/project report needs one site per ticket. FR stores a project name snapshot, while the ticket report already reads site from the passenger's active administration.
+
+**Decision**: Group by the passenger active administration project label (`project_code - project_name`). If the passenger has no project, use the FR project name and map it back to the same label when the project exists.
+
+**Review Date**: If tickets later store a site snapshot at issuance time.
 
 ### Decision: LG invoice is stored on the issuance - 2026-12-29
 

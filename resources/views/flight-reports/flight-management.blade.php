@@ -110,7 +110,7 @@
                                     <th class="text-center align-middle bg-light">Flight Date</th>
                                     <th class="text-center report-currency-col align-middle bg-light">622 (Company)</th>
                                     <th class="text-center report-currency-col align-middle bg-light">151 (Advance)</th>
-                                    <th class="text-center align-middle bg-light">FR Request Date</th>
+                                    <th class="text-center align-middle bg-light">FR Approved Date</th>
                                     <th class="text-center align-middle bg-light">Issued Date</th>
                                     <th class="text-center align-middle bg-light">Target</th>
                                     <th class="align-middle bg-light">No. LG</th>

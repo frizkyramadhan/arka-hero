@@ -43,7 +43,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <div class="card card-secondary">
+                    <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
                                 <i class="fas fa-chart-bar"></i>
@@ -51,13 +51,13 @@
                             </h3>
                         </div>
                         <div class="card-body">
-                            <p>Monitor status Flight Request (draft, submitted, approved, issued, completed) dan progres approval.</p>
-                            <p><strong>Fitur:</strong> Filter status, tanggal, project. (Coming soon)</p>
+                            <p>Flight Request status and approval progress, from draft through completed.</p>
+                            <p><strong>Filters:</strong> status, request date, project. Includes Excel export.</p>
                         </div>
                         <div class="card-footer">
-                            <button type="button" class="btn btn-secondary" disabled>
-                                <i class="fas fa-clock"></i> Coming Soon
-                            </button>
+                            <a href="{{ route('flight.reports.fr-status') }}" class="btn btn-primary">
+                                <i class="fas fa-table"></i> View Report
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -65,7 +65,7 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <div class="card card-secondary">
+                    <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
                                 <i class="fas fa-file-invoice-dollar"></i>
@@ -73,19 +73,19 @@
                             </h3>
                         </div>
                         <div class="card-body">
-                            <p>Ringkasan Letter of Guarantee per vendor dan periode: jumlah LG, total tiket, total nilai.</p>
-                            <p><strong>Fitur:</strong> Group by vendor, filter periode, export. (Coming soon)</p>
+                            <p>Letter of Guarantee totals per vendor: LG count, tickets, and ticket value.</p>
+                            <p><strong>Filters:</strong> vendor and issued-date period. Includes Excel export.</p>
                         </div>
                         <div class="card-footer">
-                            <button type="button" class="btn btn-secondary" disabled>
-                                <i class="fas fa-clock"></i> Coming Soon
-                            </button>
+                            <a href="{{ route('flight.reports.vendor-summary') }}" class="btn btn-primary">
+                                <i class="fas fa-table"></i> View Report
+                            </a>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-6">
-                    <div class="card card-secondary">
+                    <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
                                 <i class="fas fa-building"></i>
@@ -93,13 +93,13 @@
                             </h3>
                         </div>
                         <div class="card-body">
-                            <p>Analisis pemakaian tiket per site/project untuk kebutuhan perjalanan dinas.</p>
-                            <p><strong>Fitur:</strong> Group by site, rute terbanyak, trend. (Coming soon)</p>
+                            <p>Ticket usage by site or project, with the most used route and a monthly trend.</p>
+                            <p><strong>Filters:</strong> site and issued-date period. Includes Excel export.</p>
                         </div>
                         <div class="card-footer">
-                            <button type="button" class="btn btn-secondary" disabled>
-                                <i class="fas fa-clock"></i> Coming Soon
-                            </button>
+                            <a href="{{ route('flight.reports.site-usage') }}" class="btn btn-primary">
+                                <i class="fas fa-table"></i> View Report
+                            </a>
                         </div>
                     </div>
                 </div>

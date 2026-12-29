@@ -1229,6 +1229,15 @@ Route::group(['middleware' => ['auth']], function () {
             Route::get('/flight-management', [FlightReportController::class, 'flightManagement'])->name('flight-management');
             Route::get('/flight-management/data', [FlightReportController::class, 'flightManagementData'])->name('flight-management.data');
             Route::get('/flight-management/export', [FlightReportController::class, 'exportFlightManagement'])->name('flight-management.export');
+            Route::get('/fr-status', [FlightReportController::class, 'frStatus'])->name('fr-status');
+            Route::get('/fr-status/data', [FlightReportController::class, 'frStatusData'])->name('fr-status.data');
+            Route::get('/fr-status/export', [FlightReportController::class, 'exportFrStatus'])->name('fr-status.export');
+            Route::get('/vendor-summary', [FlightReportController::class, 'vendorSummary'])->name('vendor-summary');
+            Route::get('/vendor-summary/data', [FlightReportController::class, 'vendorSummaryData'])->name('vendor-summary.data');
+            Route::get('/vendor-summary/export', [FlightReportController::class, 'exportVendorSummary'])->name('vendor-summary.export');
+            Route::get('/site-usage', [FlightReportController::class, 'siteUsage'])->name('site-usage');
+            Route::get('/site-usage/data', [FlightReportController::class, 'siteUsageData'])->name('site-usage.data');
+            Route::get('/site-usage/export', [FlightReportController::class, 'exportSiteUsage'])->name('site-usage.export');
         });
 
         // Flight Request Issuances (LG) -> flight/issuances (nama: flight-issuances.*)
